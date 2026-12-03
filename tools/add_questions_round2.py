@@ -38,6 +38,9 @@ CANDIDATE_FILES = [
     os.path.join(ROOT, "assess", "candidates_round2_7-9.json"),
 ]
 OUT_DIR = os.path.join(ROOT, "out", "补题增量包_round2")
+# out/ 被 gitignore，云端 checkout 拿不到。审核队列是产品功能，它的数据源
+# 必须进版本库，所以另存一份到 assess/，并由 --check 防止与三份原始候选漂移。
+TRACKED = os.path.join(ROOT, "assess", "candidates_round2.json")
 BOOTSTRAP = "bootstrap:v0.1"
 NOTE = "round2 候选补题：未经教研组独立审核，未实名，待补签后使用"
 BANDS = ("3-4", "5-6", "7-9")
@@ -266,12 +269,30 @@ def main() -> int:
     args = sys.argv[1:]
     if "--check" in args:
         problems = validate(load_rows())
+        # 版本库里的队列数据源必须存在且与三份原始候选同源，防漂移
+        if not os.path.exists(TRACKED):
+            problems.append("缺 assess/candidates_round2.json（审核队列数据源），"
+                            "运行 python tools/add_questions_round2.py 生成")
+        else:
+            try:
+                tracked = json.load(io.open(TRACKED, encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                tracked = None
+                problems.append(f"assess/candidates_round2.json 读不出来：{e}")
+            if tracked is not None:
+                want = [q["id"] for q in build(load_rows())]
+                got = [q["id"] for q in tracked]
+                if got != want:
+                    problems.append(
+                        f"assess/candidates_round2.json 与原始候选题不一致"
+                        f"（{len(got)} vs {len(want)}），请重新生成")
         if problems:
             print("候选包校验失败：")
             for p in problems:
                 print("  -", p)
             return 1
-        print("round2 候选包校验通过：97 道，24 / 37 / 36，补后每知识点 12 道")
+        print("round2 候选包校验通过：97 道，24 / 37 / 36，补后每知识点 12 道；"
+              "队列数据源与原始候选同源")
         return 0
     if "--dry" in args and "--apply" in args:
         print("--dry 与 --apply 不能同时用", file=sys.stderr)
@@ -298,6 +319,10 @@ def main() -> int:
         return 0
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    # 同时写一份进版本库：审核队列直接读它，云端 CI 不依赖 out/
+    with io.open(TRACKED, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(fresh, f, ensure_ascii=False, indent=2)
+        f.write("\n")
     json_path = os.path.join(OUT_DIR, "候选新题_97道.json")
     jsonl_path = os.path.join(OUT_DIR, "候选新题_97道.jsonl")
     with io.open(json_path, "w", encoding="utf-8", newline="\n") as f:
@@ -329,6 +354,7 @@ def main() -> int:
     xlsx_ok = make_xlsx(fresh, os.path.join(OUT_DIR, "新题补签表_round2.xlsx"))
 
     print(f"候选 {len(fresh)} 道已生成到 {out_dir_rel()}")
+    print(f"队列数据源已同步：{os.path.relpath(TRACKED, ROOT).replace(chr(92), '/')}")
     print("主题库未改动：仍", len(before_rows), "道，全部实名")
     print("复用模拟：")
     for b in BANDS:

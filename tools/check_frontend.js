@@ -38,6 +38,43 @@ const document = {
 };
 
 const FIXTURES = {
+  '/api/topics': {
+    version: 'v0.5',
+    summary: { total: 8, filled: 1, skeleton: 7, visible: 1 },
+    topics: [
+      { code: 'T-TOM-01', name: '番茄从开花到结果', name_status: 'confirmed',
+        crop: '番茄', season: '春季', term: '下学期', topic_status: 'piloted',
+        content_status: 'filled', bands: ['3-4', '5-6', '7-9'],
+        filled_bands: ['3-4', '5-6', '7-9'], student_visible: true,
+        reviewed_by: '王景岱', fill_required: [], note: '' },
+      { code: 'T-CUC-01', name: '黄瓜搭架与攀援生长', name_status: 'candidate',
+        crop: '黄瓜', season: '春季', term: '下学期', topic_status: 'draft',
+        content_status: 'skeleton', bands: ['3-4', '5-6', '7-9'],
+        filled_bands: [], student_visible: false, reviewed_by: null,
+        fill_required: ['目标卡三学段', '课时设计'], note: '骨架' },
+    ],
+  },
+  '/api/kp-map': {
+    version: 'v0.5', total: 1, source: 'answer/kp.json（只读引用）',
+    chains: [{
+      id: 'CH-FRUIT', concept: '开花到结果',
+      stages: [
+        { band: '3-4', kp_code: 'SCI-3-4-02', focus: '只讲现象' },
+        { band: '5-6', kp_code: 'SCI-5-6-02', focus: '讲机制' },
+        { band: '7-9', kp_code: 'CROSS-7-9-01', focus: '源库关系' },
+      ],
+      progression: '现象 → 机制 → 产量', curriculum_note: '学段越界由 Guardrail 拦',
+    }],
+  },
+  '/api/questions/queue': {
+    total: 97, offset: 0, limit: 100,
+    counts: { pending: 97, approved: 0, rejected: 0 },
+    by_band: { '3-4': 24, '5-6': 37, '7-9': 36 },
+    items: [{ id: 'Q34-25', band: '3-4', kp: 'SCI-3-4-01', type: 'single',
+              stem: '番茄的花长在哪里？', status: 'pending', topic_id: 'T-TOM-01',
+              est_sec: 40, bloom: 2, tier: 'base', reviewed_by: null,
+              reviewed_at: null, review_note: '', source_reviewed_by: 'bootstrap:v0.1' }],
+  },
   '/api/lesson-plan': {
     period_title: '第 2 课时', minutes: 40, source: '骨架基线',
     objectives: [{ verb: '说明', content: '子房发育成果实', kp_code: 'SCI-5-6-02', ref: '3.2.2' }],
@@ -113,7 +150,10 @@ vm.createContext(sandbox);
 const VIEWS = [
   ['teacher', 'plan', '备课生成'],
   ['teacher', 'cards', '任务卡'],
+  ['teacher', 'topics', '课题库'],
+  ['teacher', 'kp', '跨学段映射'],
   ['teacher', 'review', '题目审核'],
+  ['teacher', 'queue', '候选审核队列'],
   ['teacher', 'dashboard', '掌握度看板'],
   ['student', 'qa', '分级提示'],
   ['student', 'quiz', '即时反馈'],
@@ -152,18 +192,26 @@ function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   console.log('  [' + (keyGuard ? 'PASS' : 'FAIL') + '] 判断题选项 key 回归保护');
   if (!keyGuard) { failures.push('judge-key'); }
 
-  // 前端调用的端点必须都在契约里
+  // 前端调用的端点必须都在契约里（v0.1 的 11 个 + v0.5 的 5 个）
   const must = ['/api/lesson-plan', '/api/task-cards', '/api/questions/', '/api/dashboard',
-                '/api/qa', '/api/quiz', '/api/attempt'];
+                '/api/qa', '/api/quiz', '/api/attempt',
+                '/api/topics', '/api/kp-map', '/api/questions/queue',
+                '/api/objectives/generate'];
   const missing = must.filter(function (p) { return code.indexOf(p) < 0; });
   console.log('  [' + (missing.length ? 'FAIL' : 'PASS') + '] 端点契约引用齐全' +
               (missing.length ? ' | 缺 ' + missing.join(', ') : ''));
   if (missing.length) { failures.push('endpoints'); }
+
+  // v0.5 课题隔离：内容请求必须带 topic_id，不能只看默认课题
+  const topicGuard = code.indexOf("'topic_id=' + encodeURIComponent(state.topicId)") >= 0 &&
+                     code.indexOf('topic_id: state.topicId') >= 0;
+  console.log('  [' + (topicGuard ? 'PASS' : 'FAIL') + '] 内容请求携带 topic_id 回归保护');
+  if (!topicGuard) { failures.push('topic-id'); }
 
   console.log('-'.repeat(60));
   if (failures.length) {
     console.log('未通过 ' + failures.length + ' 项：' + failures.join('、'));
     process.exit(1);
   }
-  console.log('前端冒烟全部通过（6 个视图 + 2 项契约）');
+  console.log('前端冒烟全部通过（' + VIEWS.length + ' 个视图 + 3 项契约）');
 })();

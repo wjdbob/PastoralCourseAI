@@ -116,25 +116,33 @@ class Bank:
     def rejected_ids(self) -> set:
         return {i["id"] for i in self.issues if i["level"] == "reject"}
 
-    def approved(self) -> list:
+    def approved(self, topic_id: Optional[str] = None) -> list:
+        """topic_id 为 None 时不过滤 —— v0.1 全部调用方零改动。"""
         bad = self.rejected_ids()
-        return [q for q in self.questions if q["status"] == "approved" and q["id"] not in bad]
+        return [q for q in self.questions
+                if q["status"] == "approved" and q["id"] not in bad
+                and (topic_id is None or q.get("topic_id") == topic_id)]
 
     def get(self, qid: str) -> Optional[Item]:
         return self._by_id.get(qid)
 
-    def kp_codes(self, band: Optional[str] = None) -> list:
+    def kp_codes(self, band: Optional[str] = None,
+                 topic_id: Optional[str] = None) -> list:
         seen = []
-        for q in self.approved():
+        for q in self.approved(topic_id):
             if band and q["band"] != band:
                 continue
             if q["kp"] not in seen:
                 seen.append(q["kp"])
         return seen
 
-    def pool(self, band: str, kps: Iterable[str]) -> list:
+    def pool(self, band: str, kps: Iterable[str],
+             topic_id: Optional[str] = None) -> list:
+        """组卷候选池。v0.5 多课题后必须按 topic_id 隔离，否则会把番茄题
+        组进黄瓜课题的卷子 —— 这是最隐蔽的一类串课题。"""
         kps = set(kps)
-        return [q for q in self.approved() if q["band"] == band and q["kp"] in kps]
+        return [q for q in self.approved(topic_id)
+                if q["band"] == band and q["kp"] in kps]
 
     # ------------------------------------------------------------------
     @staticmethod

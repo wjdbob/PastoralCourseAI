@@ -45,12 +45,17 @@ class Context:
 
     def __init__(self, data_dir: Optional[str] = None,
                  bank_path: Optional[str] = None,
-                 logfile: Optional[str] = None):
+                 logfile: Optional[str] = None,
+                 registry_path: Optional[str] = None,
+                 queue_log: Optional[str] = None):
         self.data_dir = data_dir or os.path.join(ROOT, "data")
         self.bank_path = bank_path or os.path.join(ROOT, "assess", "questions.json")
         self.logfile = logfile or os.path.join(ROOT, "assess", "review_log.jsonl")
         self.topic_path = os.path.join(ROOT, "prep", "topic.json")
-        self._bank = self._store = self._answers = self._course = self._topic = None
+        self.registry_path = registry_path
+        self.queue_log = queue_log or os.path.join(ROOT, "assess", "review_queue.jsonl")
+        self._bank = self._store = self._answers = self._topic = None
+        self._courses = {}          # v0.5：按 topic_id 缓存 Course，默认键 "" 等价于 v0.1
 
     def bank(self):
         if self._bank is None:
@@ -75,17 +80,44 @@ class Context:
             self._answers = AnswerService(provider=None)
         return self._answers
 
-    def course(self):
-        if self._course is None:
+    def course(self, topic_id: Optional[str] = None):
+        """v0.1 调用方不传 topic_id → 读 prep/topic.json，行为逐字不变。
+
+        v0.5：传 topic_id 时过注册表闸，骨架课题抛 TopicNotReady（转 409）。
+        """
+        key = topic_id or ""
+        if key not in self._courses:
             from prep.cards import Course
             from prep.store import PrepStore
-            self._course = Course(selections_path=PrepStore().selections_path)
-        return self._course
+            self._courses[key] = Course(
+                selections_path=PrepStore().selections_path,
+                topic_id=topic_id)
+        return self._courses[key]
 
     def topic(self) -> dict:
         if self._topic is None:
             self._topic = json.load(io.open(self.topic_path, encoding="utf-8"))
         return self._topic
+
+    def registry(self):
+        from prep import registry
+        return registry
+
+    def resolve_topic(self, topic_id: Optional[str]) -> str:
+        """把请求里的 topic_id 归一化；未注册 → 404，骨架 → 409。
+
+        返回已注册的 code。None 表示沿用 v0.1 单课题默认。
+        """
+        if not topic_id:
+            return "T-TOM-01"
+        reg = self.registry()
+        try:
+            t = reg.get(topic_id, self.registry_path)
+        except KeyError:
+            raise HttpError(404, f"课题 {topic_id} 不在注册表")
+        if t["content_status"] != "filled":
+            raise HttpError(409, f"课题 {topic_id} 内容未填充，待教研组按填充指南补齐")
+        return topic_id
 
 
 # ----------------------------------------------------------------------
@@ -93,17 +125,35 @@ class Context:
 # ----------------------------------------------------------------------
 def h_topic(ctx: Context, m, q: dict, b: dict):
     band = q.get("band", "5-6")
-    d = ctx.topic()
+    code = m.group(1)
+    reg = ctx.registry()
+    try:
+        t = reg.get(code, ctx.registry_path)
+    except KeyError:
+        raise HttpError(404, f"课题 {code} 不在注册表")
+    if t["content_status"] != "filled":
+        # 骨架课题如实返回「没有目标卡 + 该填什么」，不拿番茄内容冒充
+        return {
+            "topic_id": code, "topic": reg.public(t) | {"name": t["name"]},
+            "band": band, "objective_card": None,
+            "content_status": "skeleton", "student_visible": False,
+            "period_design": {}, "period_objectives": {},
+            "fill_required": t.get("fill_required", []),
+            "fill_guide": reg.content(code, ctx.registry_path).get("fill_guide", {}),
+            "note": "该课题仅有骨架模板，不能备课 / 组卷 / 答疑；须教研组填写并实名审核",
+        }
+    d = reg.content(code, ctx.registry_path)
     card = next((c for c in d["cards"] if c.get("band") == band), None)
     if card is None:
         raise HttpError(400, f"没有学段 {band} 的目标卡")
     return {
-        "topic_id": m.group(1),
+        "topic_id": code,
         "topic": d["topic"],
         "band": band,
         "objective_card": card,
         "period_design": d["period_design"].get(band, {}),
         "period_objectives": d["period_objectives"].get(band, {}),
+        "content_status": "filled",
     }
 
 
@@ -113,12 +163,15 @@ def h_topic(ctx: Context, m, q: dict, b: dict):
 def h_lesson_plan(ctx: Context, m, q: dict, b: dict):
     from prep.plan import LessonPlanner
     band = b.get("band") or q.get("band") or "5-6"
+    tid = ctx.resolve_topic(b.get("topic_id") or q.get("topic_id"))
     try:
         period = int(b.get("period") or q.get("period") or 2)
     except (TypeError, ValueError):
         raise HttpError(400, "period 必须是整数")
-    plan = LessonPlanner(ctx.course(), provider=None).generate_fill(band, period)
-    return plan.to_dict()
+    plan = LessonPlanner(ctx.course(tid), provider=None).generate_fill(band, period)
+    out = plan.to_dict()
+    out["topic_id"] = tid
+    return out
 
 
 # ----------------------------------------------------------------------
@@ -127,11 +180,12 @@ def h_lesson_plan(ctx: Context, m, q: dict, b: dict):
 def h_task_cards(ctx: Context, m, q: dict, b: dict):
     from prep.tasks import TaskPlanner, check_layout
     band = q.get("band", "5-6")
-    cards = TaskPlanner(ctx.course(), provider=None).generate(band)
+    tid = ctx.resolve_topic(q.get("topic_id"))
+    cards = TaskPlanner(ctx.course(tid), provider=None).generate(band)
     layout = check_layout(cards) or []
     return {
         "band": band,
-        "topic_id": q.get("topic_id", "T-TOM-01"),
+        "topic_id": tid,
         "count": len(cards),
         "cards": [t.to_dict() for t in cards],
         "layout_issues": [i.to_dict() if hasattr(i, "to_dict") else i for i in layout],
@@ -145,8 +199,9 @@ def h_print(ctx: Context, m, q: dict, b: dict):
     from prep.render import render_cards_html
     from prep.tasks import TaskPlanner
     band = q.get("band", "5-6")
-    cards = TaskPlanner(ctx.course(), provider=None).generate(band)
-    name = ctx.topic()["topic"]["name"]
+    tid = ctx.resolve_topic(q.get("topic_id"))
+    cards = TaskPlanner(ctx.course(tid), provider=None).generate(band)
+    name = ctx.registry().content(tid, ctx.registry_path)["topic"]["name"]
     return Raw(render_cards_html(cards, name))
 
 
@@ -159,13 +214,19 @@ def h_qa(ctx: Context, m, q: dict, b: dict):
     if not question:
         raise HttpError(400, "question 不能为空")
     band = b.get("band") or "5-6"
+    tid = ctx.resolve_topic(b.get("topic_id"))
+    # v0.5 语音提问骨架：只记录输入方式，不做后端 ASR、不收音频、不做图像识别
+    mode = (b.get("input_mode") or "text").strip().lower()
+    if mode not in ("text", "voice"):
+        raise HttpError(400, "input_mode 只能是 text / voice")
     ans = ctx.answers().answer(question, band, kp_code=b.get("kp_code"))
     rec = qalog.from_answer(
         ans, question, band,
         class_id=b.get("class_id") or "C506-01",
         grp_id=b.get("grp_id") or "G01",
-        topic_id=b.get("topic_id") or "T-TOM-01",
+        topic_id=tid,
         kp_code=b.get("kp_code"))
+    rec["input_mode"] = mode
     ctx.store().log_qa(rec)
     out = ans.to_dict()
     out.update({
@@ -175,6 +236,8 @@ def h_qa(ctx: Context, m, q: dict, b: dict):
         "reply": ans.text,
         "hint_level": rec["hint_level"],
         "pii_hit": rec["pii_hit"],
+        "topic_id": tid,
+        "input_mode": mode,
     })
     return out
 
@@ -215,8 +278,11 @@ def h_quiz(ctx: Context, m, q: dict, b: dict):
     except (TypeError, ValueError):
         raise HttpError(400, "n / seed 必须是整数")
     bank = ctx.bank()
+    tid = ctx.resolve_topic(q.get("topic_id"))
     kw = {"items": n} if n else {}
-    bp = Blueprint.for_band(band, bank.kp_codes(band), **kw)
+    # 按课题隔离候选池：番茄题不会被组进别的课题卷子
+    bp = Blueprint.for_band(band, bank.kp_codes(band, topic_id=tid),
+                            topic_id=tid, **kw)
     paper = assemble(bank, bp, seed=seed)
     issue = ctx.store().issue(paper,
                               q.get("class_id") or "C506-01",
@@ -232,6 +298,7 @@ def h_quiz(ctx: Context, m, q: dict, b: dict):
     meta = paper.to_dict()
     meta.pop("items", None)
     return {"issue_id": issue["issue_id"], "paper": meta,
+            "topic_id": tid,
             "questions": items, "answer_withheld": True,
             "note": "学生端不含答案键与错项诊断；判卷由服务端完成"}
 
@@ -265,11 +332,13 @@ def h_attempt(ctx: Context, m, q: dict, b: dict):
 def h_dashboard(ctx: Context, m, q: dict, b: dict):
     from assess import report as rp
     class_id = q.get("class_id")
+    # 看板按班级聚合，topic_id 仅作归属标注；v1.0 才做跨课题对比
+    tid = q.get("topic_id") or "T-TOM-01"
     store, bank = ctx.store(), ctx.bank()
     mastery = rp.mastery(store, class_id)
     return {
         "class_id": class_id,
-        "topic_id": q.get("topic_id", "T-TOM-01"),
+        "topic_id": tid,
         "mastery": mastery,
         "weak_kp": rp.weak_kp(mastery, 3),
         "distractor": rp.distractor(store, bank, class_id),
@@ -327,13 +396,91 @@ def h_review(ctx: Context, m, q: dict, b: dict):
     return {"qid": qid, "action": action, "by": by, "records": recs}
 
 
+# ----------------------------------------------------------------------
+# v0.5 扩展端点：课题库 / 跨学段映射 / 审核队列 / 目标卡草案
+# ----------------------------------------------------------------------
+def h_topics_list(ctx: Context, m, q: dict, b: dict):
+    reg = ctx.registry()
+    return {
+        "version": "v0.5",
+        "topics": [reg.public(t) for t in reg.topics(ctx.registry_path)],
+        "summary": reg.summary(ctx.registry_path),
+        "note": "候选课题为骨架，学生端不可见；内容须教研组填写并实名审核",
+    }
+
+
+def h_kp_map(ctx: Context, m, q: dict, b: dict):
+    d = json.load(io.open(os.path.join(ROOT, "answer", "kp_map.json"),
+                          encoding="utf-8"))
+    chains = d["chains"]
+    band = q.get("band")
+    if band:
+        chains = [c for c in chains
+                  if any(s["band"] == band for s in c["stages"])]
+    return {"version": d["version"], "chains": chains,
+            "total": len(chains), "source": d["source"]}
+
+
+def h_queue(ctx: Context, m, q: dict, b: dict):
+    from assess import queue as qmod
+    return qmod.queue_view(dict(q), log=ctx.queue_log)
+
+
+def h_queue_review(ctx: Context, m, q: dict, b: dict):
+    """批量审核动作。真名与驳回理由由 assess.queue 校验；留痕在临时/独立文件。"""
+    from assess import queue as qmod
+    qids = b.get("qids") or ([b["qid"]] if b.get("qid") else [])
+    if not qids:
+        raise HttpError(400, "qids / qid 必填")
+    try:
+        recs = qmod.act(b.get("action"), qids, b.get("by", ""),
+                        b.get("note", ""), path=ctx.queue_log,
+                        dry=bool(b.get("dry")))
+    except (ValueError, KeyError) as e:
+        raise HttpError(400, str(e))
+    return {"action": b.get("action"), "by": b.get("by"),
+            "dry": bool(b.get("dry")), "records": recs,
+            "note": "审核留痕独立存放，不写回 assess/questions.json（C17 保持闭合）"}
+
+
+def h_objective_generate(ctx: Context, m, q: dict, b: dict):
+    """目标卡草案生成。一律 draft、不带审核人、不写回课题文件。"""
+    from prep.objective_gen import generate
+    code = b.get("topic_id") or "T-CUC-01"
+    band = b.get("band") or "5-6"
+    reg = ctx.registry()
+    try:
+        t = reg.get(code, ctx.registry_path)
+    except KeyError:
+        raise HttpError(404, f"课题 {code} 不在注册表")
+    # 已填充课题也允许生成「新草案」，但绝不覆盖原目标卡
+    provider = None
+    if b.get("use_model"):
+        from answer.provider import from_env
+        provider = from_env()
+    try:
+        r = generate(code, band, provider=provider)
+    except ValueError as e:
+        raise HttpError(400, str(e))
+    r["topic"] = {"code": code, "name": t["name"],
+                  "content_status": t["content_status"]}
+    r["note"] = "生成即草案，status=draft、reviewed_by=null，须教研组实名审核；" \
+                "本端点不写回任何课题文件"
+    return r
+
+
 def h_health(ctx: Context, m, q: dict, b: dict):
+    # endpoints 只报 v0.1 契约数（11），保证原有自检断言不变
     return {"status": "ok", "endpoints": len(ROUTES) - 1,
+            "endpoints_v05": len(ROUTES_V05),
+            "version": "v0.5",
             "zero_dependency": True,
-            "note": "业务模块来自 prep / answer / assess，API 层只做编排"}
+            "note": "业务模块来自 prep / answer / assess，API 层只做编排；"
+                    "v0.5 端点独立声明，v0.1 的 11 个契约端点未改动"}
 
 
-# 顺序即优先级；同一路径用动词区分
+# v0.1 契约端点（技术方案 §4）：顺序即优先级，同一路径用动词区分。
+# 这一组保持 11 个业务端点 + 1 个健康检查不变，CI 与 api.selftest 都据此断言。
 ROUTES = [
     (r"^/api/health$", "GET", h_health),
     (r"^/api/topics/([^/]+)$", "GET", h_topic),
@@ -349,13 +496,26 @@ ROUTES = [
     (r"^/api/questions/([^/]+)/review$", "POST", h_review),
 ]
 
+# v0.5 扩展端点：独立声明，不挤进 v0.1 契约，也不改变 h_health 的 endpoints 数。
+ROUTES_V05 = [
+    (r"^/api/topics$", "GET", h_topics_list),
+    (r"^/api/kp-map$", "GET", h_kp_map),
+    (r"^/api/questions/queue$", "GET", h_queue),
+    (r"^/api/questions/queue/review$", "POST", h_queue_review),
+    (r"^/api/objectives/generate$", "POST", h_objective_generate),
+]
+
+# v0.5 精确路径优先：否则 /api/questions/queue/review 会被
+# v0.1 的 ^/api/questions/([^/]+)/review$ 当成 qid="queue" 截走。
+ALL_ROUTES = ROUTES_V05 + ROUTES
+
 
 def dispatch(ctx: Context, method: str, path: str,
              query: Optional[dict] = None, body: Optional[dict] = None):
     """返回 (status, bytes, content_type)。不碰 socket，便于直接断言。"""
     query, body = query or {}, body or {}
     try:
-        for pat, verb, fn in ROUTES:
+        for pat, verb, fn in ALL_ROUTES:
             m = re.match(pat, path)
             if m and verb == method:
                 result = fn(ctx, m, query, body)
@@ -365,12 +525,16 @@ def dispatch(ctx: Context, method: str, path: str,
                 return 200, json.dumps(payload, ensure_ascii=False,
                                        default=str).encode("utf-8"), JSON_CTYPE
         # 路径对但动词不对，给 405；路径完全不认识给 404
-        if any(re.match(pat, path) for pat, _, _ in ROUTES):
+        if any(re.match(pat, path) for pat, _, _ in ALL_ROUTES):
             raise HttpError(405, f"{method} 不允许用于 {path}")
         raise HttpError(404, f"未知端点: {path}")
     except HttpError as e:
         return e.status, _err(e.msg), JSON_CTYPE
-    except Exception as e:  # 不让内部异常把堆栈泄到浏览器
+    except Exception as e:
+        # 骨架课题漏过 resolve_topic 时由 Course 抛 TopicNotReady，转 409
+        if type(e).__name__ == "TopicNotReady":
+            return 409, _err(str(e)), JSON_CTYPE
+        # 不让内部异常把堆栈泄到浏览器
         return 500, _err(f"{type(e).__name__}: {e}"), JSON_CTYPE
 
 

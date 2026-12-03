@@ -1,0 +1,245 @@
+{
+  "version": "v0.5",
+  "note": "课题注册表是元数据，不是教学内容。7 个候选课题为骨架模板，内容全部留空待教研组填写；name_status=candidate 表示课题名尚未确认。系统不代填、不代签。",
+  "content_status_values": {
+    "filled": "三学段目标卡 / 课时设计 / 任务卡 / 题目已由教研组填完并实名审核",
+    "skeleton": "仅有骨架模板，内容为空，学生端不可见，备课与组卷一律拒绝"
+  },
+  "topics": [
+    {
+      "code": "T-TOM-01",
+      "name": "番茄从开花到结果",
+      "name_status": "confirmed",
+      "crop": "番茄",
+      "season": "春季",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "filled",
+      "source": "prep/topic.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "student_visible": true,
+      "reviewed_by": null,
+      "fill_required": [],
+      "note": "v0.1 唯一已填充课题；目标卡为顾问初稿，topic.status 仍为 draft，须教研组审核后才可改 published"
+    },
+    {
+      "code": "T-CUC-01",
+      "name": "黄瓜搭架与攀援生长",
+      "name_status": "candidate",
+      "crop": "黄瓜",
+      "season": "春夏",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-CUC-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名，待教研组确认与填充"
+    },
+    {
+      "code": "T-BEAN-01",
+      "name": "菜豆从播种到结荚",
+      "name_status": "candidate",
+      "crop": "菜豆",
+      "season": "春季",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-BEAN-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名，待教研组确认与填充"
+    },
+    {
+      "code": "T-LEAF-01",
+      "name": "叶菜的生长与采收",
+      "name_status": "candidate",
+      "crop": "青菜",
+      "season": "秋冬",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-LEAF-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名，待教研组确认与填充"
+    },
+    {
+      "code": "T-SOIL-01",
+      "name": "土壤与堆肥",
+      "name_status": "candidate",
+      "crop": "堆肥",
+      "season": "秋冬",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-SOIL-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名；涉及工具与发酵安全，须先过三档边界评审"
+    },
+    {
+      "code": "T-POLL-01",
+      "name": "传粉昆虫与基地观察",
+      "name_status": "candidate",
+      "crop": "传粉昆虫",
+      "season": "春季",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-POLL-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名；观察类，须写明不捕捉、过敏者不进花丛区"
+    },
+    {
+      "code": "T-CORN-01",
+      "name": "玉米的授粉与籽粒",
+      "name_status": "candidate",
+      "crop": "玉米",
+      "season": "夏秋",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-CORN-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名，待教研组确认与填充"
+    },
+    {
+      "code": "T-SEED-01",
+      "name": "种子与育苗",
+      "name_status": "candidate",
+      "crop": "种子",
+      "season": "冬春",
+      "term": "2026-2027-1",
+      "topic_status": "draft",
+      "content_status": "skeleton",
+      "source": "prep/topics/T-SEED-01.json",
+      "bands": [
+        "3-4",
+        "5-6",
+        "7-9"
+      ],
+      "filled_bands": [],
+      "student_visible": false,
+      "reviewed_by": null,
+      "fill_required": [
+        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+        "三学段课时目标勾选种子 period_objectives",
+        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+        "跨学段知识点映射写入 answer/kp_map.json",
+        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+        "教研组两人实名审核并在签收单签字"
+      ],
+      "note": "候选课题名，待教研组确认与填充"
+    }
+  ]
+}

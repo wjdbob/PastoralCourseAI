@@ -44,6 +44,7 @@ class Blueprint:
     time_budget_sec: int = 480
     min_higher_order: int = 1          # bloom>=3 的题至少几道
     weights: dict = field(default_factory=dict)
+    topic_id: Optional[str] = None     # v0.5：None 时不过滤，v0.1 调用零改动
 
     @classmethod
     def for_band(cls, band: str, kp_codes: list, **kw) -> "Blueprint":
@@ -51,7 +52,8 @@ class Blueprint:
         p.update({k: v for k, v in kw.items() if v is not None})
         return cls(band=band, kp_codes=list(kp_codes),
                    total_items=p["items"], anchor_count=p["anchors"],
-                   time_budget_sec=p["budget"])
+                   time_budget_sec=p["budget"],
+                   topic_id=kw.get("topic_id"))
 
     def weight(self, kp: str) -> int:
         return int(self.weights.get(kp, 1))
@@ -114,7 +116,10 @@ def _bloom(q: dict) -> int:
 
 
 def _candidates(bank: Bank, bp: Blueprint, seen: dict, kp: Optional[str] = None) -> list:
-    pool = bank.pool(bp.band, bp.kp_codes if kp is None else [kp])
+    # v0.5：按课题隔离候选池，避免把番茄题组进别的课题卷子。
+    # bp.topic_id 为 None 时 bank.pool 不过滤，v0.1 行为逐字不变。
+    pool = bank.pool(bp.band, bp.kp_codes if kp is None else [kp],
+                     topic_id=bp.topic_id)
     # 排序键: 先未见过，再难度贴近目标，最后随机数(由调用方注入)负责破平
     return pool
 

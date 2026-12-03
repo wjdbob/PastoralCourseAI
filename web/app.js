@@ -1,17 +1,23 @@
-/* 田园校本课程教学智能体 v0.1 · 单页 H5
+/* 田园校本课程教学智能体 v0.5 · 单页 H5
  * 原生 JS，无框架、无构建、无 CDN。所有数据走同源 /api。
- * 角色路由：#/teacher/plan | cards | review | dashboard
+ * 角色路由：#/teacher/plan | cards | topics | kp | review | queue | dashboard
  *           #/student/qa | quiz
+ * v0.5：课题库驱动。顶栏选中课题后，备课 / 任务卡 / 组卷 / 答疑全部带 topic_id；
+ *       骨架课题（未填充）在内容端点上会被服务端拒绝，前端如实展示「待填充」。
  */
 (function () {
   'use strict';
 
   var QKEY = 'pcai.outbox.v1';
+  var TKEY = 'pcai.topic.v1';
   var MENU = {
     teacher: [
       { id: 'plan', label: '备课生成' },
       { id: 'cards', label: '任务卡与打印' },
+      { id: 'topics', label: '课题库' },
+      { id: 'kp', label: '跨学段映射' },
       { id: 'review', label: '题目审核' },
+      { id: 'queue', label: '候选审核队列' },
       { id: 'dashboard', label: '掌握度看板' }
     ],
     student: [
@@ -24,6 +30,9 @@
 
   var state = {
     role: 'teacher', view: 'plan',
+    topics: [], topicId: 'T-TOM-01', topicDetail: null, objective: null,
+    kpMap: null, kpBand: '',
+    queue: null, queuePick: {}, queueDry: true,
     lesson: null, pending: null, dash: null,
     qa: null, qaLevel: 1,
     quiz: null, picks: {}, quizResult: null,
@@ -52,6 +61,51 @@
     return '<div class="page-head"><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p></div>';
   }
   function spin() { return '<div class="spin">正在读取数据…</div>'; }
+
+  /* 课题：顶栏选中后，所有内容请求都带 topic_id，避免跨课题串数据。 */
+  function topicOf(code) {
+    var list = state.topics || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].code === code) { return list[i]; }
+    }
+    return null;
+  }
+  function curTopic() { return topicOf(state.topicId); }
+  function isSkeleton() {
+    var t = curTopic();
+    return !!(t && t.content_status === 'skeleton');
+  }
+  function withTopic(path) {
+    return path + (path.indexOf('?') < 0 ? '?' : '&') +
+           'topic_id=' + encodeURIComponent(state.topicId);
+  }
+  /* 骨架课题的公共提示：不假装能备课，直接告诉他差什么。 */
+  function skeletonPanel(title) {
+    var t = curTopic() || {};
+    var need = (t.fill_required || []).map(function (x) {
+      return '<li>' + esc(x) + '</li>';
+    }).join('');
+    return head(title, '该课题目前只有骨架模板，学生端不可见。') +
+      '<div class="callout warn"><strong>' + esc(t.name || t.code) +
+      '</strong> 的内容尚未填充，备课 / 任务卡 / 组卷 / 答疑都会被服务端拒绝（409）。' +
+      '这不是故障，是刻意不让空模板冒充可用课程。</div>' +
+      '<div class="card"><h2>教研组需要补齐</h2><ul class="plain">' + need + '</ul>' +
+      '<p class="muted">填写后把 registry.json 的 content_status 改为 filled，并完成实名审核。</p>' +
+      '<button type="button" class="btn" data-action="go-topics">去课题库看填充指南</button></div>';
+  }
+  async function loadTopics() {
+    if (state.topics.length) { return state.topics; }
+    var d = await api('/api/topics');
+    state.topics = (d && d.topics) || [];
+    var saved = null;
+    try { saved = localStorage.getItem(TKEY); } catch (e) { saved = null; }
+    if (saved && topicOf(saved)) { state.topicId = saved; }
+    else {
+      var filled = state.topics.filter(function (t) { return t.content_status === 'filled'; })[0];
+      if (filled) { state.topicId = filled.code; }
+    }
+    return state.topics;
+  }
 
   async function api(path, opt) {
     var o = opt || {};
@@ -121,13 +175,36 @@
       return '<button type="button" class="menu-btn' + (x.id === state.view ? ' active' : '') +
              '" data-view="' + x.id + '">' + esc(x.label) + '</button>';
     }).join('');
+    var pick = $('topic-pick');
+    if (pick && state.topics.length) {
+      pick.innerHTML = state.topics.map(function (t) {
+        var tag = t.content_status === 'filled' ? '' : '（待填充）';
+        return '<option value="' + esc(t.code) + '"' +
+          (t.code === state.topicId ? ' selected' : '') + '>' +
+          esc(t.name + tag) + '</option>';
+      }).join('');
+    }
   }
-  function route() {
+  var CONTENT_VIEWS = { plan: 1, cards: 1, quiz: 1, qa: 1 };
+  async function route() {
     var r = parseHash();
     if (!r) { go('teacher', 'plan'); return; }
     state.role = r.role;
     state.view = r.view;
     renderShell();
+    try {
+      await loadTopics();
+    } catch (e) {
+      /* 课题表读不出来时退回单课题模式，不让整页白屏 */
+      toast('课题库读取失败：' + String(e.message || e), true);
+    }
+    renderShell();
+    if (CONTENT_VIEWS[state.view] && isSkeleton()) {
+      var label = { plan: '备课生成', cards: '任务卡与打印', quiz: '自测 · 即时反馈',
+                    qa: '答疑 · 分级提示' }[state.view] || '本页';
+      $('main').innerHTML = skeletonPanel(label);
+      return;
+    }
     renderView();
   }
 
@@ -197,7 +274,7 @@
   /* ------------------------------------------------------------------ */
   VIEWS.cards = async function () {
     var band = state.cardBand || '5-6';
-    var d = await api('/api/task-cards?band=' + encodeURIComponent(band));
+    var d = await api(withTopic('/api/task-cards?band=' + encodeURIComponent(band)));
     state.cards = d;
     $('main').innerHTML = head('任务卡与打印', 'A4 单页排版由服务端生成，浏览器只负责打开打印窗口。') +
       '<div class="card"><div class="row">' +
@@ -214,6 +291,139 @@
           esc(Array.isArray(c.kp_codes) ? c.kp_codes.join('、') : (c.kp_codes || '—')) +
           '</td><td>' + esc(c.tier || '—') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
+  };
+
+  /* ------------------------------------------------------------------ */
+  /* 教师端 · 课题库（v0.5：6—8 个课题，1 个已填充，其余骨架）             */
+  /* ------------------------------------------------------------------ */
+  VIEWS.topics = async function () {
+    var d = await api('/api/topics');
+    state.topics = d.topics || [];
+    var s = d.summary || {};
+    var rows = state.topics.map(function (t) {
+      var filled = t.content_status === 'filled';
+      return '<tr' + (t.code === state.topicId ? ' class="picked"' : '') + '>' +
+        '<td><strong>' + esc(t.name) + '</strong><div class="muted">' + esc(t.code) + '</div></td>' +
+        '<td>' + esc(t.crop) + '</td>' +
+        '<td>' + esc(t.season) + ' · ' + esc(t.term) + '</td>' +
+        '<td>' + esc((t.bands || []).join(' / ')) + '</td>' +
+        '<td><span class="tag ' + (filled ? 'ok' : 'warn') + '">' +
+          (filled ? '已填充' : '骨架') + '</span></td>' +
+        '<td>' + (t.student_visible ? '<span class="tag ok">学生可见</span>'
+                                    : '<span class="tag">未开放</span>') + '</td>' +
+        '<td><button class="btn small" data-action="topic-detail" data-code="' + esc(t.code) +
+          '">详情</button> ' +
+          '<button class="btn small' + (filled ? '' : ' primary') + '" data-action="objective" data-code="' +
+          esc(t.code) + '">生成目标卡草案</button></td>' +
+        '</tr>';
+    }).join('');
+
+    $('main').innerHTML = head('课题库', 'v0.5 里程碑：6—8 个课题。除番茄外均为骨架，' +
+        '目标卡与任务卡须教研组按填充指南补齐，系统不代写、不代签。') +
+      '<div class="row stats">' +
+        '<div class="stat"><b>' + (s.total || 0) + '</b><span>课题总数</span></div>' +
+        '<div class="stat"><b>' + (s.filled || 0) + '</b><span>已填充</span></div>' +
+        '<div class="stat"><b>' + (s.skeleton || 0) + '</b><span>骨架待填</span></div>' +
+        '<div class="stat"><b>' + (s.visible || 0) + '</b><span>学生可见</span></div>' +
+      '</div>' +
+      '<div class="card"><h2>课题清单</h2><table><thead><tr><th>课题</th><th>作物</th>' +
+      '<th>季节 / 学期</th><th>学段</th><th>内容状态</th><th>学生端</th><th>操作</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (state.topicDetail ? topicDetailHtml(state.topicDetail) : '') +
+      (state.objective ? objectiveHtml(state.objective) : '');
+  };
+
+  function topicDetailHtml(det) {
+    var t = det.topic || {};
+    var body;
+    if (t.content_status === 'skeleton') {
+      var need = (t.fill_required || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      var guide = det.fill_guide || {};
+      var gk = Object.keys(guide);
+      body = '<div class="callout warn">骨架课题：不能备课 / 组卷 / 答疑，学生端不可见。' +
+        '以下事项须教研组填写后，把 registry.json 的 content_status 改为 filled。</div>' +
+        '<h3>需补齐事项</h3><ul class="plain">' + need + '</ul>' +
+        (gk.length ? '<h3>填充指南</h3><table><thead><tr><th>字段</th><th>怎么填</th></tr></thead><tbody>' +
+          gk.map(function (k) {
+            var v = guide[k];
+            return '<tr><td>' + esc(k) + '</td><td>' + esc(typeof v === 'string' ? v : JSON.stringify(v)) + '</td></tr>';
+          }).join('') + '</tbody></table>' : '') +
+        '<p class="muted">注意：生成目标卡草案 ≠ 完成填充。草案一律 status=draft、无审核人，' +
+        '必须逐条实名审核后才能进入课题文件。</p>';
+    } else {
+      var card = det.data && det.data.objective_card;
+      var objs = ((card && card.objectives) || []).map(function (o) {
+        return '<li>' + esc(o.verb || '') + ' ' + esc(o.content || o.text || '') +
+          ' <span class="tag">' + esc(o.kp_code || '') + '</span></li>';
+      }).join('');
+      body = '<h3>目标卡（' + esc(det.band) + '）</h3>' +
+        (objs ? '<ul class="plain">' + objs + '</ul>' : '<div class="empty">该学段暂无目标卡</div>') +
+        '<p class="muted">已填充课题的目标卡为教研组确认版本，学生端可见。</p>';
+    }
+    return '<div class="card"><h2>课题详情 · ' + esc(t.name || det.code) + '</h2>' + body +
+      '<button type="button" class="btn" data-action="topic-close">收起</button></div>';
+  }
+
+  function objectiveHtml(r) {
+    var card = r.card || {};
+    var objs = (card.objectives || []).map(function (o) {
+      return '<li>' + esc(o.verb || '') + ' ' + esc(o.content || '（待填）') +
+        ' <span class="tag">' + esc(o.kp_code || '') + '</span>' +
+        (o.needs_human ? ' <span class="tag warn">待人工补全</span>' : '') + '</li>';
+    }).join('');
+    var issues = (r.issues || []).map(function (i) {
+      return '<li><span class="tag ' + (i.level === 'blocker' ? 'danger' : 'warn') + '">' +
+        esc(i.level) + '</span> ' + esc(i.msg) + '</li>';
+    }).join('');
+    return '<div class="card"><h2>目标卡草案 · ' + esc((r.topic || {}).name || '') + '</h2>' +
+      '<div class="callout info">生成即草案：status=' + esc(card.status || 'draft') +
+      '，reviewed_by=' + esc(card.reviewed_by == null ? 'null' : card.reviewed_by) + '</div>' +
+      '<div class="callout danger">这份草案 <strong>不是</strong>教学目标，不能直接进备课或学生端；' +
+      '须教研组逐条实名审核，且本操作不写回任何课题文件。</div>' +
+      '<h3>目标行（' + (card.objectives || []).length + '）</h3>' +
+      (objs ? '<ul class="plain">' + objs + '</ul>' : '<div class="empty">没有生成目标行</div>') +
+      (issues ? '<h3>校验结果</h3><ul class="plain">' + issues + '</ul>'
+              : '<p class="muted">校验无告警。</p>') +
+      '<div class="muted">模式：' + esc(r.mode || '') + '｜可发布：' +
+      (r.publishable ? '结构上可用（仍须人工审核）' : '否，存在 blocker') + '</div>' +
+      '<button type="button" class="btn" data-action="objective-close">收起</button></div>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 教师端 · 跨学段映射                                                  */
+  /* ------------------------------------------------------------------ */
+  VIEWS.kp = async function () {
+    var d = await api('/api/kp-map' + (state.kpBand ? '?band=' + encodeURIComponent(state.kpBand) : ''));
+    state.kpMap = d;
+    var chains = d.chains || [];
+    var body = chains.map(function (c) {
+      var cells = BANDS.map(function (b) {
+        var ss = (c.stages || []).filter(function (s) { return s.band === b.v; });
+        if (!ss.length) { return '<td class="muted">—（本学段不设）</td>'; }
+        return '<td>' + ss.map(function (s) {
+          return '<div><span class="tag">' + esc(s.kp_code) + '</span> ' + esc(s.focus || '') + '</div>';
+        }).join('') + '</td>';
+      }).join('');
+      return '<tr><td><strong>' + esc(c.concept) + '</strong><div class="muted">' +
+        esc(c.id) + '</div></td>' + cells + '</tr>';
+    }).join('');
+
+    $('main').innerHTML = head('知识点跨学段映射', '只描述同一概念在不同学段的进阶深度，不新增知识点。' +
+        '学段越界由三档边界判定，映射表本身不做拦截。') +
+      '<div class="card"><div class="row">' +
+        '<label class="field">只看学段<select id="k-band">' +
+          opts([{ v: '', t: '全部学段' }].concat(BANDS), state.kpBand) + '</select></label>' +
+        '<button type="button" class="btn" data-action="load-kp">筛选</button>' +
+        '<span class="tag">' + chains.length + ' 条链</span>' +
+      '</div></div>' +
+      '<div class="card"><h2>进阶链条</h2><table><thead><tr><th>概念</th>' +
+      BANDS.map(function (b) { return '<th>' + esc(b.t) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<div class="card"><h3>进阶说明</h3>' +
+      chains.map(function (c) {
+        return '<p><strong>' + esc(c.concept) + '</strong>：' + esc(c.progression || '') +
+          '<br><span class="muted">' + esc(c.curriculum_note || '') + '</span></p>';
+      }).join('') + '</div>';
   };
 
   /* ------------------------------------------------------------------ */
@@ -252,11 +462,89 @@
   };
 
   /* ------------------------------------------------------------------ */
+  /* 教师端 · 候选审核队列（round2 的 97 道，独立留痕，不写回主题库）        */
+  /* ------------------------------------------------------------------ */
+  VIEWS.queue = async function () {
+    var qs = [];
+    if (state.queueBand) { qs.push('band=' + encodeURIComponent(state.queueBand)); }
+    if (state.queueStatus) { qs.push('status=' + encodeURIComponent(state.queueStatus)); }
+    qs.push('limit=100');
+    var d = await api('/api/questions/queue?' + qs.join('&'));
+    state.queue = d;
+    var items = d.items || [];
+    var c = d.counts || {};
+    var picked = Object.keys(state.queuePick).filter(function (k) { return state.queuePick[k]; });
+
+    var rows = items.map(function (q) {
+      return '<tr>' +
+        '<td><input type="checkbox" data-pickq="' + esc(q.id) + '"' +
+          (state.queuePick[q.id] ? ' checked' : '') + '></td>' +
+        '<td>' + esc(q.id) + '</td>' +
+        '<td>' + esc(q.band) + ' / ' + esc(q.kp) + '</td>' +
+        '<td>' + esc(q.stem) + '</td>' +
+        '<td><span class="tag ' + (q.status === 'approved' ? 'ok' :
+          (q.status === 'rejected' ? 'danger' : 'warn')) + '">' + esc(q.status) + '</span></td>' +
+        '<td>' + esc(q.reviewed_by || '—') + '</td>' +
+        '</tr>';
+    }).join('');
+
+    $('main').innerHTML = head('候选审核队列', 'round2 的 97 道候选题。队列动作只写独立留痕，' +
+        '不写回 assess/questions.json —— 主题库仍保持 107 道全实名，C17 不重开。') +
+      '<div class="callout warn">这里的「通过」<strong>不会</strong>让题目立刻能组卷。' +
+      '真正入库需要走「题目审核」页对主题库操作，并逐题实名签字。</div>' +
+      '<div class="card"><div class="row">' +
+        '<label class="field">学段<select id="q-band2">' +
+          opts([{ v: '', t: '全部' }].concat(BANDS), state.queueBand || '') + '</select></label>' +
+        '<label class="field">状态<select id="q-status">' +
+          opts([{ v: '', t: '全部' }, { v: 'pending', t: '待审' },
+                { v: 'approved', t: '已通过' }, { v: 'rejected', t: '已驳回' }],
+               state.queueStatus || '') + '</select></label>' +
+        '<button type="button" class="btn" data-action="load-queue">筛选</button>' +
+        '<span class="tag">共 ' + (d.total || 0) + '</span>' +
+        '<span class="tag warn">待审 ' + (c.pending || 0) + '</span>' +
+        '<span class="tag ok">通过 ' + (c.approved || 0) + '</span>' +
+        '<span class="tag danger">驳回 ' + (c.rejected || 0) + '</span>' +
+      '</div></div>' +
+      '<div class="card"><h2>候选清单（第 1—' + items.length + ' 条，共 ' + (d.total || 0) + '）</h2>' +
+      (items.length ? '<table><thead><tr><th></th><th>编号</th><th>学段 / 知识点</th>' +
+        '<th>题干</th><th>状态</th><th>审核人</th></tr></thead><tbody>' + rows + '</tbody></table>'
+        : '<div class="empty">当前筛选没有候选题</div>') +
+      '</div>' +
+      '<div class="card"><h2>提交审核</h2>' +
+        '<div class="row">' +
+          '<label class="field">审核人真名<input type="text" id="q-by" value="' + esc(state.by) +
+            '" placeholder="例如：王景岱" size="18"></label>' +
+          '<label class="field">驳回理由<input type="text" id="q-note" placeholder="驳回时必填" size="28"></label>' +
+          '<label class="field"><span><input type="checkbox" id="q-dry"' +
+            (state.queueDry ? ' checked' : '') + '> 干跑（只预览，不落留痕）</span></label>' +
+        '</div>' +
+        '<div class="row">' +
+          '<button type="button" class="btn" data-action="queue-all">全选本页</button>' +
+          '<button type="button" class="btn" data-action="queue-clear">清空选择</button>' +
+          '<button type="button" class="btn primary" data-action="queue-review" data-act="approve">通过所选（' +
+            picked.length + '）</button>' +
+          '<button type="button" class="btn danger" data-action="queue-review" data-act="reject">驳回所选</button>' +
+        '</div>' +
+        '<p class="muted">「全选本页」最多 100 条；真实提交前建议先干跑核对条数。</p>' +
+      '</div>' +
+      (state.queueResult ? queueResultHtml(state.queueResult) : '');
+  };
+
+  function queueResultHtml(r) {
+    var recs = r.records || [];
+    return '<div class="card"><h2>上次提交结果</h2>' +
+      '<div class="callout ' + (r.dry ? 'info' : 'ok') + '">动作 ' + esc(r.action) +
+      '｜审核人 ' + esc(r.by || '—') + '｜' + (r.dry ? '干跑，未落留痕' : '已写独立留痕') +
+      '｜' + recs.length + ' 条</div>' +
+      '<pre>' + esc(JSON.stringify(recs.slice(0, 5), null, 2)) + '</pre></div>';
+  }
+
+  /* ------------------------------------------------------------------ */
   /* 教师端 · 掌握度看板                                                  */
   /* ------------------------------------------------------------------ */
   VIEWS.dashboard = async function () {
     var cid = state.classId || 'C506-01';
-    var d = await api('/api/dashboard?class_id=' + encodeURIComponent(cid));
+    var d = await api(withTopic('/api/dashboard?class_id=' + encodeURIComponent(cid)));
     state.dash = d;
     $('main').innerHTML = head('教师掌握度看板', '班级 → 小组 → 知识点，不含个人标识；错项分布比正确率更能指向误解。') +
       '<div class="card"><div class="row">' +
@@ -292,8 +580,10 @@
       '<div class="card"><div class="row">' +
         '<label class="field" style="flex:1;min-width:260px">你的问题<textarea id="q-text" rows="2" placeholder="例如：为什么番茄开花了不结果"></textarea></label>' +
         '<label class="field">学段<select id="q-band">' + opts(BANDS, '5-6') + '</select></label>' +
+        '<button type="button" class="btn" id="voice-btn" data-action="voice">语音输入</button>' +
         '<button type="button" class="btn primary" data-action="ask">提问</button>' +
-      '</div></div><div id="qa-body">' +
+      '</div><div class="muted">语音输入用浏览器自带识别，只在 Chrome / Edge 等支持 Web Speech API 的浏览器可用；' +
+        '不上传录音，转写结果直接填进输入框，可先改再提问。</div></div><div id="qa-body">' +
       (state.qa ? qaHtml(state.qa, state.qaLevel) : '<div class="empty">输入问题开始</div>') + '</div>';
   };
 
@@ -408,6 +698,41 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* 语音输入骨架（Web Speech API，浏览器自带，不引第三方 SDK）             */
+  /* ------------------------------------------------------------------ */
+  function startVoice() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      toast('当前浏览器不支持语音识别，请用 Chrome / Edge，或直接打字', true);
+      return;
+    }
+    var btn = $('voice-btn');
+    var rec = new SR();
+    rec.lang = 'zh-CN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = function (ev) {
+      var txt = (ev.results && ev.results[0] && ev.results[0][0] || {}).transcript || '';
+      var box = $('q-text');
+      if (box && txt) { box.value = (box.value ? box.value + ' ' : '') + txt; }
+      if (txt) { toast('已转写：' + txt); }
+    };
+    rec.onerror = function (ev) {
+      toast('语音识别失败：' + ((ev && ev.error) || '未知原因'), true);
+    };
+    rec.onend = function () {
+      if (btn) { btn.disabled = false; btn.textContent = '语音输入'; }
+    };
+    if (btn) { btn.disabled = true; btn.textContent = '正在听…'; }
+    try {
+      rec.start();
+    } catch (e) {
+      if (btn) { btn.disabled = false; btn.textContent = '语音输入'; }
+      toast('无法启动语音识别：' + String(e.message || e), true);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
   /* 事件                                                                */
   /* ------------------------------------------------------------------ */
   document.addEventListener('click', async function (ev) {
@@ -424,7 +749,8 @@
         state.planBand = $('p-band').value;
         state.planPeriod = Number($('p-period').value);
         state.lesson = await api('/api/lesson-plan', {
-          method: 'POST', body: { band: state.planBand, period: state.planPeriod }
+          method: 'POST', body: { band: state.planBand, period: state.planPeriod,
+                                  topic_id: state.topicId }
         });
         renderView();
         toast('三件套已生成');
@@ -438,7 +764,9 @@
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
         toast('已导出 JSON（改动在本页，不写回服务端）');
       } else if (act === 'print-cards') {
-        window.open('/api/task-cards/all/print?band=' + encodeURIComponent($('c-band').value), '_blank');
+        window.open('/api/task-cards/all/print?band=' +
+                    encodeURIComponent($('c-band').value) +
+                    '&topic_id=' + encodeURIComponent(state.topicId), '_blank');
       } else if (act === 'review') {
         state.by = $('r-by').value.trim();
         var body = { action: el.getAttribute('data-act'), by: state.by, note: $('r-note').value.trim() };
@@ -454,7 +782,8 @@
         if (!q) { toast('先写问题', true); return; }
         state.qa = await api('/api/qa', {
           method: 'POST', body: { question: q, band: $('q-band').value,
-                                  class_id: 'C506-01', grp_id: 'G01' }
+                                  class_id: 'C506-01', grp_id: 'G01',
+                                  topic_id: state.topicId }
         });
         state.qaLevel = 1;
         renderView();
@@ -467,8 +796,9 @@
       } else if (act === 'new-quiz') {
         state.picks = {};
         state.quizResult = null;
-        state.quiz = await api('/api/quiz?band=' + encodeURIComponent($('z-band').value) +
-                               '&n=' + encodeURIComponent($('z-n').value));
+        state.quiz = await api(withTopic('/api/quiz?band=' +
+                               encodeURIComponent($('z-band').value) +
+                               '&n=' + encodeURIComponent($('z-n').value)));
         renderView();
       } else if (act === 'submit-quiz') {
         var qs = state.quiz.questions || [];
@@ -492,6 +822,63 @@
         toast(queueLoad().length ? '部分作答已暂存，恢复网络后自动补传' : '整卷已提交');
       } else if (act === 'flush-outbox') {
         await flushOutbox(false);
+      } else if (act === 'go-topics') {
+        go('teacher', 'topics');
+      } else if (act === 'topic-detail') {
+        var code = el.getAttribute('data-code');
+        var band = state.planBand || '5-6';
+        state.objective = null;
+        state.topicDetail = await api('/api/topics/' + encodeURIComponent(code) +
+                                      '?band=' + encodeURIComponent(band));
+        state.topicDetail.code = code;
+        state.topicDetail.band = band;
+        renderView();
+      } else if (act === 'topic-close') {
+        state.topicDetail = null;
+        renderView();
+      } else if (act === 'objective') {
+        var oc = el.getAttribute('data-code');
+        state.topicDetail = null;
+        state.objective = await api('/api/objectives/generate', {
+          method: 'POST', body: { topic_id: oc, band: state.planBand || '5-6' }
+        });
+        toast('已生成草案（draft，未审核，不写回）');
+        renderView();
+      } else if (act === 'objective-close') {
+        state.objective = null;
+        renderView();
+      } else if (act === 'load-kp') {
+        state.kpBand = $('k-band').value;
+        renderView();
+      } else if (act === 'load-queue') {
+        state.queueBand = $('q-band2').value;
+        state.queueStatus = $('q-status').value;
+        state.queuePick = {};
+        renderView();
+      } else if (act === 'queue-all') {
+        (state.queue && state.queue.items || []).forEach(function (q) { state.queuePick[q.id] = true; });
+        renderView();
+      } else if (act === 'queue-clear') {
+        state.queuePick = {};
+        renderView();
+      } else if (act === 'queue-review') {
+        var pick = Object.keys(state.queuePick).filter(function (k) { return state.queuePick[k]; });
+        if (!pick.length) { toast('先勾选候选题', true); return; }
+        state.by = $('q-by').value.trim();
+        var payload = {
+          action: el.getAttribute('data-act'),
+          qids: pick,
+          by: state.by,
+          note: $('q-note').value.trim(),
+          dry: $('q-dry').checked
+        };
+        state.queueResult = await api('/api/questions/queue/review',
+                                      { method: 'POST', body: payload });
+        state.queueResult.dry = payload.dry;
+        toast(payload.dry ? '干跑完成，未落留痕' : '已写独立留痕（主题库未动）');
+        renderView();
+      } else if (act === 'voice') {
+        startVoice();
       }
     } catch (e) {
       toast(String(e.message || e), true);
@@ -512,6 +899,20 @@
     var t = ev.target;
     if (t.hasAttribute && t.hasAttribute('data-pick')) {
       state.picks[t.getAttribute('data-pick')] = t.value;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-pickq')) {
+      state.queuePick[t.getAttribute('data-pickq')] = !!t.checked;
+    }
+    if (t.id === 'topic-pick') {
+      state.topicId = t.value;
+      try { localStorage.setItem(TKEY, t.value); } catch (e) { /* 隐私模式忽略 */ }
+      /* 换课题后旧的备课稿与卷子都失效，避免拿番茄的稿子当成别的课题 */
+      state.lesson = null;
+      state.quiz = null;
+      state.quizResult = null;
+      state.topicDetail = null;
+      state.objective = null;
+      route();
     }
   });
 

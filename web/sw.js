@@ -8,10 +8,11 @@
  *   浏览器侧 Outbox 暂存，恢复网络后按 attempt_uid 幂等补传。
  * - 完全断网且无缓存的 API：返回结构化 503，前端能明确提示，不假装成功。
  */
-var CACHE = 'pcai-v0.1-1';
+var CACHE = 'pcai-v0.5-1';
 var SHELL = ['/', '/index.html', '/app.js', '/style.css', '/manifest.webmanifest'];
 var CACHEABLE = [
-  /^\/api\/topics\//,
+  /^\/api\/topics(\/|$)/,
+  /^\/api\/kp-map/,
   /^\/api\/task-cards/,
   /^\/api\/dashboard/,
   /^\/api\/questions\/pending$/

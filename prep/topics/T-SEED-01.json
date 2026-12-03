@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "version": "v0.5-skeleton",
+    "content_status": "skeleton",
+    "generated_by": "tools/init_topics.py",
+    "note": "骨架模板。教学目标、课时设计、任务卡、题目全部留空，须教研组按 fill_guide 填写并双人实名审核后，方可把 registry.json 的 content_status 改为 filled。系统不代填、不代签。"
+  },
+  "topic": {
+    "code": "T-SEED-01",
+    "name": "种子与育苗",
+    "name_status": "candidate",
+    "crop": "种子",
+    "season": "冬春",
+    "term": "2026-2027-1",
+    "status": "draft",
+    "reviewed_by": null
+  },
+  "cards": [],
+  "period_design": {},
+  "period_objectives": {},
+  "task_cards": {},
+  "fill_guide": {
+    "owner": "教研组：1 人主填目标卡与课时设计，1 人做学科与安全复核",
+    "status_rule": "填完仍为 draft；只有双人实名审核通过，才把 registry.json 的 content_status 改为 filled、topic_status 改为 published",
+    "objectives_rule": "目标须含可观察行为动词（说出 / 记录 / 测量 / 解释 / 设计 / 说明 / 比较 / 撰写），避免「了解」「体会」",
+    "kp_rule": "每条目标挂 1 个 kp_code，kp.band 必须与目标卡学段一致，课标条目号只从 kp 表取",
+    "safety_rule": "涉及农药、用电、锋利工具、过敏原的内容一律走三档边界评审，转人工类不得写进学生任务卡",
+    "question_rule": "AI 生成题一律 draft 入队，教研组逐条审核 + 实名补签后状态才为 approved；未审核题进卷率必须为 0",
+    "acceptance": [
+      "python tools/check_topics.py --check 全绿",
+      "python -m prep.selftest 全绿（新课题目标卡无 blocker）",
+      "python tools/check_papers.py 3 学段 × 8 卷覆盖零缺口",
+      "prep/registry.py 的 student_visible 对该课题为 true",
+      "签收单有两位真名、日期与结论"
+    ],
+    "not_allowed": [
+      "系统不代填教学目标、课标条目号、任务卡、题目",
+      "系统不代签、不把 reviewed_by 填成系统名或教研组名",
+      "骨架课题不得对学生端可见，不得进入备课 / 组卷 / 答疑"
+    ]
+  },
+  "fill_required": [
+    "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
+    "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
+    "三学段课时目标勾选种子 period_objectives",
+    "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
+    "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
+    "跨学段知识点映射写入 answer/kp_map.json",
+    "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
+    "教研组两人实名审核并在签收单签字"
+  ]
+}

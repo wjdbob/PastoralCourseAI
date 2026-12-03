@@ -30,7 +30,17 @@ class Course:
     """课题 + 三份目标卡 + 知识点索引 + 课时设计 + 课时勾选。"""
 
     def __init__(self, path: Optional[str] = None, kp_path: Optional[str] = None,
-                 selections_path: Optional[str] = None):
+                 selections_path: Optional[str] = None,
+                 topic_id: Optional[str] = None):
+        """topic_id 为 None 时完全走 v0.1 路径（读 prep/topic.json）。
+
+        v0.5：传 topic_id 时先过注册表闸 —— 骨架课题直接抛 TopicNotReady，
+        不加载空模板冒充可用内容，也不拿番茄的内容顶替别的课题。
+        """
+        if topic_id is not None and path is None:
+            from .registry import content_path, require_filled
+            require_filled(topic_id)
+            path = content_path(topic_id)
         raw = _load(path or os.path.join(_HERE, "topic.json"))
         self.topic = raw["topic"]
         self.meta = raw.get("meta", {})

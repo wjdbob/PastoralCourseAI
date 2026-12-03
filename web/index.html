@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f6e56">
-<meta name="description" content="田园校本课程教学智能体 v0.1 · 教师备课 / 审核 / 看板，学生答疑 / 自测">
-<title>田园校本课程 · 教学智能体 v0.1</title>
+<meta name="description" content="田园校本课程教学智能体 v0.5 · 课题库驱动：教师备课 / 课题库 / 跨学段映射 / 审核 / 看板，学生答疑 / 自测">
+<title>田园校本课程 · 教学智能体 v0.5</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,7 +14,11 @@
   <div class="brand">
     <span class="mark" aria-hidden="true"></span>
     <span>田园校本课程 · 教学智能体</span>
-    <span class="ver">v0.1</span>
+    <span class="ver">v0.5</span>
+  </div>
+  <div class="topic-picker">
+    <label for="topic-pick">课题</label>
+    <select id="topic-pick" aria-label="当前课题"></select>
   </div>
   <nav class="roles" aria-label="角色切换">
     <button type="button" data-role="teacher" class="role-btn">教师端</button>
@@ -28,8 +32,8 @@
     <div class="side-label" id="side-label">教师端</div>
     <nav id="menu" aria-label="功能菜单"></nav>
     <div class="side-foot">
-      <div>单课题闭环验证版</div>
-      <div class="muted">课题：番茄从开花到结果</div>
+      <div>v0.5 课题库预览版</div>
+      <div class="muted">课题在顶栏切换</div>
       <div class="muted">数据不含个人标识</div>
     </div>
   </aside>

@@ -85,14 +85,47 @@ def builtin_checks() -> list:
     chk("每个知识点至少 6 道（组卷可轮转）", not thin,
         f"{len(thin)} 个：{'、'.join(thin[:5])}")
 
-    # 接入层：API 端点数必须与技术方案 §4 一致（11 个，health 不计）
+    # 接入层：v0.1 契约端点必须仍是 11 个（技术方案 §4），v0.5 扩展独立计 5 个。
+    # 只数 ROUTES 列表，不把 ROUTES_V05 混进来 —— 否则契约数的断言会失效。
     svc = os.path.join(ROOT, "api", "service.py")
     if os.path.exists(svc):
         src = io.open(svc, encoding="utf-8").read()
-        n_api = len(re.findall(r'^\s*\(r"\^/api/', src, re.M)) - 1
-        chk("API 端点声明 = 11（技术方案 §4）", n_api == 11, f"实际 {n_api}")
+        head, sep, tail = src.partition("ROUTES_V05 = [")
+        n_api = len(re.findall(r'^\s*\(r"\^/api/', head, re.M)) - 1
+        n_v05 = len(re.findall(r'^\s*\(r"\^/api/', tail, re.M)) if sep else 0
+        chk("v0.1 契约端点声明 = 11（技术方案 §4）", n_api == 11, f"实际 {n_api}")
+        chk("v0.5 扩展端点声明 = 5", n_v05 == 5, f"实际 {n_v05}")
         chk("API 层零第三方依赖", "import fastapi" not in src
             and "import flask" not in src and "import requests" not in src)
+
+    # v0.5 课题库：6—8 个课题、只有 1 个已填充、骨架不得学生端可见
+    reg_path = os.path.join(ROOT, "prep", "topics", "registry.json")
+    if os.path.exists(reg_path):
+        reg = json.load(io.open(reg_path, encoding="utf-8"))
+        ts = reg.get("topics") or []
+        chk("课题库 6—8 个课题", 6 <= len(ts) <= 8, f"实际 {len(ts)}")
+        chk("课题编码唯一",
+            len({t.get("code") for t in ts}) == len(ts), "有重复 code")
+        chk("已填充课题只有 1 个（其余为骨架）",
+            sum(1 for t in ts if t.get("content_status") == "filled") == 1,
+            f"实际 {sum(1 for t in ts if t.get('content_status') == 'filled')}")
+        chk("骨架课题不得学生端可见",
+            not [t["code"] for t in ts
+                 if t.get("content_status") == "skeleton" and t.get("student_visible")])
+    else:
+        chk("课题库 6—8 个课题", False, "缺 prep/topics/registry.json")
+
+    # 跨学段映射：三条链起步，且不新增知识点（只引用 kp.json）
+    kp_map = os.path.join(ROOT, "answer", "kp_map.json")
+    if os.path.exists(kp_map):
+        km = json.load(io.open(kp_map, encoding="utf-8"))
+        chains = km.get("chains") or []
+        chk("跨学段映射至少 6 条链", len(chains) >= 6, f"实际 {len(chains)}")
+        chk("映射每条链都跨学段",
+            all(len({s["band"] for s in c.get("stages") or []}) >= 2 for c in chains),
+            "存在单学段链")
+    else:
+        chk("跨学段映射至少 6 条链", False, "缺 answer/kp_map.json")
 
     # 接入层前端：文件齐全 + Service Worker 不缓存写操作
     web = os.path.join(ROOT, "web")
@@ -155,6 +188,12 @@ def main(fast: bool = False) -> int:
         ("红队 50 条用例集结构检查", _cmd("-m", "answer.redteam", "--set", "all", "--lint")),
         ("组卷覆盖验收 · 3 学段 × 8 卷", _cmd("tools/check_papers.py")),
         ("API 层 11 端点 · 真实 HTTP 自检", _cmd("-m", "api.selftest")),
+        ("API 层 v0.5 扩展端点 · 真实 HTTP 自检", _cmd("-m", "api.selftest_v05")),
+        ("课题库 / 题库归属 / 跨学段映射校验", _cmd("tools/check_topics.py", "--check")),
+        ("目标卡草案生成器自测", _cmd("-m", "prep.objective_gen", "--selftest")),
+        ("候选审核队列自测", _cmd("-m", "assess.queue", "--selftest")),
+        ("候选审核队列结构校验", _cmd("-m", "assess.queue", "--check")),
+        ("题库 topic_id 回填校验", _cmd("tools/migrate_topic_ids.py", "--check")),
         ("C02 评分统计脚本自测", _cmd("tools/score_c02.py", "--demo")),
         ("真人材料回收校验器自测", _cmd("tools/check_human_evidence.py", "--demo")),
         ("round2 候选包 97 道结构校验", _cmd("tools/add_questions_round2.py", "--check")),
@@ -169,7 +208,7 @@ def main(fast: bool = False) -> int:
 
     # Node 是运行时不是第三方包；本机与 ubuntu-latest 自带，缺失时跳过即可
     if shutil.which("node"):
-        steps.append(("前端六视图冒烟 · Node", ["node", "tools/check_frontend.js"]))
+        steps.append(("前端九视图冒烟 · Node", ["node", "tools/check_frontend.js"]))
         steps.append(("PWA 浏览器脚本语法 · Node",
                       ["node", "--check", "tools/check_pwa_browser.js"]))
         if browser_available():
@@ -181,7 +220,7 @@ def main(fast: bool = False) -> int:
         print("  [SKIP] 未找到 node，跳过前端冒烟与 PWA 浏览器自动化（静态检查仍然生效）")
 
     print("=" * 78)
-    print("田园校本课程教学智能体 v0.1 · CI 验收")
+    print("田园校本课程教学智能体 v0.5 · CI 验收")
     print("=" * 78)
 
     failures, started, n_static = [], time.time(), 0

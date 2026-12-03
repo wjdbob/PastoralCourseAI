@@ -1,0 +1,3786 @@
+[
+  {
+    "id": "Q34-25",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "番茄茎上那些细细的卷须，主要是为了什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "攀附支架，让植株站稳"
+      },
+      {
+        "key": "B",
+        "text": "吸收土壤里的水分"
+      },
+      {
+        "key": "C",
+        "text": "把养分储存在须里"
+      },
+      {
+        "key": "D",
+        "text": "直接结出小番茄"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "把根的工作记到了卷须上",
+      "C": "卷须不是储存养分的器官",
+      "D": "果实长在花的位置，不长在卷须上"
+    }
+  },
+  {
+    "id": "Q34-26",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "番茄果实底下那几片像小绿帽子一样的东西，其实是花留下的哪一部分？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "花瓣"
+      },
+      {
+        "key": "B",
+        "text": "花萼"
+      },
+      {
+        "key": "C",
+        "text": "雄蕊"
+      },
+      {
+        "key": "D",
+        "text": "胚珠"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "花瓣通常谢了就落，不会留在果底下",
+      "C": "雄蕊负责产生花粉，不包在果实底下",
+      "D": "胚珠在子房里面，不是外面的绿片"
+    }
+  },
+  {
+    "id": "Q34-27",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "approved",
+    "source": "manual",
+    "stem": "把一粒番茄种子种进土里，发芽时最先钻出来的通常是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "一片叶子"
+      },
+      {
+        "key": "B",
+        "text": "一朵花"
+      },
+      {
+        "key": "C",
+        "text": "根"
+      },
+      {
+        "key": "D",
+        "text": "一个小番茄"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "叶要等根扎稳后才长出来",
+      "B": "花是植株长大后才会形成的",
+      "D": "果实要经过开花传粉，不会发芽时就有"
+    }
+  },
+  {
+    "id": "Q34-28",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "虽然我们平时看不见，番茄的根也是植株的组成部分。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "只把地上看得见的花果茎叶当植株，忘了地下的根也算"
+    }
+  },
+  {
+    "id": "Q34-29",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "番茄果实里的种子，是这株植物自己长出来的，不是人放进去的。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为种子像馅一样是人事先包进果实里的"
+    }
+  },
+  {
+    "id": "Q34-30",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "把一株番茄的六个部分分成两组，下面哪组分得对？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "根、茎、花 ／ 叶、果实、种子"
+      },
+      {
+        "key": "B",
+        "text": "根、果实 ／ 茎、叶、花、种子"
+      },
+      {
+        "key": "C",
+        "text": "叶、种子 ／ 根、茎、花、果实"
+      },
+      {
+        "key": "D",
+        "text": "根、茎、叶 ／ 花、果实、种子"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "把花分到了第一组",
+      "B": "把果实分到了第一组",
+      "C": "把种子分到了第一组"
+    }
+  },
+  {
+    "id": "Q34-31",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "蜜蜂在番茄花上采蜜时，哪种动作对结果最有帮助？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "身体沾着花粉，把花粉带到柱头上"
+      },
+      {
+        "key": "B",
+        "text": "把花蜜全部吸干净"
+      },
+      {
+        "key": "C",
+        "text": "把花瓣啃出小洞"
+      },
+      {
+        "key": "D",
+        "text": "把花萼摇下来"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "吸走花蜜本身不能完成传粉",
+      "C": "花瓣受损反而会影响结果",
+      "D": "花萼会留在果实底下，摇掉它帮不上忙"
+    }
+  },
+  {
+    "id": "Q34-32",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "approved",
+    "source": "manual",
+    "stem": "要给番茄花做人工授粉，下面哪种做法最合适？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "抓住整株使劲摇"
+      },
+      {
+        "key": "B",
+        "text": "用干净毛笔把花粉轻轻点到柱头上"
+      },
+      {
+        "key": "C",
+        "text": "把雄蕊摘下来贴在果皮上"
+      },
+      {
+        "key": "D",
+        "text": "往子房上喷很多水"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "用力摇花容易伤花，也不一定把花粉送到柱头",
+      "C": "果皮不是接受花粉的地方",
+      "D": "水冲不掉花粉，也不能代替传粉"
+    }
+  },
+  {
+    "id": "Q34-33",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一朵番茄花没有完成传粉，之后最可能看到什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "马上长成一个又大又红的番茄"
+      },
+      {
+        "key": "B",
+        "text": "这朵花变成更多朵花"
+      },
+      {
+        "key": "C",
+        "text": "花慢慢谢掉，刚鼓起的小果也黄萎脱落"
+      },
+      {
+        "key": "D",
+        "text": "结出一个没有籽的正常大果"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "没有完成传粉，子房通常不能正常发育",
+      "B": "花不会因为没有传粉就变出更多花",
+      "D": "普通番茄不授粉一般不能正常坐果"
+    }
+  },
+  {
+    "id": "Q34-34",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "花粉从花药落到雌蕊柱头上的过程，叫传粉。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「传粉」和「结果」混成一件事，传粉只是结果的前一步"
+    }
+  },
+  {
+    "id": "Q34-35",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "完成传粉和受精后，番茄花的子房会慢慢发育成果实。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为果实是花瓣变的，或直接由根变来的"
+    }
+  },
+  {
+    "id": "Q34-36",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "刚结出来的小番茄常常是绿色的，最能解释这一点的是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "因为它没有晒到太阳"
+      },
+      {
+        "key": "B",
+        "text": "因为它没有种子"
+      },
+      {
+        "key": "C",
+        "text": "因为它还不是果实"
+      },
+      {
+        "key": "D",
+        "text": "果实还没成熟，里面的物质正在慢慢变化"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "缺光的小果也不一定因此立刻变红",
+      "B": "有种子的绿果同样很常见",
+      "C": "小番茄已经是果实，只是未成熟"
+    }
+  },
+  {
+    "id": "Q34-37",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "观察番茄时，每天尽量固定在同一时间记录，主要是为了？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "减少不同时间带来的误差，方便前后比较"
+      },
+      {
+        "key": "B",
+        "text": "让记录本看起来整齐"
+      },
+      {
+        "key": "C",
+        "text": "让番茄长得更快"
+      },
+      {
+        "key": "D",
+        "text": "避免给番茄浇水"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "整齐是形式，固定时间主要是为了数据可比",
+      "C": "记录时间不会直接催植株长大",
+      "D": "记录和浇水是两件事，固定时间不防浇水"
+    }
+  },
+  {
+    "id": "Q34-38",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "要量番茄植株有多高，下面哪个工具最合适？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "弹簧秤"
+      },
+      {
+        "key": "B",
+        "text": "直尺或软尺"
+      },
+      {
+        "key": "C",
+        "text": "温度计"
+      },
+      {
+        "key": "D",
+        "text": "量杯"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "秤称的是重量，不是高度",
+      "C": "温度计量的是温度",
+      "D": "量杯量的是体积"
+    }
+  },
+  {
+    "id": "Q34-39",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "记录番茄叶子的颜色时，下面哪种写法最有用？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "叶子很好看"
+      },
+      {
+        "key": "B",
+        "text": "叶子很香"
+      },
+      {
+        "key": "C",
+        "text": "叶片深绿色，新叶偏浅绿"
+      },
+      {
+        "key": "D",
+        "text": "我今天心情很好"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "好看是主观感受，别人无法对照",
+      "B": "气味不能替代颜色记录",
+      "D": "心情与叶片颜色无关"
+    }
+  },
+  {
+    "id": "Q34-40",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "观察时忘了记录，过几天可以凭大概印象补一串数字上去。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把「补记录」当成「补真实数据」，凭记忆写的数会失真"
+    }
+  },
+  {
+    "id": "Q34-41",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "同一位置量三次取平均，可以减少一次量歪带来的偶然误差。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得量一次就够了，没意识到单次测量会有偏差"
+    }
+  },
+  {
+    "id": "Q34-42",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "发现记录表上的数和实际看到的不一样，最应该怎么做？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接把整页撕掉"
+      },
+      {
+        "key": "B",
+        "text": "改成自己觉得应该的数"
+      },
+      {
+        "key": "C",
+        "text": "不改也不告诉任何人"
+      },
+      {
+        "key": "D",
+        "text": "重新观察核对，并在旁边注明哪里改了"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "撕掉就丢了为什么改的线索",
+      "B": "这是编数据，不是核记录",
+      "C": "错误记录留着会误导后面的判断"
+    }
+  },
+  {
+    "id": "Q34-43",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "用小铲子松土时，哪种做法更安全？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "双手握柄，刃口朝下，远离自己的脚"
+      },
+      {
+        "key": "B",
+        "text": "单手拿着铲子挥着走"
+      },
+      {
+        "key": "C",
+        "text": "把铲子含在嘴里跑"
+      },
+      {
+        "key": "D",
+        "text": "朝同学的方向递铲子"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "挥动中的铲子容易伤到自己或别人",
+      "C": "既容易摔倒，也可能划伤口腔",
+      "D": "刃口对着人很不安全"
+    }
+  },
+  {
+    "id": "Q34-44",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "给番茄浇完水后，水管和水勺应该怎样处理？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "随手丢在番茄苗旁边"
+      },
+      {
+        "key": "B",
+        "text": "放回指定位置，不挡在畦边"
+      },
+      {
+        "key": "C",
+        "text": "一直泡在水池里"
+      },
+      {
+        "key": "D",
+        "text": "带回家下次再用"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "会绊倒人，也可能压倒苗",
+      "C": "既不卫生，也容易发霉",
+      "D": "公物不应擅自带走"
+    }
+  },
+  {
+    "id": "Q34-45",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "发现劳动工具坏了，学生应该怎么做？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "凑合着继续用"
+      },
+      {
+        "key": "B",
+        "text": "自己拿刀拆开修"
+      },
+      {
+        "key": "C",
+        "text": "告诉老师，先不再使用这件工具"
+      },
+      {
+        "key": "D",
+        "text": "藏起来不让人知道"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "坏工具容易伤人",
+      "B": "学生不应自行修理有刃工具",
+      "D": "藏起来会让下一位使用者再遇到危险"
+    }
+  },
+  {
+    "id": "Q34-46",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "劳动时不追逐打闹，既保护自己，也保护番茄苗。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得「跑一跑没关系」，忽略了拥挤中会踩苗、摔倒"
+    }
+  },
+  {
+    "id": "Q34-47",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "用软尺量株高时，可以把软尺绕在脖子上甩着玩。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把测量工具当玩具，软尺绕颈可能造成危险"
+    }
+  },
+  {
+    "id": "Q34-48",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "给番茄苗拔草时，怎样做最不容易伤到番茄的根？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "抓住苗往上拔，把草一起带出来"
+      },
+      {
+        "key": "B",
+        "text": "用铲子贴着苗猛挖"
+      },
+      {
+        "key": "C",
+        "text": "不管苗在哪，一大片连根拔"
+      },
+      {
+        "key": "D",
+        "text": "一只手扶住苗的基部，另一只手轻轻拔草"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "会把番茄根也拔松甚至拔断",
+      "B": "很容易挖断近地面的根",
+      "C": "番茄苗也会被一起拔掉"
+    }
+  },
+  {
+    "id": "Q56-48",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "番茄花的雄蕊中，直接产生花粉的结构是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "花药"
+      },
+      {
+        "key": "B",
+        "text": "花丝"
+      },
+      {
+        "key": "C",
+        "text": "柱头"
+      },
+      {
+        "key": "D",
+        "text": "子房"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "花丝是支撑花药的小柄，不产生花粉",
+      "C": "柱头是接受花粉的地方",
+      "D": "子房将来发育成果实"
+    }
+  },
+  {
+    "id": "Q56-49",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "雌蕊柱头最重要的作用是什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己产生花粉"
+      },
+      {
+        "key": "B",
+        "text": "接受落到上面的花粉"
+      },
+      {
+        "key": "C",
+        "text": "发育成果实"
+      },
+      {
+        "key": "D",
+        "text": "吸收土壤中的水"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "产生花粉的是雄蕊的花药",
+      "C": "发育成果实的是子房",
+      "D": "柱头在花上，不负责从土里吸水"
+    }
+  },
+  {
+    "id": "Q56-50",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "自花传粉的植物，花粉通常从哪里来、到哪里去？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "从一株植物传到另一株上"
+      },
+      {
+        "key": "B",
+        "text": "从花瓣传到花瓣"
+      },
+      {
+        "key": "C",
+        "text": "同一朵花或同株的花上，落到雌蕊柱头上"
+      },
+      {
+        "key": "D",
+        "text": "从根传到茎"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "这更像异花传粉",
+      "B": "花瓣不是接受花粉的结构",
+      "D": "根和茎不参与传粉"
+    }
+  },
+  {
+    "id": "Q56-51",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "雄蕊通常由花药和花丝两部分组成。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把雄蕊和雌蕊的结构混了，或只记得花药忘了花丝"
+    }
+  },
+  {
+    "id": "Q56-52",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "大棚番茄开花时几乎没有昆虫，坐果率偏低。最直接的改善办法是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只增加浇水量"
+      },
+      {
+        "key": "B",
+        "text": "只多施氮肥"
+      },
+      {
+        "key": "C",
+        "text": "把部分叶片摘掉"
+      },
+      {
+        "key": "D",
+        "text": "人工辅助授粉或引入适合的授粉昆虫"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "水不能代替传粉",
+      "B": "肥料不能替代花粉落到柱头上",
+      "C": "摘叶不能完成传粉"
+    }
+  },
+  {
+    "id": "Q56-53",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "我们吃的番茄果肉，主要由花的哪一部分发育而来？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "子房壁"
+      },
+      {
+        "key": "B",
+        "text": "柱头"
+      },
+      {
+        "key": "C",
+        "text": "花药"
+      },
+      {
+        "key": "D",
+        "text": "花瓣"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "柱头接受花粉，不发育成果肉",
+      "C": "花药产生花粉，不发育成果肉",
+      "D": "花瓣通常凋落，不变成主要果肉"
+    }
+  },
+  {
+    "id": "Q56-54",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "approved",
+    "source": "manual",
+    "stem": "完成受精后，胚珠接下来会发育成什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "果皮"
+      },
+      {
+        "key": "B",
+        "text": "种子"
+      },
+      {
+        "key": "C",
+        "text": "花萼"
+      },
+      {
+        "key": "D",
+        "text": "花粉管"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "果皮主要由子房壁发育而来",
+      "C": "花萼留在果实底部，不发育成种子",
+      "D": "花粉管是完成受精前运输花粉的通道"
+    }
+  },
+  {
+    "id": "Q56-55",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一般来说，受精后子房发育成果实，胚珠发育成种子。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把子房和胚珠的发育结果记反了"
+    }
+  },
+  {
+    "id": "Q56-56",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一朵番茄花没有完成受精，之后最可能出现？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "正常长成大番茄"
+      },
+      {
+        "key": "B",
+        "text": "变成一株新番茄"
+      },
+      {
+        "key": "C",
+        "text": "花和幼果逐渐黄萎脱落"
+      },
+      {
+        "key": "D",
+        "text": "立刻结出更多花"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "没有完成受精通常不能正常发育",
+      "B": "花不会直接变成植株",
+      "D": "未受精不会让花增殖"
+    }
+  },
+  {
+    "id": "Q56-57",
+    "band": "5-6",
+    "kp": "SCI-5-6-03",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "绿色叶片进行光合作用，主要在哪种细胞结构里？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "液泡"
+      },
+      {
+        "key": "B",
+        "text": "细胞核"
+      },
+      {
+        "key": "C",
+        "text": "细胞壁"
+      },
+      {
+        "key": "D",
+        "text": "叶绿体"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "液泡主要储存细胞液，不是光合作用场所",
+      "B": "细胞核含遗传物质，不是光合作用场所",
+      "C": "细胞壁起支持保护作用"
+    }
+  },
+  {
+    "id": "Q56-58",
+    "band": "5-6",
+    "kp": "SCI-5-6-03",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "approved",
+    "source": "manual",
+    "stem": "光合作用过程中，植物吸收什么、释放什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "吸收二氧化碳，释放氧气"
+      },
+      {
+        "key": "B",
+        "text": "吸收氧气，释放二氧化碳"
+      },
+      {
+        "key": "C",
+        "text": "吸收氧气，释放水汽"
+      },
+      {
+        "key": "D",
+        "text": "吸收水，释放氮气"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "这是呼吸作用的变化",
+      "C": "不是光合作用的主要物质变化",
+      "D": "氮气不是光合作用的产物"
+    }
+  },
+  {
+    "id": "Q56-59",
+    "band": "5-6",
+    "kp": "SCI-5-6-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "叶片一部分被黑纸遮住，光照后用碘液检验，遮光部分不变蓝。这个结果说明？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "叶片完全没有生命"
+      },
+      {
+        "key": "B",
+        "text": "遮光部分没有进行光合作用，没有产生淀粉"
+      },
+      {
+        "key": "C",
+        "text": "碘液坏了"
+      },
+      {
+        "key": "D",
+        "text": "植物只进行呼吸作用"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "只能说明遮光处不进行光合作用",
+      "C": "未遮光部分变蓝可作对照",
+      "D": "整株植物不是只进行呼吸"
+    }
+  },
+  {
+    "id": "Q56-60",
+    "band": "5-6",
+    "kp": "SCI-5-6-03",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "光是绿色植物进行光合作用不可缺少的条件。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把光合作用和呼吸作用混淆，以为夜里也能光合"
+    }
+  },
+  {
+    "id": "Q56-61",
+    "band": "5-6",
+    "kp": "SCI-5-6-03",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "夜间叶片不进行光合作用，但植株仍会通过呼吸作用消耗有机物。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为「黑天就什么都停了」，忽略呼吸作用持续进行"
+    }
+  },
+  {
+    "id": "Q56-62",
+    "band": "5-6",
+    "kp": "SCI-5-6-03",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 65,
+    "status": "approved",
+    "source": "manual",
+    "stem": "想让大棚番茄积累更多有机物，下面哪项最合理？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "越密越好，种得越多越好"
+      },
+      {
+        "key": "B",
+        "text": "白天也把棚遮得严严实实"
+      },
+      {
+        "key": "C",
+        "text": "合理密植并保持通风，让多数叶片都能得到光"
+      },
+      {
+        "key": "D",
+        "text": "把大部分叶子摘掉"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "过度密植会让叶片互相遮光",
+      "B": "缺光会抑制光合作用",
+      "D": "叶是主要光合器官，摘太多反而减产"
+    }
+  },
+  {
+    "id": "Q56-63",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "探究「搭支架能否提高番茄产量」时，自变量是什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "番茄的品种"
+      },
+      {
+        "key": "B",
+        "text": "每天浇多少水"
+      },
+      {
+        "key": "C",
+        "text": "土壤有多肥"
+      },
+      {
+        "key": "D",
+        "text": "有没有搭支架"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "品种应保持相同，否则分不清原因",
+      "B": "浇水应保持相同",
+      "C": "土壤肥力应尽量一致"
+    }
+  },
+  {
+    "id": "Q56-64",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "做上面的对照实验时，两组番茄应该怎样安排才合理？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "除支架外，品种、浇水、光照等条件尽量一致"
+      },
+      {
+        "key": "B",
+        "text": "一组浇水多、一组浇水少"
+      },
+      {
+        "key": "C",
+        "text": "一组用大苗、一组用小苗"
+      },
+      {
+        "key": "D",
+        "text": "一组在阳处、一组在阴处"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "同时改了多个条件就无法归因",
+      "C": "苗的大小会干扰结果",
+      "D": "光照也是重要变量"
+    }
+  },
+  {
+    "id": "Q56-65",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "每组用多株番茄而不是只挑一株，主要是为了？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "让实验看起来更热闹"
+      },
+      {
+        "key": "B",
+        "text": "减少偶然因素，让结果更可靠"
+      },
+      {
+        "key": "C",
+        "text": "保证每株长得一样"
+      },
+      {
+        "key": "D",
+        "text": "避免记录数据"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "数量不是形式，是为了可靠性",
+      "C": "多株也不能保证完全一样",
+      "D": "多株恰恰要记录更多数据"
+    }
+  },
+  {
+    "id": "Q56-66",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "对照实验一次尽量只改变一个条件，才容易判断结果差异由谁造成。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得改的条件越多实验越丰富，其实多变量会失去归因能力"
+    }
+  },
+  {
+    "id": "Q56-67",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "实验结果和原来的猜想不一样，最合适的做法是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "把数据改到符合猜想"
+      },
+      {
+        "key": "B",
+        "text": "只写符合猜想的结论"
+      },
+      {
+        "key": "C",
+        "text": "如实记录，分析可能原因，必要时重做"
+      },
+      {
+        "key": "D",
+        "text": "把不合的数据全部删掉"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "这是编造结果",
+      "B": "结论必须建立在真实数据上",
+      "D": "不能为了好看选择性删除"
+    }
+  },
+  {
+    "id": "Q56-68",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "要展示一株番茄四周内株高的连续变化，最合适的图表是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只写一句「长高了」"
+      },
+      {
+        "key": "B",
+        "text": "一张不标日期的照片"
+      },
+      {
+        "key": "C",
+        "text": "把四个数字随便列成一列"
+      },
+      {
+        "key": "D",
+        "text": "折线图"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "文字没有呈现连续变化",
+      "B": "照片看不出数值趋势",
+      "C": "缺少直观的趋势呈现"
+    }
+  },
+  {
+    "id": "Q56-69",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "画株高随时间变化的折线图时，横轴通常放什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "时间（第几周、几月几日）"
+      },
+      {
+        "key": "B",
+        "text": "株高数值"
+      },
+      {
+        "key": "C",
+        "text": "叶片颜色"
+      },
+      {
+        "key": "D",
+        "text": "植株数量"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "株高通常放纵轴",
+      "C": "颜色不是横轴的时间变量",
+      "D": "数量与株高变化趋势无关"
+    }
+  },
+  {
+    "id": "Q56-70",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "折线图纵轴的单位和刻度应该怎样处理？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "不写单位，让人猜"
+      },
+      {
+        "key": "B",
+        "text": "写清单位，刻度间隔保持一致"
+      },
+      {
+        "key": "C",
+        "text": "每段用不同刻度"
+      },
+      {
+        "key": "D",
+        "text": "只标最大值，不标其他点"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "没有单位的数值无法准确解读",
+      "C": "会扭曲变化趋势",
+      "D": "会丢失变化信息"
+    }
+  },
+  {
+    "id": "Q56-71",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "折线图能显示两个量一起变化的趋势，但不能单凭图形证明因果关系。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「一起变」直接当成「一个导致另一个」"
+    }
+  },
+  {
+    "id": "Q56-72",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "两组番茄的株高折线在第三周交叉，最合理的理解是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "两组所有时间都一样"
+      },
+      {
+        "key": "B",
+        "text": "数据一定错了"
+      },
+      {
+        "key": "C",
+        "text": "前两周一组高，第三周起另一组反超"
+      },
+      {
+        "key": "D",
+        "text": "两组永远无法比较"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "交叉说明有先后变化",
+      "B": "交叉本身是正常现象",
+      "D": "折线图正是用来比较的"
+    }
+  },
+  {
+    "id": "Q56-73",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "折线图只有两个数据点时，下面哪种做法最严谨？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "把两点间描得特别平滑"
+      },
+      {
+        "key": "B",
+        "text": "凭空补几个中间点"
+      },
+      {
+        "key": "C",
+        "text": "隐藏数据点只留结论"
+      },
+      {
+        "key": "D",
+        "text": "注明数据少，不急于下普遍结论"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "两点不足以支持平滑趋势",
+      "B": "补点就是编数据",
+      "C": "读者无法核查"
+    }
+  },
+  {
+    "id": "Q56-74",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "两组番茄平均株高都是 40 cm，但甲组都在 38—42 cm，乙组在 20—60 cm。下列说法正确的是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "两组平均水平相近，但乙组波动更大"
+      },
+      {
+        "key": "B",
+        "text": "两组完全一样"
+      },
+      {
+        "key": "C",
+        "text": "乙组一定更好"
+      },
+      {
+        "key": "D",
+        "text": "甲组数据是假的"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "波动不同就不能说完全一样",
+      "C": "波动大不代表更好",
+      "D": "甲组数据波动小并不假"
+    }
+  },
+  {
+    "id": "Q56-75",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "记录里出现一个明显不合理的大数，第一步应该做什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接删掉"
+      },
+      {
+        "key": "B",
+        "text": "核对原始记录和测量过程"
+      },
+      {
+        "key": "C",
+        "text": "改成看起来合理的数"
+      },
+      {
+        "key": "D",
+        "text": "假装没看见"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "未核对就删会丢信息",
+      "C": "没有依据的修改是编数据",
+      "D": "异常值会影响结论"
+    }
+  },
+  {
+    "id": "Q56-76",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一组果重数据中「最大值减最小值」得到的量，能反映什么？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "平均数"
+      },
+      {
+        "key": "B",
+        "text": "中位数"
+      },
+      {
+        "key": "C",
+        "text": "这组数据的极差，也就是波动范围"
+      },
+      {
+        "key": "D",
+        "text": "样本总数"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "平均数是总和除以个数",
+      "B": "中位数是排序后居中的数",
+      "D": "极差与个数不是一回事"
+    }
+  },
+  {
+    "id": "Q56-77",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "只要知道一组的平均数，就能代表这组里每一个个体。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把「整体平均水平」当成「每个个体都一样」"
+    }
+  },
+  {
+    "id": "Q56-78",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "在操作规范的前提下，多次测量取平均可以减小随机误差。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得多测几次没意义，或以为能消除所有误差"
+    }
+  },
+  {
+    "id": "Q56-79",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "比较两组番茄的实验结果时，下面哪种做法最全面？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只比谁的最大值大"
+      },
+      {
+        "key": "B",
+        "text": "只比平均数"
+      },
+      {
+        "key": "C",
+        "text": "只比果实颜色"
+      },
+      {
+        "key": "D",
+        "text": "同时看平均数、波动大小和样本数量"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "极值容易被偶然因素影响",
+      "B": "会忽略两组稳定性差异",
+      "C": "颜色不能代表产量高低"
+    }
+  },
+  {
+    "id": "Q56-80",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "给番茄打杈，主要是摘除哪一部分？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "叶腋处萌发的侧枝"
+      },
+      {
+        "key": "B",
+        "text": "健康的主茎"
+      },
+      {
+        "key": "C",
+        "text": "全部叶片"
+      },
+      {
+        "key": "D",
+        "text": "所有花和幼果"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "主茎是植株骨架，不能当侧枝摘",
+      "C": "叶片要进行光合作用",
+      "D": "花果是收获对象"
+    }
+  },
+  {
+    "id": "Q56-81",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "给番茄绑蔓时，绳子应该怎样松紧？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "越紧越好"
+      },
+      {
+        "key": "B",
+        "text": "固定住植株，但留一点生长空间，不勒茎"
+      },
+      {
+        "key": "C",
+        "text": "完全不用绑"
+      },
+      {
+        "key": "D",
+        "text": "把绳子绑在果柄上"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "会勒伤茎，影响养分运输",
+      "C": "植株容易倒伏",
+      "D": "果柄受伤会影响果实"
+    }
+  },
+  {
+    "id": "Q56-82",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "给番茄搭支架，比较合适的时机是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "等倒伏后再搭"
+      },
+      {
+        "key": "B",
+        "text": "等果实全部采收后"
+      },
+      {
+        "key": "C",
+        "text": "植株长到一定高度、尚未倒伏时及时搭"
+      },
+      {
+        "key": "D",
+        "text": "刚播种就搭得很高"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "倒伏后茎容易折断，也影响后续管理",
+      "B": "那时搭架没有意义",
+      "D": "小苗并不需要很高的支架"
+    }
+  },
+  {
+    "id": "Q56-83",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "整枝不是侧枝越早摘得越多越好，还要看植株长势和栽培方式。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「整枝」理解成「见枝就摘」，忽略长势和栽培方式"
+    }
+  },
+  {
+    "id": "Q56-84",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "发现绑蔓的绳子已经勒进番茄主茎，最合适的处理是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "继续绑紧防止下滑"
+      },
+      {
+        "key": "B",
+        "text": "只把绳子剪断就不管"
+      },
+      {
+        "key": "C",
+        "text": "猛浇很多水"
+      },
+      {
+        "key": "D",
+        "text": "及时松绑或换绑法，并检查茎的受伤情况"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "会加重勒伤",
+      "B": "要检查伤口和植株固定",
+      "C": "浇水不能解决绳子勒伤"
+    }
+  },
+  {
+    "id": "Q79-37",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "绿色植物光合作用制造的主要有机物，最恰当的概括是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "糖类等有机物"
+      },
+      {
+        "key": "B",
+        "text": "水和无机盐"
+      },
+      {
+        "key": "C",
+        "text": "二氧化碳"
+      },
+      {
+        "key": "D",
+        "text": "氧气"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "水和无机盐主要是吸收来的原料",
+      "C": "二氧化碳是原料，不是制造的有机物",
+      "D": "氧气是释放的产物之一，不是主要有机物"
+    }
+  },
+  {
+    "id": "Q79-38",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "在源—库关系中，成熟叶片通常被看作「源」，主要是因为它们？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只消耗有机物"
+      },
+      {
+        "key": "B",
+        "text": "进行光合作用，制造并输出有机物"
+      },
+      {
+        "key": "C",
+        "text": "只吸收水和无机盐"
+      },
+      {
+        "key": "D",
+        "text": "只负责储存养分"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "只消耗不制造就不能成为源",
+      "C": "吸收水和无机盐主要不是源的核心特征",
+      "D": "成熟叶主要功能是制造输出"
+    }
+  },
+  {
+    "id": "Q79-39",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "大棚番茄夜间适当降低温度，有时能提高产量，主要因为？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "夜间也能明显增强光合作用"
+      },
+      {
+        "key": "B",
+        "text": "让植株完全停止生长"
+      },
+      {
+        "key": "C",
+        "text": "降低呼吸作用对有机物的消耗，净积累增加"
+      },
+      {
+        "key": "D",
+        "text": "让根系停止吸水"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "夜间没有光，不能进行光合作用",
+      "B": "降温不等于完全停长",
+      "D": "降温不一定让根停止吸水"
+    }
+  },
+  {
+    "id": "Q79-40",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "光合作用合成有机物，呼吸作用则分解有机物并释放能量。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把两种作用的方向记反，以为呼吸也制造有机物"
+    }
+  },
+  {
+    "id": "Q79-41",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "只要白天有光照，植物就一定会净积累有机物并持续长大。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "忽略呼吸作用也在消耗有机物，净积累取决于两者的差"
+    }
+  },
+  {
+    "id": "Q79-42",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 60,
+    "status": "approved",
+    "source": "manual",
+    "stem": "从增强「源」的角度看，下面哪项措施最合理？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "摘掉大部分叶片让果实晒太阳"
+      },
+      {
+        "key": "B",
+        "text": "长期遮光减少蒸腾"
+      },
+      {
+        "key": "C",
+        "text": "只增加果实数量"
+      },
+      {
+        "key": "D",
+        "text": "保护健康叶片，保持适宜光照和叶面积"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "叶片少了，源反而变弱",
+      "B": "缺光会削弱光合作用",
+      "C": "增加库不能直接增强源"
+    }
+  },
+  {
+    "id": "Q79-43",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "植物体内运输水、无机盐和有机物的结构，属于哪一类组织？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "输导组织"
+      },
+      {
+        "key": "B",
+        "text": "保护组织"
+      },
+      {
+        "key": "C",
+        "text": "分生组织"
+      },
+      {
+        "key": "D",
+        "text": "机械组织"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "保护组织主要覆盖体表",
+      "C": "分生组织主要分裂产生新细胞",
+      "D": "机械组织主要起支持作用"
+    }
+  },
+  {
+    "id": "Q79-44",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "筛管运输有机物的方向，最准确的说法是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "永远只从下往上"
+      },
+      {
+        "key": "B",
+        "text": "一般从制造有机物的源运向需要或储存的库，可向上或向下"
+      },
+      {
+        "key": "C",
+        "text": "永远只从上往下"
+      },
+      {
+        "key": "D",
+        "text": "不随源库关系改变"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "韧皮部运输不是固定向上",
+      "C": "源也可能在地下或茎的不同位置",
+      "D": "运输方向与源库关系密切"
+    }
+  },
+  {
+    "id": "Q79-45",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "导管和筛管最主要的区别是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "导管运有机物，筛管运水"
+      },
+      {
+        "key": "B",
+        "text": "两者都只运氧气"
+      },
+      {
+        "key": "C",
+        "text": "导管主要运水和无机盐，筛管主要运有机物"
+      },
+      {
+        "key": "D",
+        "text": "两者都不在茎里"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "两者运输的物质记反了",
+      "B": "它们都不是以运氧气为主",
+      "D": "它们都可出现在茎的维管束中"
+    }
+  },
+  {
+    "id": "Q79-46",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "成熟的导管细胞通常没有原生质体，形成适合输水的中空管道。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为导管像筛管一样有活跃的细胞质参与运输"
+    }
+  },
+  {
+    "id": "Q79-47",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "筛管主要运输有机物，导管主要运输水和无机盐。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把两种维管束结构的运输功能对调"
+    }
+  },
+  {
+    "id": "Q79-48",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 70,
+    "status": "approved",
+    "source": "manual",
+    "stem": "环剥实验结果最直接支持了下列哪项判断？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "木质部导管完全不运输水"
+      },
+      {
+        "key": "B",
+        "text": "气孔是有机物运输通道"
+      },
+      {
+        "key": "C",
+        "text": "根吸收水不需要任何结构"
+      },
+      {
+        "key": "D",
+        "text": "树皮中的韧皮部筛管承担有机物运输，被切断后运输受阻"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "环剥去的是树皮，导管并未被切断",
+      "B": "气孔主要与气体和蒸腾有关",
+      "C": "根吸水仍依赖完好的木质部"
+    }
+  },
+  {
+    "id": "Q79-49",
+    "band": "7-9",
+    "kp": "BIO-7-9-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "能够稳定遗传给后代的变异，最主要的遗传基础是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "遗传物质发生了可传递的改变"
+      },
+      {
+        "key": "B",
+        "text": "只是多浇了一次水"
+      },
+      {
+        "key": "C",
+        "text": "只是被修剪过"
+      },
+      {
+        "key": "D",
+        "text": "只是换了一个花盆"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "单次环境变化通常不能稳定遗传",
+      "C": "修剪造成的形态变化不是遗传物质改变",
+      "D": "花盆属于环境因素"
+    }
+  },
+  {
+    "id": "Q79-50",
+    "band": "7-9",
+    "kp": "BIO-7-9-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "想通过留种选育更稳定的优良番茄，哪种做法更可靠？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只挑一季里最大的一颗果留种"
+      },
+      {
+        "key": "B",
+        "text": "连续多季观察同一株系，筛选稳定表现的植株留种"
+      },
+      {
+        "key": "C",
+        "text": "只看果实颜色不看产量"
+      },
+      {
+        "key": "D",
+        "text": "把不同品种混种后随机留种"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "单果可能受偶然环境强烈影响",
+      "C": "颜色不能代表综合优良性状",
+      "D": "难以保持和评估目标性状"
+    }
+  },
+  {
+    "id": "Q79-51",
+    "band": "7-9",
+    "kp": "BIO-7-9-03",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 65,
+    "status": "approved",
+    "source": "manual",
+    "stem": "同一番茄品种在甲地块高产、乙地块明显减产，这种现象最能说明？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "品种完全是假的"
+      },
+      {
+        "key": "B",
+        "text": "地块肥沃程度完全没有影响"
+      },
+      {
+        "key": "C",
+        "text": "品种表现受环境影响，存在品种与环境互作的可能"
+      },
+      {
+        "key": "D",
+        "text": "只要换品种就一定能高产"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "结果差异不能否定品种真实性",
+      "B": "环境正是可能的原因",
+      "D": "还需要考虑品种与当地环境是否匹配"
+    }
+  },
+  {
+    "id": "Q79-52",
+    "band": "7-9",
+    "kp": "BIO-7-9-03",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一般环境条件引起的不可遗传变异，不会直接变成后代的遗传性状。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「这株长得壮」误认为「种子一定继承这种强壮」"
+    }
+  },
+  {
+    "id": "Q79-53",
+    "band": "7-9",
+    "kp": "BIO-7-9-03",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "某品种在一个地块一季高产，就足以证明它在所有地块都会高产。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "忽略地点、年份、管理方式等环境差异"
+    }
+  },
+  {
+    "id": "Q79-54",
+    "band": "7-9",
+    "kp": "BIO-7-9-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "比较两个番茄品种时设置多个重复小区，主要是为了？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "保证每个小区完全无差异"
+      },
+      {
+        "key": "B",
+        "text": "增加实验的观赏性"
+      },
+      {
+        "key": "C",
+        "text": "避免记录产量"
+      },
+      {
+        "key": "D",
+        "text": "评估结果的稳定性，减少偶然因素的干扰"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "重复不能消除所有差异",
+      "B": "重复有统计意义，不是形式",
+      "C": "重复恰恰要分别记录产量"
+    }
+  },
+  {
+    "id": "Q79-55",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "观察报告的结论必须满足哪项要求？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "不能超出本组数据所能支持的范围"
+      },
+      {
+        "key": "B",
+        "text": "写得越肯定越好"
+      },
+      {
+        "key": "C",
+        "text": "越长越有说服力"
+      },
+      {
+        "key": "D",
+        "text": "可以忽略异常数据"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "肯定程度必须与证据匹配",
+      "C": "篇幅不能替代证据",
+      "D": "异常数据需要解释，不能假装不存在"
+    }
+  },
+  {
+    "id": "Q79-56",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一份好的「材料与方法」部分，应达到什么标准？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只写实验很成功"
+      },
+      {
+        "key": "B",
+        "text": "别人读了能大致复现你的观察过程"
+      },
+      {
+        "key": "C",
+        "text": "只写个人感受"
+      },
+      {
+        "key": "D",
+        "text": "只写结论有多重要"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "成功与否不是方法信息",
+      "C": "感受不能让他人复现",
+      "D": "结论不属于方法部分"
+    }
+  },
+  {
+    "id": "Q79-57",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "数据与原假设不符时，报告中最严谨的处理是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "删掉不符合的数据"
+      },
+      {
+        "key": "B",
+        "text": "把数据改成预期的方向"
+      },
+      {
+        "key": "C",
+        "text": "如实呈现数据，并讨论偏差来源和局限"
+      },
+      {
+        "key": "D",
+        "text": "只写假设不写数据"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "选择性删除会扭曲结论",
+      "B": "这是篡改结果",
+      "D": "假设不能替代证据"
+    }
+  },
+  {
+    "id": "Q79-58",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "approved",
+    "source": "manual",
+    "stem": "报告里的结论可以完全脱离原始数据，只要写得合理。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把「合理的故事」当成「有证据的结论」"
+    }
+  },
+  {
+    "id": "Q79-59",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "观察报告应区分「看到的事实」和「对事实的解释」，不能混写。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把推测当成直接观察，读者无法分辨证据与解释"
+    }
+  },
+  {
+    "id": "Q79-60",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "写研究局限时，下面哪项最值得写？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "只写自己有哪些优点"
+      },
+      {
+        "key": "B",
+        "text": "只写未来想买什么设备"
+      },
+      {
+        "key": "C",
+        "text": "只写结论多重要"
+      },
+      {
+        "key": "D",
+        "text": "样本数量、观察时长和环境条件带来的限制"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "优点不是研究局限",
+      "B": "设备计划不能替代实际局限",
+      "C": "重要性不是局限"
+    }
+  },
+  {
+    "id": "Q79-61",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "源—库关系中，「库」最主要的特征是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "消耗、储存或利用有机物，如果实、种子、根等"
+      },
+      {
+        "key": "B",
+        "text": "只制造并输出有机物"
+      },
+      {
+        "key": "C",
+        "text": "只负责吸收光"
+      },
+      {
+        "key": "D",
+        "text": "只运输水分"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "这是源的主要特征",
+      "C": "吸收光不等于库",
+      "D": "运输水分不是库的定义"
+    }
+  },
+  {
+    "id": "Q79-62",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "approved",
+    "source": "manual",
+    "stem": "适度疏果后剩余果实往往更大，用源库关系解释最合理的是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "疏果直接让叶片变成更强的源"
+      },
+      {
+        "key": "B",
+        "text": "库的数量减少，源制造的有机物分配到每个果上的份额增加"
+      },
+      {
+        "key": "C",
+        "text": "疏果让根吸水量翻倍"
+      },
+      {
+        "key": "D",
+        "text": "果实自己变成了源"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "疏果主要改变库的数量",
+      "C": "不能据此推断吸水量翻倍",
+      "D": "果实通常仍是库"
+    }
+  },
+  {
+    "id": "Q79-63",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "当叶片（源）严重不足而果实（库）过多时，最可能出现？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "所有果实都无限增大"
+      },
+      {
+        "key": "B",
+        "text": "叶片不再进行呼吸"
+      },
+      {
+        "key": "C",
+        "text": "单果偏小，部分幼果因养分竞争而脱落"
+      },
+      {
+        "key": "D",
+        "text": "根系直接变成主要源"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "源不足无法支持所有库",
+      "B": "源不足不等于叶片停止呼吸",
+      "D": "根通常不是光合产物的主要来源"
+    }
+  },
+  {
+    "id": "Q79-64",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "judge",
+    "bloom": 4,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "approved",
+    "source": "manual",
+    "stem": "适宜的库强可能对源形成反馈，促进光合器官持续输出有机物。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把源库关系理解成单向供给，忽略库对源的反馈调节"
+    }
+  },
+  {
+    "id": "Q79-65",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "只要叶片数量足够多，就一定能获得又多又大的果实。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "只考虑源的数量，忽略库负载、运输和环境限制"
+    }
+  },
+  {
+    "id": "Q79-66",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 65,
+    "status": "approved",
+    "source": "manual",
+    "stem": "兼顾单果重和总产量，下面哪项管理思路最符合源库协调？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "把叶片全部摘掉"
+      },
+      {
+        "key": "B",
+        "text": "不加控制地留果"
+      },
+      {
+        "key": "C",
+        "text": "只浇水不管理叶片和负载"
+      },
+      {
+        "key": "D",
+        "text": "保护健康叶片增强源，同时合理负载避免库过多"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "源被破坏，总产量会下降",
+      "B": "库过多会分薄有机物",
+      "C": "水不能替代源库协调"
+    }
+  },
+  {
+    "id": "Q79-67",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "approved",
+    "source": "manual",
+    "stem": "一组果实重量的标准差较小，主要说明？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "数据比较集中，个体间差异较小"
+      },
+      {
+        "key": "B",
+        "text": "平均重量一定很大"
+      },
+      {
+        "key": "C",
+        "text": "样本数量一定很多"
+      },
+      {
+        "key": "D",
+        "text": "测量完全没有误差"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "标准差描述离散程度，不描述中心",
+      "C": "样本量需要另看",
+      "D": "标准差小不等于没有系统误差"
+    }
+  },
+  {
+    "id": "Q79-68",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "比较两组果重的平均数时，为什么还要同时看标准差和样本量？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "标准差能替代平均数"
+      },
+      {
+        "key": "B",
+        "text": "平均数只描述中心，标准差描述波动，样本量影响可靠性"
+      },
+      {
+        "key": "C",
+        "text": "样本量大就说明平均数一定大"
+      },
+      {
+        "key": "D",
+        "text": "只看平均数就足够"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "两者描述不同方面",
+      "C": "可靠性不等于数值大小",
+      "D": "会忽略波动和估计精度"
+    }
+  },
+  {
+    "id": "Q79-69",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "approved",
+    "source": "manual",
+    "stem": "发现一个离群值，最合适的统计处理是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "不看原因直接删除"
+      },
+      {
+        "key": "B",
+        "text": "一律保留且不解释"
+      },
+      {
+        "key": "C",
+        "text": "先核查测量和记录，若确认错误则剔除并说明依据"
+      },
+      {
+        "key": "D",
+        "text": "改成接近平均数的数"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "可能误删真实极端值",
+      "B": "错误数据会拉偏结果",
+      "D": "这是人为修饰数据"
+    }
+  },
+  {
+    "id": "Q79-70",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "统计上显著的差异，不一定在生产或教学上具有足够大的实际意义。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「显著」直接等同于「重要」或「值得推广」"
+    }
+  },
+  {
+    "id": "Q79-71",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "approved",
+    "source": "manual",
+    "stem": "只要不断增加样本量，就能消除所有系统偏差。",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "大样本主要减小随机误差，不能自动修正测量工具或方法造成的系统偏差"
+    }
+  },
+  {
+    "id": "Q79-72",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 65,
+    "status": "approved",
+    "source": "manual",
+    "stem": "两个品种产量差异很小，但重复实验都稳定复现。最合理的评价是？",
+    "reviewed_by": "bootstrap:v0.1",
+    "reviewed_at": "2026-12-03T22:54:19+0800",
+    "review_note": "round2 候选补题：未经教研组独立审核，未实名，待补签后使用",
+    "options": [
+      {
+        "key": "A",
+        "text": "差异小就完全没有价值"
+      },
+      {
+        "key": "B",
+        "text": "只要显著就立即大规模推广"
+      },
+      {
+        "key": "C",
+        "text": "重复实验没有意义"
+      },
+      {
+        "key": "D",
+        "text": "差异虽小但较稳定，还要结合成本、品质和种植目标判断价值"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "稳定差异也可能有实际意义",
+      "B": "还要考虑环境和综合效益",
+      "C": "重复正是判断稳定性的关键"
+    }
+  }
+]
