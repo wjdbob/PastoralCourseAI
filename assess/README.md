@@ -151,15 +151,39 @@ python tools/offline_drill.py                                        # 完整演
 - **成功只打 `synced` 标记，不删行。** 删了就没法回答"这条到底传没传"；
   失败的保留 `error` 与 `tries`，下一轮接着试，不静默跳过。
 
-演习结果（`tools/offline_drill.py`，8 题）：断网时服务端新增 0 条、重启后队列仍 8 条、
-恢复后补传 8 条、再传一次仍是 8 条。这是注入式模拟（`flush(network=down)`），
-不是真拔网线，验收时要讲清这一点。
+演习有两套，别混：
+
+- `tools/offline_drill.py`（注入式）：`flush(network=down)` 往代码里注入一个抛异常的回调，
+  存取层始终在同一进程里，验的是**逻辑**。8 题：断网新增 0 条 → 重启队列仍 8 条 →
+  恢复补传 8 条 → 再传仍是 8 条。
+- `tools/offline_network_drill.py`（**真实 TCP 断连**）：起独立 HTTP 网关进程
+  `tools/offline_gateway.py`，杀掉它后用 `socket.connect` 证明端口已无监听，
+  `urllib` 提交真的在网络层失败；重启同端口补传，并专门重放
+  「服务端已收、客户端没收到 200」这一最容易翻车的场景。10/10 断言通过，
+  作业单落 `out/弱网验收作业单.md`。
+
+**局限照旧要讲清**：后者仍是本机回环，不是拔网线 / 4G 切换 / 高延迟丢包；
+客户端是 Python 脚本不是浏览器，浏览器侧离线缓存与重放未验。
+
+## CI 与教研组用表
+
+```bash
+python tools/ci.py                       # 全部验收：11 个命令 + 7 项静态检查
+python tools/sync_rules.py --check       # rules.json 与 002_seed.sql 逐字同步
+python tools/check_papers.py             # 3 学段 × 8 卷的覆盖验收
+python tools/make_signoff_review.py      # 题库审核补签表（107 道）
+python tools/apply_signoff_review.py --dry
+```
+
+`tools/ci.py` 零第三方依赖，GitHub Actions 跑的是同一条命令（`.github/workflows/ci.yml`）。
+补签表与金标复核表、红队评审表共用 `tools/review_style.py` 一套版式，都由实跑生成。
 
 ## 已知短板
 
-- **题库 62 道，5-6 学段 40 道**（2026-12-03 补的 25 道，见 `tools/add_questions.py`），
-  5 个课时目标知识点各 6—8 道，一个种植周期内同一道题平均被用两次，`reused` 仍会列出来。
-  3—4（9 道）与 7—9（13 道）没动，够验证结构，不够真跑。
+- **题库 107 道**（3—4 24 / 5—6 47 / 7—9 36），由 `tools/add_questions.py` 与
+  `tools/add_questions_bands.py` 分批补齐，**每个知识点 ≥6 道**、答案键六档均衡。
+  但 8 份连卷里复用仍有 29 / 34 / 44 次（平均每题约 2 次）：6 道/知识点是
+  「能轮一轮」的下限，不是零复用。要接近零复用需每点 12—16 道。
 - **知识点检索仍靠同义词表**，学生换个说法就落空。落空的会进 `uncovered.md` / `.csv`
   （端到端跑完就有），但教研组得每周过一遍、补进词表，召回才上得去。
   清单只解决"看见"，不解决"补上"。

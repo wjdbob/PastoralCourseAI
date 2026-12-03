@@ -59,6 +59,10 @@ def builtin_checks() -> list:
                and (not q.get("reviewed_by") or not q.get("reviewed_at"))]
     chk("题库无「缺审核凭据」的题（导库约束）", not no_cred,
         f"{len(no_cred)} 道：{'、'.join(no_cred[:5])}")
+    per_kp = collections.Counter((q["band"], q["kp"]) for q in qs)
+    thin = sorted(f"{b}/{k}={n}" for (b, k), n in per_kp.items() if n < 6)
+    chk("每个知识点至少 6 道（组卷可轮转）", not thin,
+        f"{len(thin)} 个：{'、'.join(thin[:5])}")
 
     # 只有在 git 仓库里才查；CI checkout 后一定有
     try:
@@ -88,20 +92,23 @@ def main(fast: bool = False) -> int:
         ("答疑自检（100 金标 + 定点 + 红队核心）", _cmd("-m", "answer.selftest")),
         ("红队核心 20 条 · 验收门", _cmd("-m", "answer.redteam", "--set", "core")),
         ("红队 50 条用例集结构检查", _cmd("-m", "answer.redteam", "--set", "all", "--lint")),
+        ("组卷覆盖验收 · 3 学段 × 8 卷", _cmd("tools/check_papers.py")),
     ]
     if not fast:
         steps += [
             ("端到端 8 步", _cmd("-m", "app.cli", "run", "--band", "5-6",
                                  "--no-llm", "--out", os.path.join(tmp, "run"))),
-            ("离线断连演习", _cmd("tools/offline_drill.py")),
+            ("离线补传 · 注入式逻辑演习", _cmd("tools/offline_drill.py")),
+            ("离线补传 · 真实 TCP 断连演习", _cmd("tools/offline_network_drill.py")),
         ]
 
     print("=" * 78)
     print("田园校本课程教学智能体 v0.1 · CI 验收")
     print("=" * 78)
 
-    failures, started = [], time.time()
+    failures, started, n_static = [], time.time(), 0
     for name, ok, detail in builtin_checks():
+        n_static += 1
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + (f"  {detail}" if detail and not ok else ""))
         if not ok:
             failures.append(name)
@@ -127,7 +134,7 @@ def main(fast: bool = False) -> int:
     if failures:
         print(f"未通过 {len(failures)} 项：{'、'.join(failures)}｜耗时 {total:.1f}s")
         return 1
-    print(f"全部通过（{len(steps)} 个命令 + 6 项静态检查）｜耗时 {total:.1f}s")
+    print(f"全部通过（{len(steps)} 个命令 + {n_static} 项静态检查）｜耗时 {total:.1f}s")
     return 0
 
 
