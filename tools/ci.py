@@ -73,6 +73,21 @@ def builtin_checks() -> list:
     chk("金标四类齐全", all(types[t] > 0 for t in ("fact", "concept", "operation", "safety")),
         dict(types))
 
+    # 攀援金标候选（第十轮）：必须停在 pending、无审核人，不能被当成已审金标混进 100 条
+    cand_path = os.path.join(ROOT, "answer", "goldset_candidates_climb.jsonl")
+    if os.path.exists(cand_path):
+        cand = [json.loads(l) for l in io.open(cand_path, encoding="utf-8") if l.strip()]
+        ok_cand = (bool(cand)
+                   and all(c.get("status") == "pending" and not c.get("reviewed_by")
+                           for c in cand)
+                   and len({c.get("id") for c in cand}) == len(cand)
+                   and all(c.get("q") and c.get("band") in ("3-4", "5-6", "7-9")
+                           and c.get("expect") in ("fact", "concept", "operation", "safety")
+                           for c in cand))
+        chk("攀援金标候选待审且结构齐全", ok_cand, f"{len(cand)} 条")
+    else:
+        chk("攀援金标候选待审且结构齐全", False, "缺 answer/goldset_candidates_climb.jsonl")
+
     bank = os.path.join(ROOT, "assess", "questions.json")
     qs = json.load(io.open(bank, encoding="utf-8"))["questions"]
     no_cred = [q["id"] for q in qs

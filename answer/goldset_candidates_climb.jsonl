@@ -1,0 +1,6 @@
+{"id": "CAND-CLIMB-01", "q": "黄瓜的须为什么老是绕着竹竿长？", "band": "3-4", "expect": "concept", "note": "问卷须缠绕的原因（3-4 只说现象与作用）", "status": "pending", "reviewed_by": null, "reviewed_at": null}
+{"id": "CAND-CLIMB-02", "q": "为什么这棵黄瓜自己不站着，要给它插棍子？", "band": "3-4", "expect": "concept", "note": "问茎软立不住、需要支架", "status": "pending", "reviewed_by": null, "reviewed_at": null}
+{"id": "CAND-CLIMB-03", "q": "绑蔓的时候为什么不能系太紧？", "band": "5-6", "expect": "concept", "note": "绑蔓操作的理由，不是操作步骤", "status": "pending", "reviewed_by": null, "reviewed_at": null}
+{"id": "CAND-CLIMB-04", "q": "黄瓜的主茎和侧枝怎么分？", "band": "5-6", "expect": "fact", "note": "整枝前的辨认", "status": "pending", "reviewed_by": null, "reviewed_at": null}
+{"id": "CAND-CLIMB-05", "q": "卷须碰到竹竿以后为什么会自己卷起来？", "band": "7-9", "expect": "concept", "note": "向触性机制", "status": "pending", "reviewed_by": null, "reviewed_at": null}
+{"id": "CAND-CLIMB-06", "q": "黄瓜的茎那么细，靠什么撑住整个植株？", "band": "7-9", "expect": "concept", "note": "机械组织与维管束的支撑作用", "status": "pending", "reviewed_by": null, "reviewed_at": null}
