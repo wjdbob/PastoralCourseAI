@@ -1,0 +1,588 @@
+# -*- coding: utf-8 -*-
+"""候选题审核作业包：导出 → 回收校验 → 合并预案 → 可选写回。
+
+    python tools/review_queue_sheet.py --export          # 出 97 道审核表（xlsx + md）
+    python tools/review_queue_sheet.py --import out/题目审核作业包/候选97道审核表.xlsx
+    python tools/review_queue_sheet.py --import ... --write          # 把结论写进队列留痕
+    python tools/review_queue_sheet.py --import ... --apply-bank --ack-c17
+    python tools/review_queue_sheet.py --selftest        # 回收校验器自测
+
+**为什么要有这个工具**：v0.5 的审核队列只能一题一题在页面上点，教研组 97 道题
+点不完。这个工具把队列导出成一张表，让他们像改作业一样批完，再把结论收回来。
+
+**三条硬规矩**：
+1. 不代填。「同意通过 / 驳回」必须由审核人自己填，`--import` 只读不写结论。
+2. 不代签。审核人必须是真名，`示例 / 系统 / 教研组 / bootstrap` 一律拒收；
+   驳回必须写理由。
+3. 默认不写回主题库。`--apply-bank` 必须同时给 `--ack-c17`，
+   而且要求 97 道全部有结论、没有「待定」。写回前自动备份并留合并清单。
+
+**与 C17 的关系**：写回不等于重开 C17。只要每一道都是真名审核，
+合并后仍是「全部已实名」，C17 依旧闭合。真正会重开 C17 的是上一轮的
+`add_questions_round2.py --apply`——它把 `bootstrap:v0.1` 一起写进去。
+本工具走审核表，写回时带真人姓名与时间，所以 `assess/queue.py` 的
+「主题库必须 107 道」不变式改为「107 + 合并清单里的条数」。
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+CAND = os.path.join(ROOT, "assess", "candidates_round2.json")
+BANK = os.path.join(ROOT, "assess", "questions.json")
+QUEUE_LOG = os.path.join(ROOT, "assess", "review_queue.jsonl")
+MANIFEST = os.path.join(ROOT, "assess", "bank_merge.json")
+OUT_DIR = os.path.join(ROOT, "out", "题目审核作业包")
+
+COLS = ["编号", "学段", "知识点", "题型", "题干", "选项", "答案", "错项诊断",
+        "结论", "审核人真名", "驳回理由"]
+APPROVE = ("同意通过", "通过", "approve", "approved")
+REJECT = ("驳回", "不通过", "reject", "rejected")
+PENDING = ("", "待定", "pending", "未审")
+ACK_TEXT = "确认写回主题库"
+
+
+def _load(path):
+    with io.open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _dump(obj, path):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def _opts_text(q: dict) -> str:
+    return "；".join(f"{o['key']}.{o['text']}" for o in (q.get("options") or []))
+
+
+def _ans_text(q: dict) -> str:
+    return "、".join(str(x) for x in (q.get("answer") or []))
+
+
+def _diag_text(q: dict) -> str:
+    return "；".join(f"{k}:{v}" for k, v in (q.get("distractor_diag") or {}).items())
+
+
+# ----------------------------------------------------------------------
+# 导出
+# ----------------------------------------------------------------------
+def export(out_dir: str = None, make_xlsx: bool = True) -> dict:
+    rows = _load(CAND)
+    d = out_dir or OUT_DIR
+    os.makedirs(d, exist_ok=True)
+    xlsx_path = os.path.join(d, "候选97道审核表.xlsx")
+    md_path = os.path.join(d, "候选97道审核表.md")
+
+    if make_xlsx:
+        try:
+            import openpyxl
+            from openpyxl.styles import Alignment, Font, PatternFill
+            from openpyxl.worksheet.datavalidation import DataValidation
+
+            wb = openpyxl.Workbook()
+            note = wb.active
+            note.title = "0-填写说明"
+            for line in [
+                ["候选题目审核表（97 道，全部来自 round2 增量包，未实名）"],
+                ["怎么填：I 列结论选「同意通过 / 驳回 / 待定」；同意或驳回都要在 J 列写审核人真名。"],
+                ["驳回必须在 K 列写理由；「待定」可以留空，但合并前必须清零。"],
+                ["真名必须本人填写：示例 / 系统 / 教研组 / bootstrap 一律拒收。"],
+                ["回收：python tools/review_queue_sheet.py --import 本文件"],
+                ["写回：python tools/review_queue_sheet.py --import 本文件 --apply-bank --ack-c17"],
+                ["注意：写回会改 assess/questions.json；不写回则题库仍是 107 道。"],
+            ]:
+                note.append(line)
+            note.column_dimensions["A"].width = 110
+
+            ws = wb.create_sheet("1-待审核")
+            ws.append(COLS)
+            for q in rows:
+                ws.append([q["id"], q["band"], q["kp"], q.get("type", ""),
+                           q.get("stem", ""), _opts_text(q), _ans_text(q),
+                           _diag_text(q), "", "", ""])
+            head = PatternFill("solid", fgColor="E1F5EE")
+            for c in ws[1]:
+                c.font = Font(bold=True)
+                c.fill = head
+            widths = [14, 9, 18, 9, 56, 62, 10, 62, 14, 18, 36]
+            for i, w in enumerate(widths, start=1):
+                ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
+            for r in range(2, ws.max_row + 1):
+                ws.cell(row=r, column=5).alignment = Alignment(wrap_text=True, vertical="top")
+                ws.cell(row=r, column=6).alignment = Alignment(wrap_text=True, vertical="top")
+                ws.cell(row=r, column=8).alignment = Alignment(wrap_text=True, vertical="top")
+            ws.freeze_panes = "E2"
+            ws.auto_filter.ref = f"A1:K{ws.max_row}"
+            dv = DataValidation(type="list", formula1='"同意通过,驳回,待定"', allow_blank=True)
+            dv.error = "请选择：同意通过 / 驳回 / 待定"
+            dv.errorTitle = "结论不合法"
+            ws.add_data_validation(dv)
+            dv.add(f"I2:I{ws.max_row}")
+            wb.save(xlsx_path)
+        except ImportError:
+            make_xlsx = False
+
+    lines = ["# 候选题目审核表（97 道）", "",
+             "> 由 `tools/review_queue_sheet.py --export` 生成。",
+             "> 结论列留空，等教研组逐条填；系统不预填、不代签。", "",
+             "| 编号 | 学段 | 知识点 | 题型 | 题干 | 答案 | 结论 | 审核人 | 理由 |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for q in rows:
+        stem = (q.get("stem") or "").replace("|", "／")
+        lines.append(f"| {q['id']} | {q['band']} | {q['kp']} | {q.get('type','')} | "
+                     f"{stem} | {_ans_text(q)} |  |  |  |")
+    lines += ["", "## 明细（含选项与错项诊断）", ""]
+    for q in rows:
+        lines += [f"### {q['id']}（{q['band']} · {q['kp']}）", "",
+                  q.get("stem", ""), "",
+                  "选项：" + _opts_text(q), "",
+                  "答案：" + _ans_text(q), "",
+                  "错项诊断：" + (_diag_text(q) or "—"), ""]
+    with io.open(md_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+
+    readme = f"""# 题目审核作业包
+
+> 97 道候选题来自 round2 增量包，**尚未写回主题库**，主题库仍是 107 道全实名。
+
+## 文件
+
+- `候选97道审核表.xlsx`：逐条填结论 / 真名 / 理由（推荐用这个）。
+- `候选97道审核表.md`：同样内容的可读版本，含选项与错项诊断。
+- 本说明。
+
+## 怎么审
+
+1. 先看「答案」和「错项诊断」——这两列是判质量的依据，错项诊断要说得通。
+2. 结论选「同意通过 / 驳回 / 待定」；同意和驳回都必须填真名。
+3. 驳回必须写理由：题干有歧义、答案不对、超纲、和学段不符，写清是哪一种。
+4. 拿不准就填「待定」，不要硬选——合并前会把待定算作阻塞。
+
+## 回收
+
+```bash
+# 只看校验结果，不写任何文件
+python tools/review_queue_sheet.py --import out/题目审核作业包/候选97道审核表.xlsx
+
+# 把结论写进队列留痕（不动主题库）
+python tools/review_queue_sheet.py --import out/题目审核作业包/候选97道审核表.xlsx --write
+
+# 写回主题库（会改 assess/questions.json，先备份）
+python tools/review_queue_sheet.py --import out/题目审核作业包/候选97道审核表.xlsx \\
+    --apply-bank --ack-c17
+```
+
+## 写回对 C17 的影响
+
+只要每题都是真名审核，写回后仍是「全部已实名」，C17 不会重开。
+`--apply-bank` 会在 `out/审核合并备份/` 留一份题库副本，
+并在 `assess/bank_merge.json` 记下合并了哪些题、谁审的、什么时候。
+
+## 边界
+
+- 本工具不判断题目质量，只校验「有没有人负责」。
+- 待定为 0 才能合并；只要还有待定，题库不动。
+- 驳回的题不会写回，也不会被删——留在候选包里等下一轮。
+"""
+    with io.open(os.path.join(d, "README.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(readme)
+
+    return {"xlsx": xlsx_path if make_xlsx else None, "md": md_path, "count": len(rows)}
+
+
+# ----------------------------------------------------------------------
+# 回收
+# ----------------------------------------------------------------------
+def read_sheet(path: str) -> list:
+    """读 xlsx 或 csv，返回 [{qid, verdict, by, note}]。"""
+    ext = os.path.splitext(path)[1].lower()
+    if ext in (".xlsx", ".xlsm"):
+        import openpyxl
+        wb = openpyxl.load_workbook(path, data_only=True)
+        ws = None
+        for name in wb.sheetnames:
+            if "待审核" in name or "补签" in name:
+                ws = wb[name]
+                break
+        if ws is None:
+            ws = wb[wb.sheetnames[-1]]
+        head, head_row = None, 0
+        for r, row in enumerate(ws.iter_rows(min_row=1, max_row=6, values_only=True), start=1):
+            vals = [str(x or "").strip() for x in row]
+            if "编号" in vals and "结论" in vals:
+                head, head_row = vals, r
+                break
+        if head is None:
+            raise ValueError("表里找不到含「编号」「结论」的表头行")
+        idx = {name: head.index(name) for name in COLS if name in head}
+        out = []
+        for row in ws.iter_rows(min_row=head_row + 1, values_only=True):
+            vals = ["" if x is None else str(x).strip() for x in row]
+            if len(vals) < len(head):
+                vals += [""] * (len(head) - len(vals))
+            qid = vals[idx["编号"]] if "编号" in idx else ""
+            if not qid:
+                continue
+            out.append({
+                "qid": qid,
+                "verdict": vals[idx["结论"]] if "结论" in idx else "",
+                "by": vals[idx["审核人真名"]] if "审核人真名" in idx else "",
+                "note": vals[idx["驳回理由"]] if "驳回理由" in idx else "",
+            })
+        return out
+    if ext in (".csv", ".txt"):
+        import csv
+        with io.open(path, encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        return [{"qid": (r.get("编号") or "").strip(),
+                 "verdict": (r.get("结论") or "").strip(),
+                 "by": (r.get("审核人真名") or "").strip(),
+                 "note": (r.get("驳回理由") or "").strip()} for r in rows]
+    raise ValueError(f"不支持的表格式：{ext}（用 xlsx 或 csv）")
+
+
+def normalize(verdict: str) -> str:
+    v = (verdict or "").strip()
+    if v in APPROVE:
+        return "approve"
+    if v in REJECT:
+        return "reject"
+    if v in PENDING or not v:
+        return "pending"
+    return "invalid"
+
+
+def validate_rows(rows: list, candidates: list = None) -> tuple:
+    """返回 (decisions, problems)。decisions 只含 approve/reject。"""
+    from assess.queue import _is_real_name
+
+    cand = candidates if candidates is not None else _load(CAND)
+    valid = {q["id"] for q in cand}
+    decisions, problems, seen = {}, [], set()
+    for i, r in enumerate(rows, start=2):
+        qid = r["qid"]
+        if qid in seen:
+            problems.append(f"第 {i} 行编号重复：{qid}")
+            continue
+        seen.add(qid)
+        if qid not in valid:
+            problems.append(f"第 {i} 行编号不在候选包：{qid}")
+            continue
+        act = normalize(r["verdict"])
+        if act == "invalid":
+            problems.append(f"{qid} 结论非法：{r['verdict']!r}")
+            continue
+        if act == "pending":
+            continue
+        if not _is_real_name(r["by"]):
+            problems.append(f"{qid} 的审核人不是真名：{r['by']!r}")
+            continue
+        if act == "reject" and not (r["note"] or "").strip():
+            problems.append(f"{qid} 驳回但没写理由")
+            continue
+        decisions[qid] = {"action": act, "by": r["by"].strip(),
+                          "note": (r["note"] or "").strip()}
+    return decisions, problems
+
+
+def summary(rows: list, decisions: dict) -> dict:
+    total = len(rows)
+    appr = sum(1 for d in decisions.values() if d["action"] == "approve")
+    rej = sum(1 for d in decisions.values() if d["action"] == "reject")
+    by = {}
+    for d in decisions.values():
+        by[d["by"]] = by.get(d["by"], 0) + 1
+    return {"total": total, "approve": appr, "reject": rej,
+            "pending": total - appr - rej, "reviewers": by}
+
+
+def plan(decisions: dict, s: dict, bank_path: str = None,
+         manifest_path: str = None) -> dict:
+    bank = _load(bank_path or BANK)["questions"]
+    mp = manifest_path or MANIFEST
+    manifest = _load(mp) if os.path.exists(mp) else None
+    already = len(manifest["applied"]) if manifest else 0
+    return {
+        "bank_now": len(bank) - already,
+        "bank_after": len(bank) - already + s["approve"],
+        "approve": s["approve"], "reject": s["reject"], "pending": s["pending"],
+        "ready": s["pending"] == 0 and s["approve"] > 0,
+        "reviewers": s["reviewers"],
+    }
+
+
+def write_log(decisions: dict, dry: bool = True) -> list:
+    """把结论写进队列留痕。dry=True 只算不写。"""
+    from assess import queue as q
+    problems = []
+    for qid, d in decisions.items():
+        try:
+            q.act(d["action"], [qid], d["by"], d["note"], dry=dry)
+        except ValueError as e:
+            problems.append(f"{qid}: {e}")
+        except KeyError as e:
+            problems.append(f"{qid}: {e}")
+    return problems
+
+
+def apply_bank(decisions: dict, s: dict, ack: str, bank_path: str = None,
+               out_dir: str = None, manifest_path: str = None) -> dict:
+    """把 approved 的题合并进主题库，全部带真人姓名与时间。"""
+    if ack != ACK_TEXT:
+        return {"ok": False, "problems": [f"缺少确认：--ack-c17 {ACK_TEXT}"]}
+    if s["pending"]:
+        return {"ok": False, "problems": [f"还有 {s['pending']} 道待定，不能合并"]}
+    if not s["approve"]:
+        return {"ok": False, "problems": ["没有一道同意通过，合并没有意义"]}
+
+    bank_path = bank_path or BANK
+    bank = _load(bank_path)
+    cand = {q["id"]: q for q in _load(CAND)}
+    stamp = datetime.datetime.now().astimezone().strftime("%Y-%m-%dT%H:%M:%S%z")
+
+    d = out_dir or os.path.join(ROOT, "out", "审核合并备份",
+                                datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+    os.makedirs(d, exist_ok=True)
+    shutil.copy2(bank_path, os.path.join(d, "questions_before.json"))
+
+    existing = {q["id"] for q in bank["questions"]}
+    added, skipped = [], []
+    for qid, dec in decisions.items():
+        if dec["action"] != "approve":
+            continue
+        if qid in existing:
+            skipped.append(qid)
+            continue
+        src = cand[qid]
+        item = {k: src.get(k) for k in
+                ("id", "band", "kp", "type", "bloom", "tier", "anchor", "est_sec",
+                 "stem", "options", "answer", "distractor_diag")}
+        item.update({
+            "status": "approved", "source": "round2-candidates",
+            "topic_id": src.get("topic_id") or "T-TOM-01",
+            "reviewed_by": dec["by"], "reviewed_at": stamp,
+            "review_note": ("审核表结论：同意通过" +
+                            (f"；{dec['note']}" if dec["note"] else "")),
+        })
+        bank["questions"].append(item)
+        added.append(qid)
+
+    _dump(bank, bank_path)
+    mp = manifest_path or MANIFEST
+    old = _load(mp) if os.path.exists(mp) else {"version": 1, "applied": []}
+    for qid in added:
+        old["applied"].append({"qid": qid, "by": decisions[qid]["by"], "at": stamp})
+    old["bank_after"] = len(bank["questions"])
+    old["source"] = "round2-candidates"
+    _dump(old, mp)
+    return {"ok": True, "added": added, "skipped": skipped,
+            "bank_after": len(bank["questions"]), "backup": d}
+
+
+# ----------------------------------------------------------------------
+# 自测
+# ----------------------------------------------------------------------
+def selftest() -> int:
+    tmp = tempfile.mkdtemp(prefix="review_sheet_")
+    checks = []
+
+    def chk(name, ok, detail=""):
+        checks.append((name, bool(ok), detail))
+
+    try:
+        d = export(os.path.join(tmp, "pkg"))
+        chk("导出 xlsx 与 md", bool(d["xlsx"]) and os.path.exists(d["md"]), str(d))
+        rows = [{"qid": q["id"], "verdict": "", "by": "", "note": ""}
+                for q in _load(CAND)]
+        chk("导出表 97 行", len(rows) == 97, str(len(rows)))
+
+        appr = dict(rows[0])
+        appr.update({"verdict": "同意通过", "by": "王景岱"})
+        rej = dict(rows[1])
+        rej.update({"verdict": "驳回", "by": "李教研", "note": "题干有歧义"})
+        dec, probs = validate_rows([appr, rej])
+        chk("合法结论被接收", not probs and len(dec) == 2, str(probs[:2]))
+
+        bad = dict(rows[2])
+        bad.update({"verdict": "同意通过", "by": "教研组"})
+        _, p1 = validate_rows([bad])
+        chk("系统名当审核人被拒", any("不是真名" in x for x in p1), str(p1))
+
+        bad2 = dict(rows[3])
+        bad2.update({"verdict": "驳回", "by": "王景岱", "note": ""})
+        _, p2 = validate_rows([bad2])
+        chk("驳回无理由被拒", any("没写理由" in x for x in p2), str(p2))
+
+        bad3 = dict(rows[4])
+        bad3.update({"verdict": "差不多通过", "by": "王景岱"})
+        _, p3 = validate_rows([bad3])
+        chk("非法结论被拒", any("结论非法" in x for x in p3), str(p3))
+
+        bad4 = {"qid": "Q34-999", "verdict": "同意通过", "by": "王景岱", "note": ""}
+        _, p4 = validate_rows([bad4])
+        chk("不存在的编号被拒", any("不在候选包" in x for x in p4), str(p4))
+
+        # 全量通过 + 合并预案
+        tmp_manifest = os.path.join(tmp, "manifest.json")
+        allappr = [{"qid": q["id"], "verdict": "同意通过", "by": "王景岱", "note": ""}
+                   for q in _load(CAND)]
+        decisions, _ = validate_rows(allappr)
+        s = summary(allappr, decisions)
+        pl = plan(decisions, s, manifest_path=tmp_manifest)
+        chk("全通过时预案 ready", pl["ready"] and pl["approve"] == 97, str(pl))
+        chk("预案给出合并后题量 204", pl["bank_after"] == 204, str(pl["bank_after"]))
+
+        # 有待定时不 ready、不合并
+        half = allappr[:96] + [dict(allappr[96], verdict="待定", by="")]
+        decisions2, _ = validate_rows(half)
+        s2 = summary(half, decisions2)
+        chk("有待定时不 ready", not plan(decisions2, s2, manifest_path=tmp_manifest)["ready"])
+        r = apply_bank(decisions2, s2, ACK_TEXT, bank_path=os.path.join(tmp, "b.json"),
+                       manifest_path=tmp_manifest)
+        chk("有待定时拒绝合并", not r["ok"], str(r["problems"]))
+
+        # 临时题库上真正合并一次
+        tmp_bank = os.path.join(tmp, "bank.json")
+        shutil.copy2(BANK, tmp_bank)
+        r2 = apply_bank(decisions, s, ACK_TEXT, bank_path=tmp_bank,
+                        out_dir=os.path.join(tmp, "bak"),
+                        manifest_path=tmp_manifest)
+        chk("全通过时合并成功", r2["ok"] and len(r2["added"]) == 97,
+            str(r2.get("problems"))[:120])
+        merged = _load(tmp_bank)["questions"]
+        chk("合并后题量 107 + 97", len(merged) == 204, str(len(merged)))
+        newq = [q for q in merged if q.get("source") == "round2-candidates"]
+        chk("合并题都带真人姓名", all(q.get("reviewed_by") == "王景岱" for q in newq))
+        chk("合并题都带 topic_id", all(q.get("topic_id") == "T-TOM-01" for q in newq))
+        chk("合并后无 bootstrap 审核人",
+            not any(str(q.get("reviewed_by")).startswith("bootstrap") for q in merged))
+
+        # 队列留痕：dry 不写
+        log = os.path.join(tmp, "queue.jsonl")
+        before = os.path.exists(log)
+        from assess import queue as qmod
+        probs_log = []
+        for qid, dec in list(decisions.items())[:2]:
+            try:
+                qmod.act(dec["action"], [qid], dec["by"], dec["note"],
+                         path=log, dry=True)
+            except Exception as e:
+                probs_log.append(str(e))
+        chk("dry 写留痕不落盘", (not before) and (not os.path.exists(log)) and not probs_log,
+            str(probs_log))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    print("=" * 78)
+    print("候选题审核作业包 · 回收校验器自测（临时目录，不动主题库）")
+    print("=" * 78)
+    failed = 0
+    for name, ok, detail in checks:
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}" +
+              (f"  {detail}" if detail and not ok else ""))
+        if not ok:
+            failed += 1
+    print("-" * 78)
+    if failed:
+        print(f"未通过 {failed} 项")
+        return 1
+    print(f"全部通过（{len(checks)} 项）：导出 / 真名闸 / 理由闸 / 待定阻塞 / 合并 / 合并清单")
+    return 0
+
+
+# ----------------------------------------------------------------------
+# CLI
+# ----------------------------------------------------------------------
+def main() -> int:
+    ap = argparse.ArgumentParser(description="候选题审核作业包")
+    ap.add_argument("--export", action="store_true")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--import", dest="import_path", default=None, metavar="FILE")
+    ap.add_argument("--write", action="store_true", help="把结论写进队列留痕")
+    ap.add_argument("--apply-bank", action="store_true", help="把同意通过的题写回主题库")
+    ap.add_argument("--ack-c17", default="", metavar="TEXT",
+                    help=f"写回确认，必须原样写「{ACK_TEXT}」")
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args()
+
+    if args.selftest:
+        return selftest()
+
+    if args.export:
+        d = export(args.out)
+        rel = lambda p: os.path.relpath(p, ROOT).replace("\\", "/") if p else "（未生成）"
+        print(f"审核作业包已生成（{d['count']} 道）：")
+        print("  " + rel(d["xlsx"]))
+        print("  " + rel(d["md"]))
+        print("结论列留空，等教研组填写；系统未预填任何结论。")
+        return 0
+
+    if args.import_path:
+        rows = read_sheet(args.import_path)
+        decisions, problems = validate_rows(rows)
+        s = summary(rows, decisions)
+        pl = plan(decisions, s)
+        print("=" * 78)
+        print("审核表回收校验")
+        print("=" * 78)
+        print(f"读入 {s['total']} 行｜同意 {s['approve']}｜驳回 {s['reject']}"
+              f"｜待定 {s['pending']}")
+        if s["reviewers"]:
+            print("审核人：" + "、".join(f"{k}({v})" for k, v in s["reviewers"].items()))
+        if problems:
+            print(f"\n校验问题（{len(problems)} 项）：")
+            for p in problems[:20]:
+                print("  - " + p)
+            if len(problems) > 20:
+                print(f"  ... 另有 {len(problems) - 20} 项")
+        else:
+            if s["approve"] + s["reject"] == 0:
+                print("校验：结构通过，但表还是空的——全部待定，尚未开始审")
+            else:
+                print("校验：通过（结论合法、审核人为真名、驳回都有理由）")
+        print("-" * 78)
+        print(f"合并预案：题库 {pl['bank_now']} → {pl['bank_after']} 道"
+              f"｜{'可以合并' if pl['ready'] else '还不能合并'}")
+
+        if args.write and not problems:
+            wprobs = write_log(decisions, dry=False)
+            print(f"队列留痕已写入：{len(decisions)} 条" +
+                  (f"；{len(wprobs)} 条未写：{wprobs[:3]}" if wprobs else ""))
+        elif args.write:
+            print("有校验问题，未写留痕。")
+
+        if args.apply_bank:
+            if problems:
+                print("有校验问题，拒绝写回主题库。", file=sys.stderr)
+                return 1
+            r = apply_bank(decisions, s, args.ack_c17)
+            if not r["ok"]:
+                print("写回失败：", file=sys.stderr)
+                for p in r["problems"]:
+                    print("  - " + p, file=sys.stderr)
+                return 1
+            print(f"已写回 {len(r['added'])} 道，题库现为 {r['bank_after']} 道")
+            print(f"备份：{os.path.relpath(r['backup'], ROOT)}")
+            print("合并清单：assess/bank_merge.json")
+            print("下一步：python tools/ci.py")
+        return 0 if not problems else 1
+
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

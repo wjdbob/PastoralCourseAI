@@ -106,8 +106,8 @@ def builtin_checks() -> list:
         chk("课题库 6—8 个课题", 6 <= len(ts) <= 8, f"实际 {len(ts)}")
         chk("课题编码唯一",
             len({t.get("code") for t in ts}) == len(ts), "有重复 code")
-        chk("已填充课题只有 1 个（其余为骨架）",
-            sum(1 for t in ts if t.get("content_status") == "filled") == 1,
+        chk("已填充课题至少 1 个（v0.1 闭环仍可用）",
+            sum(1 for t in ts if t.get("content_status") == "filled") >= 1,
             f"实际 {sum(1 for t in ts if t.get('content_status') == 'filled')}")
         chk("骨架课题不得学生端可见",
             not [t["code"] for t in ts
@@ -158,6 +158,44 @@ def builtin_checks() -> list:
     else:
         chk("真人材料回收校验器存在且带 demo 自测", False, "缺 tools/check_human_evidence.py")
 
+    # v0.5 下一步执行包：填充作业台 / 审核作业包 / 四项状态 / round3 候选
+    fill_py = os.path.join(ROOT, "tools", "fill_topic.py")
+    if os.path.exists(fill_py):
+        src = io.open(fill_py, encoding="utf-8").read()
+        chk("课题填充作业台存在且声明不代填",
+            "--template" in src and "不代填" in src and "MIN_Q_PER_KP" in src)
+    else:
+        chk("课题填充作业台存在且声明不代填", False, "缺 tools/fill_topic.py")
+
+    sheet_py = os.path.join(ROOT, "tools", "review_queue_sheet.py")
+    if os.path.exists(sheet_py):
+        src = io.open(sheet_py, encoding="utf-8").read()
+        chk("候选题审核作业包存在且写回需显式确认",
+            "--apply-bank" in src and "ACK_TEXT" in src and "ack-c17" in src)
+    else:
+        chk("候选题审核作业包存在且写回需显式确认", False,
+            "缺 tools/review_queue_sheet.py")
+
+    acc_py = os.path.join(ROOT, "tools", "acceptance_status.py")
+    if os.path.exists(acc_py):
+        src = io.open(acc_py, encoding="utf-8").read()
+        chk("四项真人验收状态脚本存在且带 demo 自测",
+            "--demo" in src and "PENDING" in src)
+        chk("四项状态脚本覆盖 C02 / 看板 / docx / 弱网",
+            all(k in src for k in ("C02", "看板", "docx", "弱网")))
+    else:
+        chk("四项真人验收状态脚本存在", False, "缺 tools/acceptance_status.py")
+
+    r3 = os.path.join(ROOT, "assess", "candidates_round3.json")
+    if os.path.exists(r3):
+        rows = json.load(io.open(r3, encoding="utf-8"))
+        chk("round3 候选 68 道已进版本库", len(rows) == 68, f"实际 {len(rows)}")
+        chk("round3 候选全部未实名",
+            all(str(q.get("reviewed_by", "")).startswith("bootstrap") for q in rows),
+            "有题带真人姓名，说明未经审核就签了")
+    else:
+        chk("round3 候选 68 道已进版本库", False, "缺 assess/candidates_round3.json")
+
     # 只有在 git 仓库里才查；CI checkout 后一定有
     try:
         in_repo = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"],
@@ -196,7 +234,11 @@ def main(fast: bool = False) -> int:
         ("题库 topic_id 回填校验", _cmd("tools/migrate_topic_ids.py", "--check")),
         ("C02 评分统计脚本自测", _cmd("tools/score_c02.py", "--demo")),
         ("真人材料回收校验器自测", _cmd("tools/check_human_evidence.py", "--demo")),
+        ("四项真人验收状态解析器自测", _cmd("tools/acceptance_status.py", "--demo")),
+        ("课题填充作业台自测", _cmd("tools/fill_topic.py", "--selftest")),
+        ("候选题审核作业包自测", _cmd("tools/review_queue_sheet.py", "--selftest")),
         ("round2 候选包 97 道结构校验", _cmd("tools/add_questions_round2.py", "--check")),
+        ("round3 候选包 68 道结构校验", _cmd("tools/add_questions_round3.py", "--check")),
     ]
     if not fast:
         steps += [

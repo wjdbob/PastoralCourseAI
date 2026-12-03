@@ -204,12 +204,34 @@ def check() -> list:
             out.append(f"留痕 {r.get('qid')} 的审核人不是真名：{r.get('by')}")
         if r.get("status") not in VALID_STATUS:
             out.append(f"留痕 {r.get('qid')} 状态非法：{r.get('status')}")
-    # 队列动作绝不写回主题库
+    # 队列动作绝不写回主题库；但经审核表实名审核后的合并是允许的，
+    # 前提是 assess/bank_merge.json 有完整清单（谁审的、什么时候、合并了哪些题）。
     bank = _load(BANK)
-    if len(bank["questions"]) != 107:
-        out.append(f"主题库应仍为 107 道，实际 {len(bank['questions'])} —— 队列不得写回")
-    if any(q.get("source") == "round2-candidates" for q in bank["questions"]):
-        out.append("主题库里出现候选题，说明审核队列越界写回")
+    manifest_path = os.path.join(_HERE, "bank_merge.json")
+    manifest = _load(manifest_path) if os.path.exists(manifest_path) else None
+    applied = (manifest or {}).get("applied") or []
+    expect = 107 + len(applied)
+    if len(bank["questions"]) != expect:
+        out.append(f"主题库应为 {expect} 道（107 + 合并清单 {len(applied)}），"
+                   f"实际 {len(bank['questions'])} 道")
+    merged = [q for q in bank["questions"] if q.get("source") == "round2-candidates"]
+    if merged and not manifest:
+        out.append("主题库里出现候选题，却缺 assess/bank_merge.json 合并清单")
+    if manifest:
+        if {q["id"] for q in merged} != {a.get("qid") for a in applied}:
+            out.append("合并清单与主题库里的候选题对不上")
+        for a in applied:
+            if not _is_real_name(a.get("by", "")):
+                out.append(f"合并清单 {a.get('qid')} 的审核人不是真名：{a.get('by')}")
+        for q in merged:
+            if q.get("status") != "approved":
+                out.append(f"{q['id']} 合并后不是 approved")
+            if not _is_real_name(q.get("reviewed_by", "")):
+                out.append(f"{q['id']} 合并后缺真人审核人：{q.get('reviewed_by')}")
+            if not q.get("reviewed_at"):
+                out.append(f"{q['id']} 合并后缺审核时间")
+            if not q.get("topic_id"):
+                out.append(f"{q['id']} 合并后缺 topic_id")
     return out
 
 
@@ -299,8 +321,9 @@ def main() -> int:
                 print("  [FAIL] " + e)
             return 1
         v = queue_view({"limit": 1})
+        n = len(_load(BANK)["questions"])
         print(f"队列校验通过：{v['total']} 道候选，状态分布 {v['counts']}；"
-              f"主题库仍 107 道，C17 未受影响")
+              f"主题库 {n} 道")
         return 0
     v = queue_view({"limit": 1})
     print(json.dumps({"total": v["total"], "counts": v["counts"],
