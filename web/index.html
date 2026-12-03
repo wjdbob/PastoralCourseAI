@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6e56">
+<meta name="description" content="田园校本课程教学智能体 v0.1 · 教师备课 / 审核 / 看板，学生答疑 / 自测">
+<title>田园校本课程 · 教学智能体 v0.1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span>田园校本课程 · 教学智能体</span>
+    <span class="ver">v0.1</span>
+  </div>
+  <nav class="roles" aria-label="角色切换">
+    <button type="button" data-role="teacher" class="role-btn">教师端</button>
+    <button type="button" data-role="student" class="role-btn">学生端</button>
+  </nav>
+  <div class="net" id="net" title="网络状态"><span class="dot"></span><span id="net-text">在线</span></div>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <div class="side-label" id="side-label">教师端</div>
+    <nav id="menu" aria-label="功能菜单"></nav>
+    <div class="side-foot">
+      <div>单课题闭环验证版</div>
+      <div class="muted">课题：番茄从开花到结果</div>
+      <div class="muted">数据不含个人标识</div>
+    </div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>本页需要启用 JavaScript 才能调用备课、答疑与自测接口。</noscript>
+<script src="app.js"></script>
+</body>
+</html>

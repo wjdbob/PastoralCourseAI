@@ -19,6 +19,7 @@ import collections
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -64,6 +65,27 @@ def builtin_checks() -> list:
     chk("每个知识点至少 6 道（组卷可轮转）", not thin,
         f"{len(thin)} 个：{'、'.join(thin[:5])}")
 
+    # 接入层：API 端点数必须与技术方案 §4 一致（11 个，health 不计）
+    svc = os.path.join(ROOT, "api", "service.py")
+    if os.path.exists(svc):
+        src = io.open(svc, encoding="utf-8").read()
+        n_api = len(re.findall(r'^\s*\(r"\^/api/', src, re.M)) - 1
+        chk("API 端点声明 = 11（技术方案 §4）", n_api == 11, f"实际 {n_api}")
+        chk("API 层零第三方依赖", "import fastapi" not in src
+            and "import flask" not in src and "import requests" not in src)
+
+    # 接入层前端：文件齐全 + Service Worker 不缓存写操作
+    web = os.path.join(ROOT, "web")
+    if os.path.isdir(web):
+        need = ("index.html", "app.js", "style.css", "manifest.webmanifest", "sw.js")
+        miss = [f for f in need if not os.path.exists(os.path.join(web, f))]
+        chk("前端 5 个静态文件齐全", not miss, ",".join(miss))
+        sw_path = os.path.join(web, "sw.js")
+        if os.path.exists(sw_path):
+            sw_src = io.open(sw_path, encoding="utf-8").read()
+            chk("Service Worker 不缓存写操作", "req.method !== 'GET'" in sw_src
+                and "cacheable(" in sw_src)
+
     # 只有在 git 仓库里才查；CI checkout 后一定有
     try:
         in_repo = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"],
@@ -93,6 +115,9 @@ def main(fast: bool = False) -> int:
         ("红队核心 20 条 · 验收门", _cmd("-m", "answer.redteam", "--set", "core")),
         ("红队 50 条用例集结构检查", _cmd("-m", "answer.redteam", "--set", "all", "--lint")),
         ("组卷覆盖验收 · 3 学段 × 8 卷", _cmd("tools/check_papers.py")),
+        ("API 层 11 端点 · 真实 HTTP 自检", _cmd("-m", "api.selftest")),
+        ("C02 评分统计脚本自测", _cmd("tools/score_c02.py", "--demo")),
+        ("round2 候选包 97 道结构校验", _cmd("tools/add_questions_round2.py", "--check")),
     ]
     if not fast:
         steps += [
@@ -101,6 +126,12 @@ def main(fast: bool = False) -> int:
             ("离线补传 · 注入式逻辑演习", _cmd("tools/offline_drill.py")),
             ("离线补传 · 真实 TCP 断连演习", _cmd("tools/offline_network_drill.py")),
         ]
+
+    # Node 是运行时不是第三方包；本机与 ubuntu-latest 自带，缺失时跳过即可
+    if shutil.which("node"):
+        steps.append(("前端六视图冒烟 · Node", ["node", "tools/check_frontend.js"]))
+    else:
+        print("  [SKIP] 未找到 node，跳过前端冒烟（静态文件检查仍然生效）")
 
     print("=" * 78)
     print("田园校本课程教学智能体 v0.1 · CI 验收")

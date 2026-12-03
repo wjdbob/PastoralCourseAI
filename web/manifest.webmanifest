@@ -1,0 +1,14 @@
+{
+  "name": "田园校本课程教学智能体 v0.1",
+  "short_name": "田园课堂",
+  "description": "单课题闭环：备课、任务卡、答疑、自测、看板。支持基地弱网离线作答与恢复后补传。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7f3",
+  "theme_color": "#0f6e56",
+  "categories": ["education"],
+  "icons": []
+}
