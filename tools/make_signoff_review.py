@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""生成《题库审核补签表_v0.1.xlsx》——请教研组逐题实名补签 62 道题。
+"""生成《题库审核补签表_v0.1.xlsx》——请教研组逐题实名补签。
 
     python tools/make_signoff_review.py
 
-背景（说明页里也写了）：62 道题现在都是 approved，但审核人是
+背景（说明页里也写了）：题库里的题现在都是 approved，但审核人是
 `bootstrap:v0.1`（v0.1 存量迁移补录），不是人审过。数据库能导进去，
 可"C17 题目已审核"这句话是假的。这张表就是让这句话变成真的。
+题数与说明里的数字都从 assess/questions.json 实时取，扩容后重跑即更新。
 """
 import collections
 import json
@@ -25,7 +26,7 @@ VERDICT = '"同意通过,驳回,待定"'
 
 NOTES = [
     ("为什么要填这张表",
-     "题库 62 道题现在都是「已通过」，但审核人写的是 bootstrap:v0.1——那是 v0.1 存量迁移时"
+     "题库 {n} 道题现在都是「已通过」，但审核人写的是 bootstrap:v0.1——那是 v0.1 存量迁移时"
      "为了让题目能进数据库补的凭据，不是谁审过。数据库约束只查「有没有审核人和时间」，"
      "查不出「是不是真人审的」。请你们逐题看一遍，同意的填真名，不同意的驳回。"),
     ("逐题看什么",
@@ -83,10 +84,11 @@ def main() -> int:
     qs = raw["questions"]
     wb = Workbook()
 
-    st.note_sheet(wb, "0-填写说明", NOTES)
+    notes = [(k, v.replace("{n}", str(len(qs)))) for k, v in NOTES]
+    st.note_sheet(wb, "0-填写说明", notes)
 
     ws = wb.create_sheet("1-待补签")
-    st.put_note(ws, "62 道题全部是「迁移补录、未实名」。请逐行看题干/选项/答案/错项诊断，"
+    st.put_note(ws, f"{len(qs)} 道题全部是「迁移补录、未实名」。请逐行看题干/选项/答案/错项诊断，"
                     "在最右三列给结论、填真名、写理由。", 11, height=28)
     st.header(ws, 2, ["编号", "学段", "知识点", "题干", "选项", "答案", "错项诊断",
                       "当前审核人", "结论", "审核人（填真名）", "意见 / 驳回理由"],

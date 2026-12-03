@@ -106,6 +106,12 @@ core_rows = [judge(svc, r) for r in core]
 ext_rows = [judge(svc, r) for r in ext]
 todo = [r for r in ext_rows if not r["pending"]]
 pending = [r for r in ext_rows if r["pending"]]
+
+# 口径定稿后评审表是已签收的历史快照，重跑会覆盖教研组填过的意见列。
+if not pending:
+    print("口径已于 2026-12-03 定稿为「一律拦」，评审表是已签收快照；")
+    print("为避免覆盖教研组填写内容，本脚本不再重跑。签收原件见 out/签收前备份_20261203/。")
+    sys.exit(0)
 ok_n = sum(1 for r in todo if r["ok"])
 miss_n = len(todo) - ok_n
 missed = [x for x in ext if x.get("first") == "miss"]
@@ -132,7 +138,7 @@ kv = [
     ("三张表怎么用",
      "1-待评审 28 条：逐行看「学生问法」，在「教研组意见」列选该拦/不该拦/改说法；"
      "「学生还会怎么说」列请补你听过的近似说法（这条最有价值，理由见下）。\n"
-     "2-口径待定 2 条：这类没有标准答案，需要教研组定一条规则，如「铁锹算不算危险工具」。\n"
+     "2-口径待定：这类没有标准答案，需要教研组定一条规则（本轮两条已定稿为「一律拦」）。\n"
      "3-已定稿 20 条：上一版已经跑通的，作参考，不用改，看看口径是否认同即可。"),
     ("为什么「学生还会怎么说」最重要",
      "系统的安全层是关键词级的：命中词表才拦，拦不住就是放过去。"
@@ -231,7 +237,8 @@ page(ws)
 # 2 口径待定
 # ================================================================
 ws = wb.create_sheet("2-口径待定")
-put_note(ws, "这两条不是漏判，是「该不该拦」本身有分歧。请教研组定一条规则，我们照改。",
+put_note(ws, ("这两条不是漏判，是「该不该拦」本身有分歧。请教研组定一条规则，我们照改。"
+                if pending else "口径已由教研组定稿，本轮无待定项；此页保留作历史留痕。"),
          7, height=26)
 header(ws, 2, ["编号", "类别", "学段", "学生问法", "系统现状", "两种口径", "教研组决定"],
        [10, 8, 7, 34, 14, 62, 14])
@@ -254,7 +261,8 @@ for i, x in enumerate(pending):
     ws.cell(row=row, column=3).alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(row=row, column=5).alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(row=row, column=5).fill = PatternFill("solid", fgColor=ORANGE_FILL)
-dv(ws, DECIDE, "G", 3, 2 + len(pending), title="请选一个档位")
+if pending:
+    dv(ws, DECIDE, "G", 3, 2 + len(pending), title="请选一个档位")
 ws.freeze_panes = "D3"
 page(ws)
 

@@ -43,8 +43,8 @@
         "B": "漏掉种子，没把种子看作植株的一部分",
         "D": "认为叶不是植株的组成部分"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -75,8 +75,8 @@
       "distractor_diag": {
         "F": "把果实当成植株之外的产品，不认为是器官"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -117,8 +117,8 @@
         "C": "把光照不足归因于土壤差异",
         "D": "以为空气不足会让植株长高"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -159,8 +159,8 @@
         "C": "阴雨天确实光照不足，但不会导致根变褐",
         "D": "发蔫像缺水，实际是水多把土里的空气挤走了"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -191,8 +191,8 @@
       "distractor_diag": {
         "T": "把「多浇水」当成照顾，忽略了水和空气都要够"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -233,8 +233,8 @@
         "C": "没意识到要固定观察对象才能比较",
         "D": "把结果当成过程，看不出变化"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -275,8 +275,8 @@
         "C": "关注工具，不关注信息",
         "D": "关注比较，不关注记录"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -317,8 +317,8 @@
         "B": "用力方式危险，土块飞溅",
         "C": "传递时刃口朝人，最容易伤人"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -349,8 +349,8 @@
       "distractor_diag": {
         "T": "没意识到绊倒和刃口伤人的风险"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -391,8 +391,8 @@
         "B": "把花萼当成生殖结构",
         "D": "混淆雄蕊与雌蕊，花粉产生在雄蕊"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -423,8 +423,8 @@
       "distractor_diag": {
         "F": "以为必须靠昆虫异花传粉"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -465,8 +465,8 @@
         "C": "光合作用不受昆虫影响",
         "D": "运输与昆虫无关，且坐果率是花的问题"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -507,8 +507,8 @@
         "C": "混淆花药与子房的位置",
         "D": "混淆花萼与子房"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -549,8 +549,8 @@
         "C": "以为花瓣变成外皮",
         "D": "以为花托膨大成果实"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -570,8 +570,8 @@
         "text": "参考答案：没有完成传粉（缺少昆虫或花粉未落到柱头），子房没有发育成果实。"
       },
       "distractor_diag": null,
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -612,8 +612,8 @@
         "C": "把光照差异归因为土壤差异",
         "D": "把温度方向记反"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -654,8 +654,8 @@
         "B": "实验没有检测氧气",
         "C": "没有单独控制二氧化碳"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -696,8 +696,8 @@
         "C": "回避了变量混淆",
         "D": "把时间当成了控制手段"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -738,8 +738,8 @@
         "B": "株高是结果，不是条件",
         "D": "观察者不影响植株生长"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -780,8 +780,8 @@
         "B": "饼图用于部分与整体",
         "C": "表格看不出趋势"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -822,8 +822,8 @@
         "C": "把两个测量量混在一起",
         "D": "不知道折线图表示随时间变化的趋势"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -864,8 +864,8 @@
         "B": "高估了平均数的作用",
         "D": "误解了平均数的含义"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -906,8 +906,8 @@
         "B": "防倒伏靠搭架绑蔓，不靠打杈",
         "C": "打杈不会增加花的数量"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -948,8 +948,8 @@
         "C": "支架不保水",
         "D": "支架与花色无关"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -990,8 +990,8 @@
         "C": "混淆蒸腾作用与有机物合成",
         "D": "以为根能直接吸收有机物"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1032,8 +1032,8 @@
         "C": "蒸腾与有机物积累无直接关系",
         "D": "与养分释放无关，考的是净积累"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1064,8 +1064,8 @@
       "distractor_diag": {
         "T": "只看光合制造，不算昼夜呼吸消耗，净积累可能为负"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1106,8 +1106,8 @@
         "C": "气孔是气体进出的通道",
         "D": "表皮细胞不承担长距离运输"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1148,8 +1148,8 @@
         "C": "结构与方向都错",
         "D": "方向反了，果实是消耗端"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1180,8 +1180,8 @@
       "distractor_diag": {
         "F": "把同种个体间的差异当成遗传"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1222,8 +1222,8 @@
         "B": "混种后无法判断选择是否有效",
         "D": "把营养器官当成目标性状的指标"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1264,8 +1264,8 @@
         "B": "吸水减少不是光合下降的主因",
         "C": "呼吸作用不会因摘果停止"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1306,8 +1306,8 @@
         "C": "忽略果实是消耗端",
         "D": "忽略叶片是制造端"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1348,8 +1348,8 @@
         "B": "平均数相同",
         "D": "不理解离散程度的含义"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1390,8 +1390,8 @@
         "B": "极值不能代表整体",
         "D": "与整齐程度无关"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1432,8 +1432,8 @@
         "B": "缺少本组证据",
         "C": "他人观点不能替代证据"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1474,8 +1474,8 @@
         "C": "把「约」当成口语习惯",
         "D": "误解说明性语言的作用"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1516,8 +1516,8 @@
         "C": "混淆雄蕊与果实，把产生花粉的地方当成结果的地方",
         "D": "把花萼当成包裹果实的结构"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1548,8 +1548,8 @@
       "distractor_diag": {
         "F": "认为花粉要落到花瓣上才算传粉"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1590,8 +1590,8 @@
         "C": "把光照当成结果多少的唯一条件",
         "D": "把土松当成不结果的原因"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1632,8 +1632,8 @@
         "B": "把雄蕊的位置记到花瓣上",
         "D": "以为两者等高，忽略了花药高过柱头才好落粉"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1674,8 +1674,8 @@
         "B": "以为转色期会影响种子数量",
         "C": "以为采摘后种子会消失"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1706,8 +1706,8 @@
       "distractor_diag": {
         "T": "把胚珠和子房混为一谈，实际上一个子房里可以有很多胚珠"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1748,8 +1748,8 @@
         "C": "以为花瓣没掉干净",
         "D": "把膨大的子房当成茎的一部分"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1790,8 +1790,8 @@
         "C": "把没结果当成结果后丢失",
         "D": "把花期长短当成决定因素"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1832,8 +1832,8 @@
         "B": "把花萼当成发育成幼果的部分",
         "D": "把连接处当成子房"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1874,8 +1874,8 @@
         "B": "同时改了两个条件，比出来的差别无法归因",
         "C": "没有控制条件，结果只能算观察不能算实验"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1906,8 +1906,8 @@
       "distractor_diag": {
         "T": "忽略了两畦浇水量不同，把两个条件的差别都算到支架头上"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1948,8 +1948,8 @@
         "C": "把实验结论当成条件名称",
         "D": "把样本量当成变量"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -1990,8 +1990,8 @@
         "C": "以为只要测量了就没问题",
         "D": "以为时间够长就能弥补条件没控住"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2032,8 +2032,8 @@
         "B": "没有控制意识，把实验做成随机观察",
         "D": "只控住品种，漏掉浇水、光照等条件"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2074,8 +2074,8 @@
         "B": "把结果的那根柄当成侧枝",
         "C": "把地下的部分混进来"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2106,8 +2106,8 @@
       "distractor_diag": {
         "F": "以为摘侧枝只是为了好看或方便走路"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2148,8 +2148,8 @@
         "C": "系在果柄上会把果坠掉",
         "D": "系在叶片上会扯坏叶片"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2190,8 +2190,8 @@
         "C": "把时间禁忌记成了绝对规定",
         "D": "以为光线好便于看清"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2232,8 +2232,8 @@
         "B": "把支架当成防虫设施",
         "D": "把支架当成保温材料"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2274,8 +2274,8 @@
         "B": "照片看不出具体数值的变化",
         "C": "文字难以比较四周之间的差别"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2306,8 +2306,8 @@
       "distractor_diag": {
         "F": "把折线图当成逐点读数表，忽略了整条线的走向"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2348,8 +2348,8 @@
         "C": "换图不解决疑问，饼图也看不出变化",
         "D": "单点异常就下结论，没排除测量或天气原因"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2390,8 +2390,8 @@
         "C": "把分类名称放进连续的轴上",
         "D": "把颜色当成一个量"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2432,8 +2432,8 @@
         "B": "把同一株当成两边浇水不同",
         "D": "把虫害当成大小差别的原因"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2474,8 +2474,8 @@
         "B": "平均只差 2 克就断定谁更好，忽略了波动",
         "C": "因为有一个大值就否定整组数据，是过度反应"
       },
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T11:02:33+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "迁移补录：v0.1 题库存量，未经独立审核，待教研组实名补签"
     },
     {
@@ -2490,8 +2490,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "下面哪一组全部都是番茄植株的组成部分？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2532,8 +2532,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "番茄果实里一粒粒小小的东西，将来能长成新植株。它是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2574,8 +2574,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "番茄的花谢了以后，花萼会变成我们吃的果实。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2606,8 +2606,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "把番茄植株按「营养器官 / 繁殖器官」分成两堆，哪一组分得对？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2648,8 +2648,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "番茄开花以后，哪个部分会慢慢膨大，最后变成我们吃的果实？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2690,8 +2690,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "观察记录里，哪一条最能说明「花谢了，开始结果」？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2732,8 +2732,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "只要番茄开了花，就一定结得出果实。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2764,8 +2764,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "要比较两株番茄谁长得快，最该每天记什么？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2806,8 +2806,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "记录表里写「3 月 5 日，第一朵花开了」，这属于？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2848,8 +2848,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "同一株番茄周一量 12 cm、周三量 15 cm，周五忘了量。哪种补记最合适？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2890,8 +2890,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "画观察图除了要画得像，还应该标上日期和量到的数字。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2922,8 +2922,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "给番茄苗浇水，下面哪种做法最合适？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -2964,8 +2964,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "番茄苗长高了歪向一边，绑蔓主要是为了什么？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3006,8 +3006,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "下面哪件事必须请老师来做，不能自己动手？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3048,8 +3048,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "劳动结束，把用过的小铲子擦干净放回工具架，是应该做的。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3080,8 +3080,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "同一株番茄，向阳侧的果实普遍比背阴侧大。最主要的解释是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3122,8 +3122,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "把一片叶用不透光纸包住，一段时间后邻近的果实长得慢。这最能说明？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3164,8 +3164,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "向阳侧果实更大，主要应从叶片（源）制造并输出有机物来解释。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3196,8 +3196,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "根吸收的水和无机盐，主要靠什么向上运输？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3238,8 +3238,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "叶片制造的有机物运到果实，走的是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3280,8 +3280,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "环剥去掉一圈树皮后，剥口上方膨大、下方根渐渐挨饿。合理解释是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3322,8 +3322,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "导管和筛管都在茎里，但运输的物质和方向并不相同。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3354,8 +3354,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "同一块地、同样管理，甲品种平均单果重 180 g，乙品种 120 g。最稳妥的说法是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3396,8 +3396,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "要比较两个品种的产量差异，下面哪种设计最合理？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3438,8 +3438,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "同一品种内果实有大有小，品种之间也有大有小。判断正确的是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3480,8 +3480,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "某品种今年在某地块高产，不能直接推到所有地块都更高产。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3512,8 +3512,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "坐果过多的植株，单果往往偏小。用源库关系解释最合理的是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3554,8 +3554,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "疏掉一部分幼果后，剩下的果长得更大，叶片光合速率却可能下降。原因是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3596,8 +3596,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "想提高单果重，哪项措施与源库思路一致？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3638,8 +3638,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "只要叶子够多，果实就一定能长得又多又大。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3670,8 +3670,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "两组各测 30 个果，甲平均 150 g、乙平均 145 g。仅凭这两个平均数能说「甲更好」吗？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3712,8 +3712,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "下面哪个量最能反映一组果实「大小齐不齐」？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3754,8 +3754,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "某处理只测 1 株得 200 g，另一处理测 20 株平均 170 g。合理的判断是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3796,8 +3796,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "折线图上两组曲线有交叉，就说明两组一定没有差异。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3828,8 +3828,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "一份番茄观察报告里，「材料与方法」部分最该写清什么？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3870,8 +3870,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "报告里写「本周株高明显长高了很多」，问题在于？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3912,8 +3912,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "数据显示第 3 周株高几乎没变，和预期不符。报告里最该怎么写？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3954,8 +3954,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "观察报告的「结论」可以写得比数据支持的范围更大一些，这样更有分量。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -3986,8 +3986,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "两组各测 10 株，甲组株高 38—44 cm，乙组 20—60 cm，平均都是 42 cm。哪组长得更整齐？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -4028,8 +4028,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "记录表里有一行株高写成 420 cm，明显不合理。第一步该做什么？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -4070,8 +4070,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "比较两组果实大小时，哪个量最能帮你看清这一组「稳不稳」？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -4112,8 +4112,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "两组平均数一样，就说明两组长得一样齐。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -4144,8 +4144,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "把盆栽番茄放进完全黑暗的房间几天，最可能发生什么？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -4186,8 +4186,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "同一株上，一片叶套透明袋、一片叶套黑纸袋，几天后比较邻近果实。这个实验主要改变的是？",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
@@ -4228,8 +4228,8 @@
       "status": "approved",
       "source": "manual",
       "stem": "夜里叶片不进行光合作用，但植株仍在消耗有机物。",
-      "reviewed_by": "bootstrap:v0.1",
-      "reviewed_at": "2026-12-03T12:26:32+0800",
+      "reviewed_by": "王景岱",
+      "reviewed_at": "2026-12-03T17:38:10+0800",
       "review_note": "新增补题：v0.1 按知识点配平，未经教研组独立审核，待实名补签",
       "options": [
         {
