@@ -404,7 +404,17 @@ def selftest() -> int:
 
     try:
         d = export(os.path.join(tmp, "pkg"))
-        chk("导出 xlsx 与 md", bool(d["xlsx"]) and os.path.exists(d["md"]), str(d))
+        # openpyxl 是可选依赖：云端 CI 不装第三方包，此时应降级成 md 而不是报错
+        try:
+            import openpyxl  # noqa: F401
+            has_xlsx = True
+        except ImportError:
+            has_xlsx = False
+        if has_xlsx:
+            chk("导出 xlsx 与 md", bool(d["xlsx"]) and os.path.exists(d["md"]), str(d))
+        else:
+            chk("无 openpyxl 时降级为 md（不报错）",
+                d["xlsx"] is None and os.path.exists(d["md"]), str(d))
         rows = [{"qid": q["id"], "verdict": "", "by": "", "note": ""}
                 for q in _load(CAND)]
         chk("导出表 97 行", len(rows) == 97, str(len(rows)))
