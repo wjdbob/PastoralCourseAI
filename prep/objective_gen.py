@@ -58,6 +58,7 @@ class Objective:
 class DraftCard:
     topic_code: str
     band: str
+    topic_name: str = ""
     main_subject: str = ""
     aux_subjects: list = field(default_factory=list)
     periods: int = 4
@@ -84,6 +85,23 @@ def load_kp() -> dict:
         return {k["code"]: k for k in json.load(f)["kp"]}
 
 
+def topic_meta(topic_code: str) -> dict:
+    """从课题注册表取课题名 / 作物 / 季节，给模型一个明确的命题。
+
+    没有这一步时，模型只拿到 `T-CUC-01` 这样的编码，只能靠三字母缩写去猜
+    课题是什么（实测它确实从 CUC 猜出了黄瓜）——猜对了是运气，换上
+    T-SOIL-01 / T-POLL-01 就会写偏。查不到注册表时返回空 dict，
+    不影响 v0.1 只跑番茄的路径。
+    """
+    try:
+        from prep.registry import get as _get
+        t = _get(topic_code)
+    except Exception:
+        return {}
+    return {"name": t.get("name", ""), "crop": t.get("crop", ""),
+            "season": t.get("season", "")}
+
+
 def validate(card: DraftCard, kp: dict) -> list:
     """返回 [{"level":"blocker"/"warn","code","msg"}]。任一 blocker 不得发布。"""
     out = []
@@ -104,6 +122,8 @@ def validate(card: DraftCard, kp: dict) -> list:
         blk("objectives_empty", "目标卡没有目标")
 
     seen = set()
+    dup_reported = set()
+    ref_reported = set()
     for o in card.objectives:
         verb = o.get("verb", "") if isinstance(o, dict) else o.verb
         content = o.get("content", "") if isinstance(o, dict) else o.content
@@ -117,7 +137,8 @@ def validate(card: DraftCard, kp: dict) -> list:
             blk("content_empty", "目标内容为空且未标 needs_human")
         if RISK_PATTERNS.search(str(content)):
             blk("risk_content", "目标内容含农艺参数 / 药剂 / 工具操作，须走三档边界")
-        if code in seen:
+        if code in seen and code not in dup_reported:
+            dup_reported.add(code)
             warn("objective_dup", f"同一知识点挂了两条目标：{code}")
         seen.add(code)
         k = kp.get(code)
@@ -131,7 +152,8 @@ def validate(card: DraftCard, kp: dict) -> list:
                 blk("ref_fabricated",
                     f"课标条目号 {ref} 与 kp 表的 {k.get('curriculum_ref','')} 不一致，"
                     "模型不得自行编条目号")
-            if not ref:
+            if not ref and code not in ref_reported:
+                ref_reported.add(code)
                 warn("ref_empty", f"知识点 {code} 未带课标条目号")
     if card.periods < 1 or card.periods > 12:
         blk("periods", f"课时数 {card.periods} 非法")
@@ -140,14 +162,16 @@ def validate(card: DraftCard, kp: dict) -> list:
     return out
 
 
-def structure_draft(topic_code: str, band: str, kp: dict) -> DraftCard:
+def structure_draft(topic_code: str, band: str, kp: dict, meta: dict = None) -> DraftCard:
     """无模型时的结构骨架：给待填目标行与合法 kp 候选，不写教学文字。"""
+    meta = meta or {}
     codes = [c for c, v in kp.items() if v["band"] == band]
     obj = [Objective(verb="说出", content="", kp_code=c,
                      ref=kp[c].get("curriculum_ref", ""), needs_human=True)
            for c in codes[:4]]
     return DraftCard(
-        topic_code=topic_code, band=band, main_subject="",
+        topic_code=topic_code, band=band, topic_name=meta.get("name", ""),
+        main_subject="",
         periods=4, objectives=obj,
         curriculum_refs=sorted({kp[c].get("curriculum_ref", "") for c in codes
                                 if kp[c].get("curriculum_ref")}),
@@ -166,30 +190,44 @@ SYSTEM_PROMPT = """你是田园校本课程教研组的目标卡起草助手。�
 2) kp_code 必须来自给定的知识点候选列表，ref 必须与该 kp 的 curriculum_ref 完全一致，
    不得自行编造课标条目号；
 3) 内容不得出现农药、剂量、株距、施肥量、工具操作参数；
-4) 每学段只写该学段能学的深度，不越级用术语。
+4) 每学段只写该学段能学的深度，不越级用术语；
+5) 目标必须紧扣给定课题（topic_name / crop）的**真实生长过程与基地活动**，
+   不得写成与课题无关的通用植物学目标；学段加深不等于换课题。
+   例如课题是「搭架与攀援」，就要围绕茎蔓如何找到支架、绑蔓为何不勒茎来写，
+   而不是改写成光合作用或果实发育。
 输出一律是草案，最终由教研组实名审核。"""
 
 
-def generate(topic_code: str, band: str, provider=None, kp: dict = None) -> dict:
+def generate(topic_code: str, band: str, provider=None, kp: dict = None,
+             meta: dict = None) -> dict:
     """生成一份目标卡草案。返回 {"card":..., "issues":..., "mode":...}。
 
     provider=None → 结构骨架（needs_human=true，零编造）；
     有 provider → 调模型出文字草案，但仍走同一套校验器，且一律 draft。
+
+    meta 缺省时自动从课题注册表读课题名 / 作物 / 季节；读不到就给空，
+    模型只拿得到 topic_code。这一层决定模型「知不知道自己在给谁写目标」。
     """
     kp = kp or load_kp()
     if band not in BANDS:
         raise ValueError(f"非法学段 {band}，可选 {BANDS}")
-    base = structure_draft(topic_code, band, kp)
+    if meta is None:
+        meta = topic_meta(topic_code)
+    base = structure_draft(topic_code, band, kp, meta)
     mode = "structure-only"
     if provider is not None:
         candidates = [{"kp_code": c, "name": v["name"],
                        "curriculum_ref": v.get("curriculum_ref", ""),
                        "descr": v.get("descr", "")}
                       for c, v in kp.items() if v["band"] == band]
-        user = json.dumps({"topic_code": topic_code, "band": band,
-                           "kp_candidates": candidates,
-                           "instruction": "按候选知识点起草 3—5 条目标，只输出 JSON"},
-                          ensure_ascii=False)
+        payload = {"topic_code": topic_code, "band": band,
+                   "kp_candidates": candidates,
+                   "instruction": "按候选知识点起草 3—5 条目标，只输出 JSON"}
+        if meta.get("name"):
+            payload["topic_name"] = meta["name"]
+            payload["crop"] = meta.get("crop", "")
+            payload["season"] = meta.get("season", "")
+        user = json.dumps(payload, ensure_ascii=False)
         try:
             raw = provider.chat_json(SYSTEM_PROMPT, user)
         except Exception as e:
@@ -202,7 +240,9 @@ def generate(topic_code: str, band: str, provider=None, kp: dict = None) -> dict
             kp_code=str(r.get("kp_code", "")), ref=str(r.get("ref", "")),
             needs_human=False) for r in rows]
         base.generated_by = "model-draft"
-        base.note = "模型生成草案：status=draft，须教研组逐条实名审核后方可成为目标卡。"
+        base.note = ("模型生成草案：status=draft，须教研组逐条实名审核后方可成为目标卡。"
+                     + (f"命题来自课题注册表「{meta.get('name')}」，未写回任何课题文件。"
+                        if meta.get("name") else "未取到课题名，模型只能凭 topic_code 推断命题。"))
         mode = "model-draft"
     issues = validate(base, kp)
     return {"card": base.to_dict(), "issues": issues, "mode": mode,
@@ -264,7 +304,23 @@ def selftest() -> int:
     codes5 = [i["code"] for i in validate(bad5, kp)]
     chk("拦生成物冒充 published / 代签", "status" in codes5 and "reviewed_by" in codes5)
 
-    # 6. ReplayProvider 模拟模型出一份合法草案
+    # 6. 同一知识点挂多条、且该 kp 没有课标条目号时，warn 不能每条目标刷一遍
+    #    （第十轮实测：7-9 四条目标挂同一个新 kp，刷出 7 条重复 warn，人看着像出大事）
+    kp_blank = dict(kp)
+    kp_blank["SCI-5-6-99"] = {"code": "SCI-5-6-99", "band": "5-6",
+                              "subject": "science", "name": "测试知识点",
+                              "curriculum_ref": "", "descr": "仅用于自测"}
+    b_dup = structure_draft("T-CUC-01", "5-6", kp_blank)
+    b_dup.objectives = [Objective("说出", "说出一条观察结果", "SCI-5-6-99"),
+                        Objective("记录", "记录一条观察结果", "SCI-5-6-99"),
+                        Objective("比较", "比较两条观察结果", "SCI-5-6-99")]
+    iss_dup = validate(b_dup, kp_blank)
+    chk("同一知识点重复挂载的 warn 只报一次",
+        sum(1 for i in iss_dup if i["code"] == "ref_empty") == 1
+        and sum(1 for i in iss_dup if i["code"] == "objective_dup") == 1,
+        str([i["code"] for i in iss_dup]))
+
+    # 7. ReplayProvider 模拟模型出一份合法草案
     # 用 callable 形式：传单个 dict 会被按整数下标索引而抛 KeyError，
     # 这里要的是「模型确实返回了内容」这条路径，不能被回放工具自身的坑带偏。
     c5 = [c for c, v in kp.items() if v["band"] == "5-6"][:3]
@@ -281,7 +337,7 @@ def selftest() -> int:
         and r["card"]["reviewed_by"] is None and r["publishable"],
         str(r["issues"][:2]))
 
-    # 7. 模型不可用要降级、不能抛给业务层
+    # 8. 模型不可用要降级、不能抛给业务层
     class Broken:
         def chat_json(self, *a):
             raise RuntimeError("no llm")
@@ -289,7 +345,28 @@ def selftest() -> int:
     chk("模型不可用时降级为结构骨架",
         r2["mode"] == "structure-only" and "fallback_reason" in r2)
 
-    # 8. 生成不写回任何课题文件
+    # 9. 命题必须来自注册表，而不是靠 topic_code 三字母缩写猜
+    seen_user = {}
+
+    class Spy:
+        def chat_json(self, system, user):
+            seen_user["system"] = system
+            seen_user["user"] = user
+            return model_out
+    r3 = generate("T-CUC-01", "5-6", provider=Spy(), kp=kp)
+    chk("模型请求里带课题名与作物，不靠编码猜命题",
+        '"topic_name"' in seen_user.get("user", "")
+        and "黄瓜" in seen_user.get("user", ""),
+        str(seen_user.get("user", ""))[:120])
+    chk("草案卡自身记下课题名，便于人工核对",
+        r3["card"].get("topic_name") == "黄瓜搭架与攀援生长", str(r3["card"].get("topic_name")))
+    # 未注册课题不得抛异常，只能退化为「没有命题信息」
+    r4 = generate("T-NOT-EXIST", "5-6",
+                  provider=ReplayProvider(lambda s, u: model_out), kp=kp)
+    chk("未注册课题不抛异常，退化为仅凭 topic_code",
+        r4["mode"] == "model-draft" and r4["card"].get("topic_name") == "")
+
+    # 10. 生成不写回任何课题文件
     before = {}
     for f in ("prep/topic.json", "prep/topics/registry.json"):
         p = os.path.join(ROOT, f)

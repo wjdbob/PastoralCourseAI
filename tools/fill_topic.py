@@ -278,7 +278,10 @@ def make_package(code: str, out_dir: str = None) -> str:
 # 校验
 # ----------------------------------------------------------------------
 def _allowed_refs(kp: dict, band: str) -> set:
-    return {v.get("curriculum_ref", "") for v in kp.values() if v["band"] == band}
+    # 空字符串不算合法课标条目号：候选知识点（如第十轮补的 SCI-3-4-04）
+    # 的 curriculum_ref 是空的，若把它算进白名单，目标卡填 [""] 也能蒙过去。
+    return {v.get("curriculum_ref", "") for v in kp.values()
+            if v["band"] == band and v.get("curriculum_ref")}
 
 
 def validate_doc(doc: dict, code: str, kp: dict = None,
@@ -369,6 +372,15 @@ def validate_doc(doc: dict, code: str, kp: dict = None,
         stray = [r for r in refs if r not in allowed]
         if stray:
             bad(f"{tag} 课标条目号不在 kp 表内：{stray}")
+        # 引用了「尚未标注课标条目号」的候选知识点时，要说清是去补 kp 表，
+        # 而不是让人对着「不在 kp 表内」猜半天。
+        blank_kp = sorted({str(o.get("kp_code") or "")
+                           for o in (c.get("objectives") or [])
+                           if merged_kp.get(str(o.get("kp_code") or ""), {})
+                           .get("curriculum_ref") == ""} - {""})
+        if blank_kp:
+            bad(f"{tag} 引用的知识点 {blank_kp} 尚未标注课标条目号，"
+                "请先在 answer/kp.json 补齐该 kp 的 curriculum_ref 再引用")
 
         objs = c.get("objectives") or []
         if len(objs) < 3:
@@ -762,6 +774,26 @@ def selftest() -> int:
                               "keywords": ["a", "b", "c"], "hints": ["x"]}]
         chk("新增知识点成孤儿被拦", any("孤儿" in x for x in
                                  validate_doc(d, "T-TOM-01", kp, kmap, bank)))
+
+        # 第十轮：3-4 / 7-9 补了课标号留空的候选知识点（SCI-3-4-04、BIO-7-9-04），
+        # 教研组若直接引用，必须被告知「去补 kp 表」，而不是对着含糊报错猜。
+        kp_blank = dict(kp)
+        kp_blank["SCI-3-4-04"] = {
+            "code": "SCI-3-4-04", "band": "3-4", "subject": "science",
+            "name": "茎与卷须：茎怎么找到支架", "curriculum_ref": "",
+            "descr": "黄瓜的茎又细又软，自己立不住；卷须碰到支架会缠上去。",
+        }
+        d = clone()
+        c34 = next(c for c in d["cards"] if c.get("band") == "3-4")
+        c34["objectives"][0]["kp_code"] = "SCI-3-4-04"
+        chk("引用未标注课标号的候选知识点被明确提示",
+            any("尚未标注课标条目号" in x for x in
+                validate_doc(d, "T-TOM-01", kp_blank, kmap, bank)))
+
+        d = clone()
+        next(c for c in d["cards"] if c.get("band") == "3-4")["curriculum_refs"] = [""]
+        chk("空字符串不算合法课标条目号", any("不在 kp 表内" in x for x in
+                                     validate_doc(d, "T-TOM-01", kp, kmap, bank)))
 
         # 题量闸：临时库里把番茄题全删，应报告缺口而不是写入
         paths = {
