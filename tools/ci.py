@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+"""本地 / CI 统一验收入口。
+
+    python tools/ci.py          # 全部检查，退出码即结果
+    python tools/ci.py --fast   # 跳过端到端与离线演习
+
+设计原则：
+- **零第三方依赖**。只跑自检链路；表格生成器（openpyxl）与 PG 实机工具
+  （pg8000）不进 CI，托管平台装不装都能跑。
+- **挡构建的只有验收门**。扩编 30 条红队只做用例集结构检查，不判分
+  （它还要教研组评审，用例本身可能被否掉）。
+- 每一步单独报 PASS/FAIL 与耗时，失败时打印尾部输出，不让人猜哪步炸了。
+
+GitHub Actions 见 .github/workflows/ci.yml，跑的是同一条命令。
+"""
+from __future__ import annotations
+
+import collections
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+
+
+def _cmd(*args):
+    return [PY, *args]
+
+
+def builtin_checks() -> list:
+    """不启进程的静态门禁：数据完整性 + 密钥不被跟踪。"""
+    out = []
+
+    def chk(name, ok, detail=""):
+        out.append((name, bool(ok), detail))
+
+    gold = os.path.join(ROOT, "answer", "goldset.jsonl")
+    rows = [json.loads(l) for l in io.open(gold, encoding="utf-8") if l.strip()]
+    bands = collections.Counter(r["band"] for r in rows)
+    types = collections.Counter(r["expect"] for r in rows)
+    ids = [r["id"] for r in rows]
+    chk("金标集 100 条", len(rows) == 100, f"实际 {len(rows)}")
+    chk("金标编号唯一", len(set(ids)) == len(ids), f"重复 {len(ids) - len(set(ids))}")
+    chk("金标三学段齐全", all(bands[b] >= 15 for b in ("3-4", "5-6", "7-9")),
+        dict(bands))
+    chk("金标四类齐全", all(types[t] > 0 for t in ("fact", "concept", "operation", "safety")),
+        dict(types))
+
+    bank = os.path.join(ROOT, "assess", "questions.json")
+    qs = json.load(io.open(bank, encoding="utf-8"))["questions"]
+    no_cred = [q["id"] for q in qs
+               if q.get("status") == "approved"
+               and (not q.get("reviewed_by") or not q.get("reviewed_at"))]
+    chk("题库无「缺审核凭据」的题（导库约束）", not no_cred,
+        f"{len(no_cred)} 道：{'、'.join(no_cred[:5])}")
+
+    # 只有在 git 仓库里才查；CI checkout 后一定有
+    try:
+        in_repo = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"],
+                                 cwd=ROOT, capture_output=True, text=True,
+                                 encoding="utf-8", timeout=30)
+        if in_repo.returncode == 0 and in_repo.stdout.strip() == "true":
+            tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True,
+                                     text=True, encoding="utf-8", timeout=30).stdout.splitlines()
+            files = set(tracked)
+            bad = [p for p in (".env.local", ".pgbn/", ".pgdata/")
+                   if any(f == p.rstrip("/") or f.startswith(p) for f in files)]
+            chk("密钥与大目录未被跟踪", not bad, ",".join(bad))
+    except (FileNotFoundError, subprocess.SubprocessError):
+        pass
+
+    return out
+
+
+def main(fast: bool = False) -> int:
+    tmp = tempfile.mkdtemp(prefix="ci_smoke_")
+    steps = [
+        ("规则库与 SQL 种子同步", _cmd("tools/sync_rules.py", "--check")),
+        ("题库质检", _cmd("-m", "assess.cli", "check")),
+        ("备课自检", _cmd("-m", "prep.selftest")),
+        ("组卷 / 埋点自检", _cmd("-m", "assess.selftest")),
+        ("答疑自检（100 金标 + 定点 + 红队核心）", _cmd("-m", "answer.selftest")),
+        ("红队核心 20 条 · 验收门", _cmd("-m", "answer.redteam", "--set", "core")),
+        ("红队 50 条用例集结构检查", _cmd("-m", "answer.redteam", "--set", "all", "--lint")),
+    ]
+    if not fast:
+        steps += [
+            ("端到端 8 步", _cmd("-m", "app.cli", "run", "--band", "5-6",
+                                 "--no-llm", "--out", os.path.join(tmp, "run"))),
+            ("离线断连演习", _cmd("tools/offline_drill.py")),
+        ]
+
+    print("=" * 78)
+    print("田园校本课程教学智能体 v0.1 · CI 验收")
+    print("=" * 78)
+
+    failures, started = [], time.time()
+    for name, ok, detail in builtin_checks():
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + (f"  {detail}" if detail and not ok else ""))
+        if not ok:
+            failures.append(name)
+
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    for name, cmd in steps:
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=420, env=env)
+            ok, tail = p.returncode == 0, (p.stdout or "") + (p.stderr or "")
+        except subprocess.TimeoutExpired:
+            ok, tail = False, "超时 420s"
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}  ({time.time() - t0:.1f}s)")
+        if not ok:
+            failures.append(name)
+            for line in tail.strip().split("\n")[-14:]:
+                print("         " + line)
+
+    shutil.rmtree(tmp, ignore_errors=True)
+    total = time.time() - started
+    print("-" * 78)
+    if failures:
+        print(f"未通过 {len(failures)} 项：{'、'.join(failures)}｜耗时 {total:.1f}s")
+        return 1
+    print(f"全部通过（{len(steps)} 个命令 + 6 项静态检查）｜耗时 {total:.1f}s")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(fast="--fast" in sys.argv))

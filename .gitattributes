@@ -1,0 +1,8 @@
+# 统一用 LF，避免 Windows 本机与 CI（ubuntu）之间整文件 diff
+* text=auto eol=lf
+
+# 二进制交付物不做换行转换
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.docx binary

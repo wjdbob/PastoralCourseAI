@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 自检链路只用标准库。表格生成器（openpyxl）与 PG 实机工具（pg8000）
+      # 不进 CI；需要时可单独加一步 pip install openpyxl pg8000。
+      - name: 全部验收检查
+        run: python tools/ci.py
+
+      # 失败时把生成的产物留下来，便于下载排查
+      - name: 失败诊断
+        if: failure()
+        run: |
+          echo "== 规则/SQL 同步 =="; python tools/sync_rules.py --check || true
+          echo "== 红队核心 =="; python -m answer.redteam --set core | tail -20 || true
+          echo "== 答疑金标 =="; python -m answer.selftest | tail -20 || true

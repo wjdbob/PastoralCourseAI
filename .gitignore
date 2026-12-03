@@ -1,0 +1,30 @@
+# 密钥：含 DeepSeek API key，绝不能进版本库
+.env.local
+.env
+*.key
+*.pem
+
+# 嵌入式 PostgreSQL 运行时（.pgbn 145M + .pgdata 74M）
+.pgbn/
+.pgdata/
+
+# 生成产物：都能由脚本重跑出来
+out/
+data/*.jsonl
+data/outbox.jsonl
+
+# Python / 编辑器
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+
+# WorkBuddy 会话数据（项目相关但不属于代码）
+.workbuddy/
+
+# 杂项
+新建文本文档.txt
+*.tmp
