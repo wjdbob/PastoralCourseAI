@@ -34,6 +34,26 @@ def _cmd(*args):
     return [PY, *args]
 
 
+def browser_available() -> bool:
+    """CI 有 Chrome / Edge 才跑完整 PWA 浏览器自动化，没有就只做语法检查。"""
+    env_path = os.environ.get("PCAI_BROWSER")
+    if env_path and os.path.exists(env_path):
+        return True
+    paths = (
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+        "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+    )
+    if any(os.path.exists(p) for p in paths):
+        return True
+    return any(shutil.which(x) for x in
+               ("google-chrome", "chromium", "chromium-browser", "chrome", "msedge"))
+
+
 def builtin_checks() -> list:
     """不启进程的静态门禁：数据完整性 + 密钥不被跟踪。"""
     out = []
@@ -86,6 +106,25 @@ def builtin_checks() -> list:
             chk("Service Worker 不缓存写操作", "req.method !== 'GET'" in sw_src
                 and "cacheable(" in sw_src)
 
+    # 浏览器侧弱网自动化：脚本必须存在，且明确写出「不是真机断网」的边界
+    pwa_js = os.path.join(ROOT, "tools", "check_pwa_browser.js")
+    if os.path.exists(pwa_js):
+        pwa_src = io.open(pwa_js, encoding="utf-8").read()
+        chk("PWA 浏览器自动化脚本齐全且声明真机边界",
+            "不是真机拔网线" in pwa_src and "4G" in pwa_src
+            and "DevTools Protocol" in pwa_src)
+    else:
+        chk("PWA 浏览器自动化脚本齐全且声明真机边界", False, "缺 tools/check_pwa_browser.js")
+
+    # 真人材料回收校验器：必须有 --demo 自测，避免把空白表当 PASS
+    human_py = os.path.join(ROOT, "tools", "check_human_evidence.py")
+    if os.path.exists(human_py):
+        human_src = io.open(human_py, encoding="utf-8").read()
+        chk("真人材料回收校验器存在且带 demo 自测",
+            "--demo" in human_src and "不代填" in human_src)
+    else:
+        chk("真人材料回收校验器存在且带 demo 自测", False, "缺 tools/check_human_evidence.py")
+
     # 只有在 git 仓库里才查；CI checkout 后一定有
     try:
         in_repo = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"],
@@ -117,6 +156,7 @@ def main(fast: bool = False) -> int:
         ("组卷覆盖验收 · 3 学段 × 8 卷", _cmd("tools/check_papers.py")),
         ("API 层 11 端点 · 真实 HTTP 自检", _cmd("-m", "api.selftest")),
         ("C02 评分统计脚本自测", _cmd("tools/score_c02.py", "--demo")),
+        ("真人材料回收校验器自测", _cmd("tools/check_human_evidence.py", "--demo")),
         ("round2 候选包 97 道结构校验", _cmd("tools/add_questions_round2.py", "--check")),
     ]
     if not fast:
@@ -130,8 +170,15 @@ def main(fast: bool = False) -> int:
     # Node 是运行时不是第三方包；本机与 ubuntu-latest 自带，缺失时跳过即可
     if shutil.which("node"):
         steps.append(("前端六视图冒烟 · Node", ["node", "tools/check_frontend.js"]))
+        steps.append(("PWA 浏览器脚本语法 · Node",
+                      ["node", "--check", "tools/check_pwa_browser.js"]))
+        if browser_available():
+            steps.append(("浏览器侧 PWA 离线 / 弱网自动化",
+                          ["node", "tools/check_pwa_browser.js"]))
+        else:
+            print("  [SKIP] 未找到 Chrome / Edge，跳过 PWA 浏览器自动化（语法检查仍然生效）")
     else:
-        print("  [SKIP] 未找到 node，跳过前端冒烟（静态文件检查仍然生效）")
+        print("  [SKIP] 未找到 node，跳过前端冒烟与 PWA 浏览器自动化（静态检查仍然生效）")
 
     print("=" * 78)
     print("田园校本课程教学智能体 v0.1 · CI 验收")

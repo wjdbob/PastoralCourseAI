@@ -16,6 +16,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      # PWA 浏览器自动化用 Node 22 的全局 WebSocket 走 CDP，不装 npm 包
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       # 自检链路只用标准库。表格生成器（openpyxl）与 PG 实机工具（pg8000）
       # 不进 CI；需要时可单独加一步 pip install openpyxl pg8000。
       - name: 全部验收检查
