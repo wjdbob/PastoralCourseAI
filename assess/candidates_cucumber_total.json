@@ -1,0 +1,4908 @@
+[
+  {
+    "id": "QCU-34-01",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "stem": "一株黄瓜秧由哪几部分组成？",
+    "options": [
+      {
+        "key": "A",
+        "text": "只有茎和叶"
+      },
+      {
+        "key": "B",
+        "text": "根、茎、叶、花、果实、种子"
+      },
+      {
+        "key": "C",
+        "text": "根、叶和果实"
+      },
+      {
+        "key": "D",
+        "text": "茎、叶、花和果"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "只算了地上看得出的两样，漏了根、花、果实和种子",
+      "C": "把茎、花、种子都漏掉了",
+      "D": "漏了地下的根和种子"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-02",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜的卷须长在茎上，它属于植物体的哪一部分？",
+    "options": [
+      {
+        "key": "A",
+        "text": "根"
+      },
+      {
+        "key": "B",
+        "text": "茎"
+      },
+      {
+        "key": "C",
+        "text": "叶"
+      },
+      {
+        "key": "D",
+        "text": "花"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "根长在土里，卷须长在地上",
+      "C": "卷须不是叶片，它是从茎上长出来的",
+      "D": "花在叶腋处，样子和卷须完全不同"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-03",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "stem": "黄瓜的叶子主要用来从土里吸收水分。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把叶和根的分工弄反了：吸水主要靠根，叶子不是用来吸水的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-04",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "我们吃的那根黄瓜，是这株植物的哪一部分？",
+    "options": [
+      {
+        "key": "A",
+        "text": "茎"
+      },
+      {
+        "key": "B",
+        "text": "叶"
+      },
+      {
+        "key": "C",
+        "text": "果实"
+      },
+      {
+        "key": "D",
+        "text": "种子"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "茎是那根爬架的藤，不是吃的瓜",
+      "B": "叶子是叶片，不是吃的瓜",
+      "D": "种子是瓜里面那一粒粒的，不是整根瓜"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-05",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜秧的根长在土里，它主要做什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "开花"
+      },
+      {
+        "key": "B",
+        "text": "把植株固定住，吸收水和养分"
+      },
+      {
+        "key": "C",
+        "text": "制造养分"
+      },
+      {
+        "key": "D",
+        "text": "结出黄瓜"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "开花是花的事，根在土里看不到花",
+      "C": "制造养分主要是叶子的事",
+      "D": "结瓜的是花下面的部分，不是根"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-06",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "黄瓜的花谢了以后，花下面的小瓜会一天天长大。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为花谢了就没用了，没注意花下面的小瓜一直在长"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-07",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "把黄瓜种在整天照不到太阳的墙角，最可能出现什么情况？",
+    "options": [
+      {
+        "key": "A",
+        "text": "长得更壮"
+      },
+      {
+        "key": "B",
+        "text": "茎细、叶发黄，长不好"
+      },
+      {
+        "key": "C",
+        "text": "结瓜更多"
+      },
+      {
+        "key": "D",
+        "text": "完全没有影响"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "没有阳光反而更壮，和实际观察相反",
+      "C": "光照不足时结瓜会更少",
+      "D": "忽略了阳光是生长的必要条件"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-08",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "只要每天多浇水，黄瓜不晒太阳也能长好。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把水当成了唯一条件，忽略了阳光和空气"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-09",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "stem": "下大雨后黄瓜地积水两天，黄瓜的根容易烂。这主要说明什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "水太多会把根泡坏，根也需要空气"
+      },
+      {
+        "key": "B",
+        "text": "黄瓜完全不需要水"
+      },
+      {
+        "key": "C",
+        "text": "水里一定有病菌"
+      },
+      {
+        "key": "D",
+        "text": "根怕见到光"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "走另一个极端：黄瓜需要水，只是不能长期泡着",
+      "C": "积水烂根主要是缺氧，不是先有病菌",
+      "D": "根在土里本来就见不到光，与积水无关"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-10",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "中午看到黄瓜叶子蔫了，用手一摸土是干的。最先该做什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "马上把苗拔掉"
+      },
+      {
+        "key": "B",
+        "text": "浇水"
+      },
+      {
+        "key": "C",
+        "text": "把叶子剪掉"
+      },
+      {
+        "key": "D",
+        "text": "搬到阴凉处不管它"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "土干缺水可以补救，不必拔苗",
+      "C": "剪叶解决不了缺水",
+      "D": "不浇水，搬到哪里都还是会蔫"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-11",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "黄瓜要长好，只要有水就行，阳光和空气都不重要。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把三个条件砍成了一个，漏掉阳光和空气"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q34-34",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "花粉从花药落到雌蕊柱头上的过程，叫传粉。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「传粉」和「结果」混成一件事，传粉只是结果的前一步"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-34-12",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 60,
+    "stem": "要记录黄瓜卷须每天缠绕到第几节，下面哪种做法最好？",
+    "options": [
+      {
+        "key": "A",
+        "text": "想起来就记一次，随手写在一个本子上"
+      },
+      {
+        "key": "B",
+        "text": "每天同一时间量一次，写清日期和长度"
+      },
+      {
+        "key": "C",
+        "text": "最后凭印象写一个总数"
+      },
+      {
+        "key": "D",
+        "text": "只画一张图，不写日期"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "记的次数和时刻都不固定，看不出变化过程",
+      "C": "凭印象的总数没法核对，也看不出哪天长得快",
+      "D": "没有日期，就看不出先后顺序和快慢"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q34-40",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "观察时忘了记录，过几天可以凭大概印象补一串数字上去。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把「补记录」当成「补真实数据」，凭记忆写的数会失真"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-41",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "同一位置量三次取平均，可以减少一次量歪带来的偶然误差。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得量一次就够了，没意识到单次测量会有偏差"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-42",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "发现记录表上的数和实际看到的不一样，最应该怎么做？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接把整页撕掉"
+      },
+      {
+        "key": "B",
+        "text": "改成自己觉得应该的数"
+      },
+      {
+        "key": "C",
+        "text": "不改也不告诉任何人"
+      },
+      {
+        "key": "D",
+        "text": "重新观察核对，并在旁边注明哪里改了"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "撕掉就丢了为什么改的线索",
+      "B": "这是编数据，不是核记录",
+      "C": "错误记录留着会误导后面的判断"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-58",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "观察记录只要写结果，不用写日期和天气。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "忽略日期与天气这些必要的记录要素"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-59",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "pending",
+    "source": "manual",
+    "stem": "画观察图时发现叶子背面有小白点，最好的处理是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "觉得不好看就擦掉"
+      },
+      {
+        "key": "B",
+        "text": "改成别的颜色好看些"
+      },
+      {
+        "key": "C",
+        "text": "照实画下来，并在旁边写一句「叶背有小白点」"
+      },
+      {
+        "key": "D",
+        "text": "干脆不画叶子"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "擦掉就丢了真实发现",
+      "B": "改颜色会让记录失真",
+      "D": "不画就漏掉了最重要的观察部位"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-34-13",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜的茎为什么常常要搭架子？",
+    "options": [
+      {
+        "key": "A",
+        "text": "茎又细又软，自己立不住"
+      },
+      {
+        "key": "B",
+        "text": "茎太粗，挡住了走路"
+      },
+      {
+        "key": "C",
+        "text": "为了让瓜更甜"
+      },
+      {
+        "key": "D",
+        "text": "怕被虫子咬"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "黄瓜茎很细，不是挡路的问题",
+      "C": "搭架不改变瓜的甜度",
+      "D": "搭架不是防虫的办法"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-14",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜的卷须碰到竹竿以后，通常会发生什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "缩回去"
+      },
+      {
+        "key": "B",
+        "text": "绕着竹竿缠上去"
+      },
+      {
+        "key": "C",
+        "text": "断掉"
+      },
+      {
+        "key": "D",
+        "text": "变硬立起来"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "卷须碰到东西不会缩回",
+      "C": "缠上去是正常现象，不会因此断掉",
+      "D": "卷须不会变硬，它是靠缠绕固定的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-15",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜的卷须会先比较一下，专挑最结实的竹竿去缠。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把卷须想成会挑选，其实它碰到什么就缠什么"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-16",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "stem": "卷须缠住支架以后，黄瓜的茎蔓往哪里长？",
+    "options": [
+      {
+        "key": "A",
+        "text": "顺着支架往上"
+      },
+      {
+        "key": "B",
+        "text": "往土里钻"
+      },
+      {
+        "key": "C",
+        "text": "横着铺在地上"
+      },
+      {
+        "key": "D",
+        "text": "不再生长"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "茎蔓不会往土里钻",
+      "C": "有支架时茎蔓会向上，不是趴在地上",
+      "D": "缠住支架后茎蔓还在继续长"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-17",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "如果一直不给黄瓜搭架，藤蔓最可能出现什么情况？",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己站得笔直"
+      },
+      {
+        "key": "B",
+        "text": "趴在地上，茎蔓互相压着"
+      },
+      {
+        "key": "C",
+        "text": "长得比搭架时更高"
+      },
+      {
+        "key": "D",
+        "text": "不再开花"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "黄瓜茎软，没支架立不起来",
+      "C": "没有支撑，长不到更高",
+      "D": "不搭架也会开花，只是茎蔓乱爬"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-34-18",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "黄瓜顺着架子往上长，叶子能晒到更多太阳。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为往上长只是好看，没联系到叶片见光"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q34-43",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "用小铲子松土时，哪种做法更安全？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "双手握柄，刃口朝下，远离自己的脚"
+      },
+      {
+        "key": "B",
+        "text": "单手拿着铲子挥着走"
+      },
+      {
+        "key": "C",
+        "text": "把铲子含在嘴里跑"
+      },
+      {
+        "key": "D",
+        "text": "朝同学的方向递铲子"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "挥动中的铲子容易伤到自己或别人",
+      "C": "既容易摔倒，也可能划伤口腔",
+      "D": "刃口对着人很不安全"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-45",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "发现劳动工具坏了，学生应该怎么做？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "凑合着继续用"
+      },
+      {
+        "key": "B",
+        "text": "自己拿刀拆开修"
+      },
+      {
+        "key": "C",
+        "text": "告诉老师，先不再使用这件工具"
+      },
+      {
+        "key": "D",
+        "text": "藏起来不让人知道"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "坏工具容易伤人",
+      "B": "学生不应自行修理有刃工具",
+      "D": "藏起来会让下一位使用者再遇到危险"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-47",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "用软尺量株高时，可以把软尺绕在脖子上甩着玩。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把测量工具当玩具，软尺绕颈可能造成危险"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-61",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "用小铲松土时，正确的做法是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "蹲稳身体，铲尖朝下轻轻挖，用完交回"
+      },
+      {
+        "key": "B",
+        "text": "站着用力甩铲子"
+      },
+      {
+        "key": "C",
+        "text": "把铲尖对着同学"
+      },
+      {
+        "key": "D",
+        "text": "用完插在土里就走"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "容易失去平衡伤到自己或同学",
+      "C": "铲尖朝人非常危险",
+      "D": "工具要归位，插在土里容易绊倒人"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-62",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "剪刀和镊子可以自己从工具房拿来用，不用告诉老师。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "忽略工具由教师发放这条规则"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-63",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "浇水的喷壶用完后，应该怎么处理？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "随手丢在地里"
+      },
+      {
+        "key": "B",
+        "text": "倒空剩水，放回原来的位置"
+      },
+      {
+        "key": "C",
+        "text": "装满水放在太阳下晒"
+      },
+      {
+        "key": "D",
+        "text": "拿去装农药"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "会绊倒人，也容易压坏苗",
+      "C": "没必要，还增加搬动负担",
+      "D": "喷壶混用会造成药害和中毒风险"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q34-64",
+    "band": "3-4",
+    "kp": "LAB-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "在地里看到一把生锈的小刀，你应该？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "捡起来试试快不快"
+      },
+      {
+        "key": "B",
+        "text": "踢到一边继续玩"
+      },
+      {
+        "key": "C",
+        "text": "不去碰，马上告诉老师"
+      },
+      {
+        "key": "D",
+        "text": "带回家留着用"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "生锈刀刃容易割伤，还可能带破伤风菌",
+      "B": "踢刀会伤到脚，也可能伤到别人",
+      "D": "工具不能私自带走，更不能拿危险品"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-56-01",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "stem": "黄瓜以主蔓结瓜为主。主蔓上长出的侧枝一般怎么处理？",
+    "options": [
+      {
+        "key": "A",
+        "text": "全部留下，越多越好"
+      },
+      {
+        "key": "B",
+        "text": "及时摘掉，免得跟主蔓抢养分"
+      },
+      {
+        "key": "C",
+        "text": "等侧枝结了瓜再摘"
+      },
+      {
+        "key": "D",
+        "text": "把主蔓摘掉，只留侧枝"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "侧枝太多会分散养分，主蔓上的瓜长不好",
+      "C": "等结瓜再摘，养分已经被分走了",
+      "D": "黄瓜主要靠主蔓结瓜，摘掉主蔓等于舍本逐末"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-56-02",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "给黄瓜绑蔓时，绳结应该怎么打？",
+    "options": [
+      {
+        "key": "A",
+        "text": "越紧越好，防止藤蔓下滑"
+      },
+      {
+        "key": "B",
+        "text": "松一些，给茎留出长粗的空间"
+      },
+      {
+        "key": "C",
+        "text": "打成死结，系在茎最细的地方"
+      },
+      {
+        "key": "D",
+        "text": "不用绳，直接用铁丝捆"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "绑太紧会勒伤茎，影响往上输送水和养分",
+      "C": "死结加最细处，最容易勒断",
+      "D": "铁丝又硬又细，最容易压伤茎"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-56-03",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜绑蔓绑得越紧越稳，对茎的生长没有影响。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "只看到\"稳\"，没想到勒紧会压伤茎"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q56-83",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "整枝不是侧枝越早摘得越多越好，还要看植株长势和栽培方式。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「整枝」理解成「见枝就摘」，忽略长势和栽培方式"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-111",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "打杈最好选在阴雨天进行，伤口不容易干。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把晴天利于伤口愈合记反了"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-112",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "绑蔓用的竹签和绳子由教师发放，学生应该？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己把竹签削尖"
+      },
+      {
+        "key": "B",
+        "text": "用绳子拴住同学"
+      },
+      {
+        "key": "C",
+        "text": "爬到架子上够高处的蔓"
+      },
+      {
+        "key": "D",
+        "text": "按教师示范操作，不拿签子互相打闹"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "私自削尖容易割伤，也超出允许范围",
+      "B": "把工具当玩具非常危险",
+      "C": "攀爬棚架有摔伤风险，应由教师处理"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-69",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "画株高随时间变化的折线图时，横轴通常放什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "时间（第几周、几月几日）"
+      },
+      {
+        "key": "B",
+        "text": "株高数值"
+      },
+      {
+        "key": "C",
+        "text": "叶片颜色"
+      },
+      {
+        "key": "D",
+        "text": "植株数量"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "株高通常放纵轴",
+      "C": "颜色不是横轴的时间变量",
+      "D": "数量与株高变化趋势无关"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-70",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "折线图纵轴的单位和刻度应该怎样处理？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "不写单位，让人猜"
+      },
+      {
+        "key": "B",
+        "text": "写清单位，刻度间隔保持一致"
+      },
+      {
+        "key": "C",
+        "text": "每段用不同刻度"
+      },
+      {
+        "key": "D",
+        "text": "只标最大值，不标其他点"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "没有单位的数值无法准确解读",
+      "C": "会扭曲变化趋势",
+      "D": "会丢失变化信息"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-71",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "折线图能显示两个量一起变化的趋势，但不能单凭图形证明因果关系。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「一起变」直接当成「一个导致另一个」"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-73",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "折线图只有两个数据点时，下面哪种做法最严谨？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "把两点间描得特别平滑"
+      },
+      {
+        "key": "B",
+        "text": "凭空补几个中间点"
+      },
+      {
+        "key": "C",
+        "text": "隐藏数据点只留结论"
+      },
+      {
+        "key": "D",
+        "text": "注明数据少，不急于下普遍结论"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "两点不足以支持平滑趋势",
+      "B": "补点就是编数据",
+      "C": "读者无法核查"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-102",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "株高折线一周比一周高，说明？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "株高在增加"
+      },
+      {
+        "key": "B",
+        "text": "株高在减少"
+      },
+      {
+        "key": "C",
+        "text": "株高没有变化"
+      },
+      {
+        "key": "D",
+        "text": "数据一定错了"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "折线上升代表数值变大",
+      "C": "没有变化时折线应是平的",
+      "D": "上升是正常现象，不能先怀疑数据"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-103",
+    "band": "5-6",
+    "kp": "MAT-5-6-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "折线图适合表示一周内每天气温的变化。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "不知道折线图最适合表示随时间变化的量"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-75",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "记录里出现一个明显不合理的大数，第一步应该做什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接删掉"
+      },
+      {
+        "key": "B",
+        "text": "核对原始记录和测量过程"
+      },
+      {
+        "key": "C",
+        "text": "改成看起来合理的数"
+      },
+      {
+        "key": "D",
+        "text": "假装没看见"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "未核对就删会丢信息",
+      "C": "没有依据的修改是编数据",
+      "D": "异常值会影响结论"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-76",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "一组果重数据中「最大值减最小值」得到的量，能反映什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "平均数"
+      },
+      {
+        "key": "B",
+        "text": "中位数"
+      },
+      {
+        "key": "C",
+        "text": "这组数据的极差，也就是波动范围"
+      },
+      {
+        "key": "D",
+        "text": "样本总数"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "平均数是总和除以个数",
+      "B": "中位数是排序后居中的数",
+      "D": "极差与个数不是一回事"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-77",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "只要知道一组的平均数，就能代表这组里每一个个体。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把「整体平均水平」当成「每个个体都一样」"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-78",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "在操作规范的前提下，多次测量取平均可以减小随机误差。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得多测几次没意义，或以为能消除所有误差"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-106",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "甲组平均株高 25 cm，乙组 30 cm。这能说明什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "乙组每一株都比甲组高"
+      },
+      {
+        "key": "B",
+        "text": "甲组一定有问题"
+      },
+      {
+        "key": "C",
+        "text": "平均数没有意义"
+      },
+      {
+        "key": "D",
+        "text": "乙组整体更高，但个别植株可能比甲组矮"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "平均数高不代表每一株都高",
+      "B": "平均数低可能只是品种或管理不同",
+      "C": "平均数仍是比较整体水平的有效指标"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-107",
+    "band": "5-6",
+    "kp": "MAT-5-6-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "一组数据里有一个特别大的数，平均数不会受影响。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "忽视极端值会把平均数拉高"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-56-04",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜的一朵花里只有雄蕊，或者只有雌蕊。这样的花叫什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "两性花"
+      },
+      {
+        "key": "B",
+        "text": "单性花"
+      },
+      {
+        "key": "C",
+        "text": "无性花"
+      },
+      {
+        "key": "D",
+        "text": "不完全叶"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "两性花是雄蕊雌蕊长在同一朵花里，黄瓜不是",
+      "C": "没有\"无性花\"这个分类，黄瓜的花是有性别的",
+      "D": "问的是花，不是叶"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q56-49",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "雌蕊柱头最重要的作用是什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己产生花粉"
+      },
+      {
+        "key": "B",
+        "text": "接受落到上面的花粉"
+      },
+      {
+        "key": "C",
+        "text": "发育成果实"
+      },
+      {
+        "key": "D",
+        "text": "吸收土壤中的水"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "产生花粉的是雄蕊的花药",
+      "C": "发育成果实的是子房",
+      "D": "柱头在花上，不负责从土里吸水"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-50",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "自花传粉的植物，花粉通常从哪里来、到哪里去？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "从一株植物传到另一株上"
+      },
+      {
+        "key": "B",
+        "text": "从花瓣传到花瓣"
+      },
+      {
+        "key": "C",
+        "text": "同一朵花或同株的花上，落到雌蕊柱头上"
+      },
+      {
+        "key": "D",
+        "text": "从根传到茎"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "这更像异花传粉",
+      "B": "花瓣不是接受花粉的结构",
+      "D": "根和茎不参与传粉"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-51",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "雄蕊通常由花药和花丝两部分组成。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把雄蕊和雌蕊的结构混了，或只记得花药忘了花丝"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-87",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "花粉从雄蕊的花药落到雌蕊的柱头上，这个过程叫传粉。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把传粉与受精混为一谈"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-88",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "pending",
+    "source": "manual",
+    "stem": "种植户在大棚里轻轻摇动植株或放熊蜂，目的是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "让根扎得更深"
+      },
+      {
+        "key": "B",
+        "text": "帮助传粉，提高坐果率"
+      },
+      {
+        "key": "C",
+        "text": "把所有虫子赶走"
+      },
+      {
+        "key": "D",
+        "text": "让果实变小"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "摇动植株不会让根变深",
+      "C": "放熊蜂是请虫来帮忙，不是赶虫",
+      "D": "目的是多结果、结好果，不是变小"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-56-05",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 60,
+    "stem": "黄瓜的雌花开了又谢，花下的小瓜没有长大，反而发黄脱落。最可能是什么原因？",
+    "options": [
+      {
+        "key": "A",
+        "text": "没有完成传粉"
+      },
+      {
+        "key": "B",
+        "text": "水浇多了"
+      },
+      {
+        "key": "C",
+        "text": "架子太矮"
+      },
+      {
+        "key": "D",
+        "text": "叶子太多"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "浇水过多会让根不舒服，但小瓜发黄脱落更常见的原因是没传上粉",
+      "C": "架子高矮影响攀援，不影响小瓜发育",
+      "D": "叶子多通常不是小瓜脱落的直接原因"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-56-06",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜的果实是由雌花的子房发育来的。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为瓜是花谢后新长出来的，不是子房变的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-56-07",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "黄瓜果实里那一粒粒的籽，是由什么发育来的？",
+    "options": [
+      {
+        "key": "A",
+        "text": "花瓣"
+      },
+      {
+        "key": "B",
+        "text": "柱头"
+      },
+      {
+        "key": "C",
+        "text": "胚珠"
+      },
+      {
+        "key": "D",
+        "text": "花萼"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "花瓣会凋落，不变成种子",
+      "B": "柱头接受花粉，本身不变成种子",
+      "D": "花萼在花的下方，不发育成种子"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q56-54",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "pending",
+    "source": "manual",
+    "stem": "完成受精后，胚珠接下来会发育成什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "果皮"
+      },
+      {
+        "key": "B",
+        "text": "种子"
+      },
+      {
+        "key": "C",
+        "text": "花萼"
+      },
+      {
+        "key": "D",
+        "text": "花粉管"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "果皮主要由子房壁发育而来",
+      "C": "花萼留在果实底部，不发育成种子",
+      "D": "花粉管是完成受精前运输花粉的通道"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-55",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "一般来说，受精后子房发育成果实，胚珠发育成种子。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把子房和胚珠的发育结果记反了"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-91",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "花谢后一个小绿球停止长大、发黄脱落，最可能的原因是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "果实太重自己掉了"
+      },
+      {
+        "key": "B",
+        "text": "水浇多了必然掉果"
+      },
+      {
+        "key": "C",
+        "text": "太阳把它晒熟了"
+      },
+      {
+        "key": "D",
+        "text": "没有完成受精，子房不能继续发育"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "刚成形的小果很轻，重量不是原因",
+      "B": "积水会伤根，但不是掉果的唯一或必然原因",
+      "C": "晒不会让青果发黄脱落"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-56-08",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 60,
+    "stem": "想研究\"搭架和不搭架对黄瓜结瓜数量有没有影响\"，两组之间唯一不同的条件应该是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "浇水次数"
+      },
+      {
+        "key": "B",
+        "text": "搭架或不搭架"
+      },
+      {
+        "key": "C",
+        "text": "施肥多少"
+      },
+      {
+        "key": "D",
+        "text": "种植的日期"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "浇水不同就分不清是搭架还是浇水造成的影响",
+      "C": "施肥不同同样会干扰结论",
+      "D": "种得早晚不同，长势本来就不同"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-56-09",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "对照实验里，除了要研究的那个条件，其它条件都要保持相同。这是为了什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "节省时间"
+      },
+      {
+        "key": "B",
+        "text": "排除其它因素的影响，才能判断是谁造成的结果"
+      },
+      {
+        "key": "C",
+        "text": "让数据看起来整齐"
+      },
+      {
+        "key": "D",
+        "text": "方便记录"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "保持相同条件不是为了省时间",
+      "C": "整齐好看不是实验目的",
+      "D": "记录方便与实验结论无关"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q56-66",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "对照实验一次尽量只改变一个条件，才容易判断结果差异由谁造成。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "觉得改的条件越多实验越丰富，其实多变量会失去归因能力"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-67",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "实验结果和原来的猜想不一样，最合适的做法是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "把数据改到符合猜想"
+      },
+      {
+        "key": "B",
+        "text": "只写符合猜想的结论"
+      },
+      {
+        "key": "C",
+        "text": "如实记录，分析可能原因，必要时重做"
+      },
+      {
+        "key": "D",
+        "text": "把不合的数据全部删掉"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "这是编造结果",
+      "B": "结论必须建立在真实数据上",
+      "D": "不能为了好看选择性删除"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-98",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "对照实验里，两组可以同时改变浇水量和光照，只要最后比较高度就行。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "不清楚对照实验只能有一个变量"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q56-100",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "两组放在同一块地、同样管理，只有施肥不同。这个设计怎么样？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "不合理，应该换品种"
+      },
+      {
+        "key": "B",
+        "text": "不合理，应该换地块"
+      },
+      {
+        "key": "C",
+        "text": "合理，只有施肥这一个变量不同"
+      },
+      {
+        "key": "D",
+        "text": "合理，但不需要记录"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "换品种又多了一个变量",
+      "B": "换地块会引入土壤差异",
+      "D": "再合理的设计也必须记录数据"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-37",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "绿色植物光合作用制造的主要有机物，最恰当的概括是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "糖类等有机物"
+      },
+      {
+        "key": "B",
+        "text": "水和无机盐"
+      },
+      {
+        "key": "C",
+        "text": "二氧化碳"
+      },
+      {
+        "key": "D",
+        "text": "氧气"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "水和无机盐主要是吸收来的原料",
+      "C": "二氧化碳是原料，不是制造的有机物",
+      "D": "氧气是释放的产物之一，不是主要有机物"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-38",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "在源—库关系中，成熟叶片通常被看作「源」，主要是因为它们？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "只消耗有机物"
+      },
+      {
+        "key": "B",
+        "text": "进行光合作用，制造并输出有机物"
+      },
+      {
+        "key": "C",
+        "text": "只吸收水和无机盐"
+      },
+      {
+        "key": "D",
+        "text": "只负责储存养分"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "只消耗不制造就不能成为源",
+      "C": "吸收水和无机盐主要不是源的核心特征",
+      "D": "成熟叶主要功能是制造输出"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-40",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "光合作用合成有机物，呼吸作用则分解有机物并释放能量。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把两种作用的方向记反，以为呼吸也制造有机物"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-41",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "只要白天有光照，植物就一定会净积累有机物并持续长大。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "忽略呼吸作用也在消耗有机物，净积累取决于两者的差"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-42",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 60,
+    "status": "pending",
+    "source": "manual",
+    "stem": "从增强「源」的角度看，下面哪项措施最合理？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "摘掉大部分叶片让果实晒太阳"
+      },
+      {
+        "key": "B",
+        "text": "长期遮光减少蒸腾"
+      },
+      {
+        "key": "C",
+        "text": "只增加果实数量"
+      },
+      {
+        "key": "D",
+        "text": "保护健康叶片，保持适宜光照和叶面积"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "叶片少了，源反而变弱",
+      "B": "缺光会削弱光合作用",
+      "C": "增加库不能直接增强源"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-74",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "光合作用与呼吸作用在物质变化上的关系是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "两者都合成有机物"
+      },
+      {
+        "key": "B",
+        "text": "光合作用合成有机物储存能量，呼吸作用分解有机物释放能量"
+      },
+      {
+        "key": "C",
+        "text": "两者都释放氧气"
+      },
+      {
+        "key": "D",
+        "text": "光合作用白天黑夜都合成有机物"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "呼吸作用分解有机物，不合成",
+      "C": "呼吸作用消耗氧气",
+      "D": "光合作用需要光，夜间停止"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-75",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "大棚夜间适当降温可以减少呼吸消耗，有利于有机物积累。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "没有把呼吸消耗与有机物积累联系起来"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-76",
+    "band": "7-9",
+    "kp": "BIO-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "大棚里增施二氧化碳（气肥）能提高产量，根本原因是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "二氧化碳能杀死害虫"
+      },
+      {
+        "key": "B",
+        "text": "二氧化碳让呼吸作用停止"
+      },
+      {
+        "key": "C",
+        "text": "二氧化碳是光合作用的原料，原料增多使光合速率提高"
+      },
+      {
+        "key": "D",
+        "text": "二氧化碳提高土壤温度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "气肥的作用是供给原料，不是杀虫",
+      "B": "呼吸作用不会因此停止",
+      "D": "气肥影响的是空气成分，不是土温"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-43",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "植物体内运输水、无机盐和有机物的结构，属于哪一类组织？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "输导组织"
+      },
+      {
+        "key": "B",
+        "text": "保护组织"
+      },
+      {
+        "key": "C",
+        "text": "分生组织"
+      },
+      {
+        "key": "D",
+        "text": "机械组织"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "保护组织主要覆盖体表",
+      "C": "分生组织主要分裂产生新细胞",
+      "D": "机械组织主要起支持作用"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-44",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "筛管运输有机物的方向，最准确的说法是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "永远只从下往上"
+      },
+      {
+        "key": "B",
+        "text": "一般从制造有机物的源运向需要或储存的库，可向上或向下"
+      },
+      {
+        "key": "C",
+        "text": "永远只从上往下"
+      },
+      {
+        "key": "D",
+        "text": "不随源库关系改变"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "韧皮部运输不是固定向上",
+      "C": "源也可能在地下或茎的不同位置",
+      "D": "运输方向与源库关系密切"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-45",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "导管和筛管最主要的区别是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "导管运有机物，筛管运水"
+      },
+      {
+        "key": "B",
+        "text": "两者都只运氧气"
+      },
+      {
+        "key": "C",
+        "text": "导管主要运水和无机盐，筛管主要运有机物"
+      },
+      {
+        "key": "D",
+        "text": "两者都不在茎里"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "两者运输的物质记反了",
+      "B": "它们都不是以运氧气为主",
+      "D": "它们都可出现在茎的维管束中"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-46",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "成熟的导管细胞通常没有原生质体，形成适合输水的中空管道。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为导管像筛管一样有活跃的细胞质参与运输"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-47",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "筛管主要运输有机物，导管主要运输水和无机盐。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把两种维管束结构的运输功能对调"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-48",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 70,
+    "status": "pending",
+    "source": "manual",
+    "stem": "环剥实验结果最直接支持了下列哪项判断？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "木质部导管完全不运输水"
+      },
+      {
+        "key": "B",
+        "text": "气孔是有机物运输通道"
+      },
+      {
+        "key": "C",
+        "text": "根吸收水不需要任何结构"
+      },
+      {
+        "key": "D",
+        "text": "树皮中的韧皮部筛管承担有机物运输，被切断后运输受阻"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "环剥去的是树皮，导管并未被切断",
+      "B": "气孔主要与气体和蒸腾有关",
+      "C": "根吸水仍依赖完好的木质部"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-78",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "叶片制造的有机物运到果实，经过的结构是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "筛管"
+      },
+      {
+        "key": "B",
+        "text": "导管"
+      },
+      {
+        "key": "C",
+        "text": "气孔"
+      },
+      {
+        "key": "D",
+        "text": "根毛"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "导管运输水和无机盐",
+      "C": "气孔是气体与水蒸气进出的通道",
+      "D": "根毛在根尖，负责吸水"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-79",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "环剥树皮会阻断筛管，导致环剥部位以上得不到有机物。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把筛管中有机物的运输方向搞反了"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-80",
+    "band": "7-9",
+    "kp": "BIO-7-9-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "果实膨大期根部吸水不足，最先出现的连锁影响是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "筛管立刻停止运输有机物"
+      },
+      {
+        "key": "B",
+        "text": "导管供水不足，气孔关闭，光合作用下降"
+      },
+      {
+        "key": "C",
+        "text": "果实马上全部脱落"
+      },
+      {
+        "key": "D",
+        "text": "根开始进行光合作用"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "缺水先影响水分运输，不直接让筛管停运",
+      "C": "缺水会减产，但不是立刻全部脱落",
+      "D": "根没有叶绿体，不能光合"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "QCU-79-01",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "stem": "黄瓜卷须碰到支架后卷曲收紧，主要是因为？",
+    "options": [
+      {
+        "key": "A",
+        "text": "接触一侧生长变慢，背对一侧继续伸长"
+      },
+      {
+        "key": "B",
+        "text": "整条卷须同时缩短"
+      },
+      {
+        "key": "C",
+        "text": "卷须的细胞全部死亡"
+      },
+      {
+        "key": "D",
+        "text": "支架把它压弯了"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "两侧同时缩短不会产生卷曲",
+      "C": "细胞死亡后卷须就枯了，不会再收紧",
+      "D": "支架是被动的，卷曲是卷须自身生长造成的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-79-02",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "stem": "黄瓜卷须缠绕是接触引起的两侧生长不一致，不是它主动抓握。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把植物的向性反应当成有意识的抓握动作"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-79-03",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜茎内主要起支撑作用的组织是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "机械组织"
+      },
+      {
+        "key": "B",
+        "text": "分生组织"
+      },
+      {
+        "key": "C",
+        "text": "表皮"
+      },
+      {
+        "key": "D",
+        "text": "叶肉"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "分生组织负责细胞分裂，不承担支撑",
+      "C": "表皮在表面起保护作用",
+      "D": "叶肉在叶片里，与茎的支撑无关"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-79-04",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "黄瓜茎里的维管束在攀援生长中起什么作用？",
+    "options": [
+      {
+        "key": "A",
+        "text": "只负责支撑"
+      },
+      {
+        "key": "B",
+        "text": "运输水和无机盐、有机物"
+      },
+      {
+        "key": "C",
+        "text": "感受光照方向"
+      },
+      {
+        "key": "D",
+        "text": "储存空气"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "支撑主要靠机械组织，维管束管运输",
+      "C": "感受光的是芽和茎尖，不是维管束",
+      "D": "维管束不储存空气"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-79-05",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 70,
+    "stem": "从结构与功能相适应的角度看，黄瓜攀援生长最主要的意义是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "把叶片举到光照更好的位置，提高光合效率"
+      },
+      {
+        "key": "B",
+        "text": "让茎长得更粗"
+      },
+      {
+        "key": "C",
+        "text": "减少水分吸收"
+      },
+      {
+        "key": "D",
+        "text": "躲避昆虫取食"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "攀援主要争的是光照，不是茎粗",
+      "C": "攀援与减少吸水没有直接关系",
+      "D": "往上长并不能躲避昆虫"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "QCU-79-06",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "judge",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "给黄瓜绑蔓时勒得过紧，会压伤茎的维管束，影响水和有机物的运输。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为绑紧只是外观问题，没联系到维管束被压迫"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "新出",
+    "origin_source": "cucumber-candidates"
+  },
+  {
+    "id": "Q79-55",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "观察报告的结论必须满足哪项要求？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "不能超出本组数据所能支持的范围"
+      },
+      {
+        "key": "B",
+        "text": "写得越肯定越好"
+      },
+      {
+        "key": "C",
+        "text": "越长越有说服力"
+      },
+      {
+        "key": "D",
+        "text": "可以忽略异常数据"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "肯定程度必须与证据匹配",
+      "C": "篇幅不能替代证据",
+      "D": "异常数据需要解释，不能假装不存在"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-56",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "一份好的「材料与方法」部分，应达到什么标准？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "只写实验很成功"
+      },
+      {
+        "key": "B",
+        "text": "别人读了能大致复现你的观察过程"
+      },
+      {
+        "key": "C",
+        "text": "只写个人感受"
+      },
+      {
+        "key": "D",
+        "text": "只写结论有多重要"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "成功与否不是方法信息",
+      "C": "感受不能让他人复现",
+      "D": "结论不属于方法部分"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-57",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "数据与原假设不符时，报告中最严谨的处理是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "删掉不符合的数据"
+      },
+      {
+        "key": "B",
+        "text": "把数据改成预期的方向"
+      },
+      {
+        "key": "C",
+        "text": "如实呈现数据，并讨论偏差来源和局限"
+      },
+      {
+        "key": "D",
+        "text": "只写假设不写数据"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "选择性删除会扭曲结论",
+      "B": "这是篡改结果",
+      "D": "假设不能替代证据"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-58",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "status": "pending",
+    "source": "manual",
+    "stem": "报告里的结论可以完全脱离原始数据，只要写得合理。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把「合理的故事」当成「有证据的结论」"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-59",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "观察报告应区分「看到的事实」和「对事实的解释」，不能混写。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把推测当成直接观察，读者无法分辨证据与解释"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-60",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "写研究局限时，下面哪项最值得写？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "只写自己有哪些优点"
+      },
+      {
+        "key": "B",
+        "text": "只写未来想买什么设备"
+      },
+      {
+        "key": "C",
+        "text": "只写结论多重要"
+      },
+      {
+        "key": "D",
+        "text": "样本数量、观察时长和环境条件带来的限制"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "优点不是研究局限",
+      "B": "设备计划不能替代实际局限",
+      "C": "重要性不是局限"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-93",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "status": "pending",
+    "source": "manual",
+    "stem": "观察报告的「材料与方法」部分应该写什么？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己的感想和收获"
+      },
+      {
+        "key": "B",
+        "text": "结论和推测"
+      },
+      {
+        "key": "C",
+        "text": "老师和同学的评价"
+      },
+      {
+        "key": "D",
+        "text": "用了什么材料、怎么做的、重复了几次"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "感想属于体会，不是方法",
+      "B": "结论应放在结果与讨论部分",
+      "C": "他人评价不属于材料与方法"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-94",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "报告里写「株高平均 25.3 cm（n=10）」，这样写的好处是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "有数据也有样本量，别人能复核"
+      },
+      {
+        "key": "B",
+        "text": "显得字数多"
+      },
+      {
+        "key": "C",
+        "text": "可以不写方法"
+      },
+      {
+        "key": "D",
+        "text": "可以代替结论"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "报告看的是准确，不是字数",
+      "C": "写了数据仍要写方法",
+      "D": "数据是证据，不能代替结论"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-95",
+    "band": "7-9",
+    "kp": "CHN-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "观察报告可以把推测写成已经证实的事实。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "混淆推测与已证实的结论"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-61",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "源—库关系中，「库」最主要的特征是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "消耗、储存或利用有机物，如果实、种子、根等"
+      },
+      {
+        "key": "B",
+        "text": "只制造并输出有机物"
+      },
+      {
+        "key": "C",
+        "text": "只负责吸收光"
+      },
+      {
+        "key": "D",
+        "text": "只运输水分"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "这是源的主要特征",
+      "C": "吸收光不等于库",
+      "D": "运输水分不是库的定义"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-62",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "适度疏果后剩余果实往往更大，用源库关系解释最合理的是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "疏果直接让叶片变成更强的源"
+      },
+      {
+        "key": "B",
+        "text": "库的数量减少，源制造的有机物分配到每个果上的份额增加"
+      },
+      {
+        "key": "C",
+        "text": "疏果让根吸水量翻倍"
+      },
+      {
+        "key": "D",
+        "text": "果实自己变成了源"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "疏果主要改变库的数量",
+      "C": "不能据此推断吸水量翻倍",
+      "D": "果实通常仍是库"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-63",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "当叶片（源）严重不足而果实（库）过多时，最可能出现？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "所有果实都无限增大"
+      },
+      {
+        "key": "B",
+        "text": "叶片不再进行呼吸"
+      },
+      {
+        "key": "C",
+        "text": "单果偏小，部分幼果因养分竞争而脱落"
+      },
+      {
+        "key": "D",
+        "text": "根系直接变成主要源"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "源不足无法支持所有库",
+      "B": "源不足不等于叶片停止呼吸",
+      "D": "根通常不是光合产物的主要来源"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-64",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "judge",
+    "bloom": 4,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "适宜的库强可能对源形成反馈，促进光合器官持续输出有机物。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把源库关系理解成单向供给，忽略库对源的反馈调节"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-65",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "只要叶片数量足够多，就一定能获得又多又大的果实。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "只考虑源的数量，忽略库负载、运输和环境限制"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-66",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 65,
+    "status": "pending",
+    "source": "manual",
+    "stem": "兼顾单果重和总产量，下面哪项管理思路最符合源库协调？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "把叶片全部摘掉"
+      },
+      {
+        "key": "B",
+        "text": "不加控制地留果"
+      },
+      {
+        "key": "C",
+        "text": "只浇水不管理叶片和负载"
+      },
+      {
+        "key": "D",
+        "text": "保护健康叶片增强源，同时合理负载避免库过多"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "源被破坏，总产量会下降",
+      "B": "库过多会分薄有机物",
+      "C": "水不能替代源库协调"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-85",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "在「源—库」关系里，「源」指的是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "储藏有机物的果实"
+      },
+      {
+        "key": "B",
+        "text": "进行光合作用、制造有机物的叶片"
+      },
+      {
+        "key": "C",
+        "text": "吸收水分的根"
+      },
+      {
+        "key": "D",
+        "text": "运输有机物的茎"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "果实是「库」，不是源",
+      "C": "根吸水但不制造有机物",
+      "D": "茎是运输通道，不是源"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-86",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "status": "pending",
+    "source": "manual",
+    "stem": "摘掉部分老叶后产量下降，最合理的解释是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "库变大了"
+      },
+      {
+        "key": "B",
+        "text": "根吸水变多了"
+      },
+      {
+        "key": "C",
+        "text": "源变小，运往果实的有机物减少"
+      },
+      {
+        "key": "D",
+        "text": "果实自己会光合"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "摘叶不会让库变大",
+      "B": "摘叶与根吸水没有直接因果关系",
+      "D": "果实光合能力极弱，补不上叶片损失"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-87",
+    "band": "7-9",
+    "kp": "CROSS-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "疏果会让剩下的果实变小。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把疏果的减产误当成单果变小"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-67",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "一组果实重量的标准差较小，主要说明？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "数据比较集中，个体间差异较小"
+      },
+      {
+        "key": "B",
+        "text": "平均重量一定很大"
+      },
+      {
+        "key": "C",
+        "text": "样本数量一定很多"
+      },
+      {
+        "key": "D",
+        "text": "测量完全没有误差"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "标准差描述离散程度，不描述中心",
+      "C": "样本量需要另看",
+      "D": "标准差小不等于没有系统误差"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-68",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "比较两组果重的平均数时，为什么还要同时看标准差和样本量？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "标准差能替代平均数"
+      },
+      {
+        "key": "B",
+        "text": "平均数只描述中心，标准差描述波动，样本量影响可靠性"
+      },
+      {
+        "key": "C",
+        "text": "样本量大就说明平均数一定大"
+      },
+      {
+        "key": "D",
+        "text": "只看平均数就足够"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "两者描述不同方面",
+      "C": "可靠性不等于数值大小",
+      "D": "会忽略波动和估计精度"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-69",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "status": "pending",
+    "source": "manual",
+    "stem": "发现一个离群值，最合适的统计处理是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "不看原因直接删除"
+      },
+      {
+        "key": "B",
+        "text": "一律保留且不解释"
+      },
+      {
+        "key": "C",
+        "text": "先核查测量和记录，若确认错误则剔除并说明依据"
+      },
+      {
+        "key": "D",
+        "text": "改成接近平均数的数"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "可能误删真实极端值",
+      "B": "错误数据会拉偏结果",
+      "D": "这是人为修饰数据"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-70",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "统计上显著的差异，不一定在生产或教学上具有足够大的实际意义。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把「显著」直接等同于「重要」或「值得推广」"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-71",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "status": "pending",
+    "source": "manual",
+    "stem": "只要不断增加样本量，就能消除所有系统偏差。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "大样本主要减小随机误差，不能自动修正测量工具或方法造成的系统偏差"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-72",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 65,
+    "status": "pending",
+    "source": "manual",
+    "stem": "两个品种产量差异很小，但重复实验都稳定复现。最合理的评价是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "options": [
+      {
+        "key": "A",
+        "text": "差异小就完全没有价值"
+      },
+      {
+        "key": "B",
+        "text": "只要显著就立即大规模推广"
+      },
+      {
+        "key": "C",
+        "text": "重复实验没有意义"
+      },
+      {
+        "key": "D",
+        "text": "差异虽小但较稳定，还要结合成本、品质和种植目标判断价值"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "distractor_diag": {
+      "A": "稳定差异也可能有实际意义",
+      "B": "还要考虑环境和综合效益",
+      "C": "重复正是判断稳定性的关键"
+    },
+    "topic_id": "T-CUC-01",
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round2复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-90",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "status": "pending",
+    "source": "manual",
+    "stem": "计算方差时，先要做的一步是？",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "A",
+        "text": "求最大值减最小值"
+      },
+      {
+        "key": "B",
+        "text": "求每个数据与平均数的差"
+      },
+      {
+        "key": "C",
+        "text": "把所有数据相加"
+      },
+      {
+        "key": "D",
+        "text": "排序后取中间的数"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "那是极差，不是方差的第一步",
+      "C": "相加求的是总和，还要除以个数得平均数",
+      "D": "那是中位数"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  },
+  {
+    "id": "Q79-91",
+    "band": "7-9",
+    "kp": "MAT-7-9-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "status": "pending",
+    "source": "manual",
+    "stem": "方差越大，数据越集中、越稳定。",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。须在审核表逐条填真名后方可入库。",
+    "topic_id": "T-CUC-01",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把方差大小与数据稳定性说反了"
+    },
+    "review_batch": "cucumber-total-v1",
+    "origin_batch": "round3复用",
+    "origin_source": "manual"
+  }
+]

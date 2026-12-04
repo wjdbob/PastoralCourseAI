@@ -26,6 +26,7 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime
 import io
 import json
@@ -45,7 +46,7 @@ MANIFEST = os.path.join(ROOT, "assess", "bank_merge.json")
 OUT_DIR = os.path.join(ROOT, "out", "题目审核作业包")
 
 COLS = ["编号", "学段", "知识点", "归属课题", "题型", "题干", "选项", "答案", "错项诊断",
-        "结论", "审核人真名", "驳回理由"]
+        "结论", "审核人真名", "驳回理由", "来源"]
 APPROVE = ("同意通过", "通过", "approve", "approved")
 REJECT = ("驳回", "不通过", "reject", "rejected")
 PENDING = ("", "待定", "pending", "未审")
@@ -87,6 +88,15 @@ def _diag_text(q: dict) -> str:
     return "；".join(f"{k}:{v}" for k, v in (q.get("distractor_diag") or {}).items())
 
 
+def _origin_text(q: dict) -> str:
+    """题目来历：单包导出时留空，合并包（如黄瓜开课总表）显示批次。
+
+    只作审读参考——同样是「待审」，新出的题没有先例，复用题已在别处出过一轮，
+    教研组看这一列决定花多少力气。
+    """
+    return q.get("origin_batch") or ""
+
+
 # ----------------------------------------------------------------------
 # 导出
 # ----------------------------------------------------------------------
@@ -104,8 +114,9 @@ def export(out_dir: str = None, make_xlsx: bool = True, topic: str = None,
     rows = _load(path)
     n = len(rows)
     src_name = ("round2 增量包" if path == CAND
-                else ("黄瓜课题增量包" if "cucumber" in path
-                      else os.path.basename(path)))
+                else ("黄瓜开课总表题包" if "total" in os.path.basename(path)
+                      else ("黄瓜课题增量包" if "cucumber" in path
+                            else os.path.basename(path))))
     base = title or f"候选{n}道审核表"
     d = out_dir or OUT_DIR
     os.makedirs(d, exist_ok=True)
@@ -133,6 +144,7 @@ def export(out_dir: str = None, make_xlsx: bool = True, topic: str = None,
                 ["D 列「归属课题」必须填：题库按课题隔离组卷，填错等于这道题白审。"],
                 ["  选填值来自 prep/topics/registry.json 的 8 个课题编码；留空会被拒收。"],
                 ["  题干写着番茄的题不要派给黄瓜/叶菜：内容对不上，学生一看就知道不是自己那块地。"],
+                ["M 列「来源」只作参考：合并包里标了这批题来自哪个增量包，不影响填写。"],
                 ["真名必须本人填写：示例 / 系统 / 教研组 / bootstrap 一律拒收。"],
                 ["回收：python tools/review_queue_sheet.py --import 本文件"],
                 ["写回：python tools/review_queue_sheet.py --import 本文件 --apply-bank --ack-c17"],
@@ -147,19 +159,19 @@ def export(out_dir: str = None, make_xlsx: bool = True, topic: str = None,
                 ws.append([q["id"], q["band"], q["kp"],
                            q.get("topic_id") or topic or "", q.get("type", ""),
                            q.get("stem", ""), _opts_text(q), _ans_text(q),
-                           _diag_text(q), "", "", ""])
+                           _diag_text(q), "", "", "", _origin_text(q)])
             head = PatternFill("solid", fgColor="E1F5EE")
             for c in ws[1]:
                 c.font = Font(bold=True)
                 c.fill = head
-            widths = [14, 9, 18, 14, 9, 56, 62, 10, 62, 14, 18, 36]
+            widths = [14, 9, 18, 14, 9, 56, 62, 10, 62, 14, 18, 36, 14]
             for i, w in enumerate(widths, start=1):
                 ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
             for r in range(2, ws.max_row + 1):
                 for col in (6, 7, 9):
                     ws.cell(row=r, column=col).alignment = Alignment(wrap_text=True, vertical="top")
             ws.freeze_panes = "F2"
-            ws.auto_filter.ref = f"A1:L{ws.max_row}"
+            ws.auto_filter.ref = f"A1:M{ws.max_row}"
 
             dv = DataValidation(type="list", formula1='"同意通过,驳回,待定"', allow_blank=True)
             dv.error = "请选择：同意通过 / 驳回 / 待定"
@@ -182,13 +194,13 @@ def export(out_dir: str = None, make_xlsx: bool = True, topic: str = None,
              "> 由 `tools/review_queue_sheet.py --export` 生成。",
              "> 结论列留空，等教研组逐条填；系统不预填、不代签。",
              "> 「归属课题」列必须填，题库按课题隔离组卷；留空会被拒收。", "",
-             "| 编号 | 学段 | 知识点 | 归属课题 | 题型 | 题干 | 答案 | 结论 | 审核人 | 理由 |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| 编号 | 学段 | 知识点 | 归属课题 | 题型 | 题干 | 答案 | 结论 | 审核人 | 理由 | 来源 |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for q in rows:
         stem = (q.get("stem") or "").replace("|", "／")
         lines.append(f"| {q['id']} | {q['band']} | {q['kp']} | "
                      f"{q.get('topic_id') or topic or ''} | {q.get('type','')} | "
-                     f"{stem} | {_ans_text(q)} |  |  |  |")
+                     f"{stem} | {_ans_text(q)} |  |  |  | {_origin_text(q)} |")
     lines += ["", "## 明细（含选项与错项诊断）", ""]
     for q in rows:
         lines += [f"### {q['id']}（{q['band']} · {q['kp']}）", "",
@@ -255,6 +267,27 @@ python tools/review_queue_sheet.py --import out/题目审核作业包/候选97�
 - 待定为 0 才能合并；只要还有待定，题库不动。
 - 驳回的题不会写回，也不会被删——留在候选包里等下一轮。
 """
+    # 合并包（如黄瓜开课总表）才有的段落：这批题由哪些批次拼成、归属为什么是钉死的
+    if rows and all(q.get("origin_batch") for q in rows):
+        cnt = collections.Counter(q["origin_batch"] for q in rows)
+        tcode = rows[0].get("topic_id") or ""
+        desc = {"新出": "按课题语境新写，没有先例，建议逐字看",
+                "round2复用": "取自 round2 增量包，题面不带作物语境",
+                "round3复用": "取自 round3 增量包，题面不带作物语境"}
+        tbl = "\n".join(f"| {k} | {cnt[k]} | {desc[k]} |"
+                        for k in desc if cnt.get(k))
+        readme = readme.replace("## 怎么审", f"""## 这批题从哪来
+
+| 来源 | 道数 | 说明 |
+|---|---|---|
+{tbl}
+
+合起来 {len(rows)} 道，已按知识点配额配好，归属全部预填 `{tcode}`。
+这是开课配额算出来的，不是随手派的：**一道题只有一个课题归属**，
+借给这个课题就归不了别的课题——所以别批次要用同一道题，得另想增量。
+
+## 怎么审""", 1)
+
     readme_name = "README.md" if os.path.abspath(path) == os.path.abspath(CAND) \
         else f"README_{base}.md"
     with io.open(os.path.join(d, readme_name), "w", encoding="utf-8", newline="\n") as f:
@@ -496,7 +529,7 @@ def apply_bank(decisions: dict, s: dict, ack: str, bank_path: str = None,
         old["applied"].append({"qid": qid, "by": decisions[qid]["by"],
                                "topic": decisions[qid]["topic"], "at": stamp})
     old["bank_after"] = len(bank["questions"])
-    old["source"] = "round2-candidates"
+    old["source"] = os.path.basename(cand_path or CAND)
     by_topic = {}
     for qid in added:
         t = decisions[qid]["topic"]
@@ -688,6 +721,47 @@ def selftest() -> int:
                 all(q["topic_id"] == "T-CUC-01" for q in cmerged))
             chk("黄瓜包写回保留 source",
                 all(q.get("source") == "cucumber-candidates" for q in cmerged))
+
+        # 黄瓜开课总表：33 新出 + 83 复用压成一个包，一次审完一次写回
+        tot = os.path.join(ROOT, "assess", "candidates_cucumber_total.json")
+        if os.path.exists(tot):
+            dt = export(os.path.join(tmp, "tot"), make_xlsx=False, cand_path=tot)
+            chk("总表导出 116 行", dt["count"] == 116, dt["count"])
+            tsrc = _load(tot)
+            trs = [{"qid": q["id"], "verdict": "同意通过", "by": "王景岱",
+                    "note": "", "topic": q["topic_id"], "has_topic_col": True}
+                   for q in tsrc]
+            tdec, tprob = validate_rows(trs, tsrc)
+            chk("总表 116 道全部可审", not tprob and len(tdec) == 116, str(tprob[:2]))
+            tb = os.path.join(tmp, "tot_bank.json")
+            shutil.copy2(BANK, tb)
+            tm = os.path.join(tmp, "tot_manifest.json")
+            rt = apply_bank(tdec, summary(trs, tdec), ACK_TEXT, bank_path=tb,
+                            out_dir=os.path.join(tmp, "tot_bak"),
+                            manifest_path=tm, cand_path=tot)
+            tmerged = [q for q in _load(tb)["questions"]
+                       if q.get("merged_from") == os.path.basename(tot)]
+            chk("总表写回 116 道", rt["ok"] and len(tmerged) == 116,
+                str(rt.get("problems"))[:100])
+            chk("总表写回全归 T-CUC-01",
+                all(q["topic_id"] == "T-CUC-01" for q in tmerged))
+            chk("总表写回人人是真名",
+                all(q["reviewed_by"] == "王景岱" for q in tmerged))
+            import collections as _c
+            after = _load(tb)["questions"]
+            # 口径与 tools/fill_topic.py 的 coverage() 逐字一致：三样齐全才算「已审题」
+            # （status=approved + 真人姓名 + 时间），缺一样题量闸就不认。
+            counted = [q for q in after
+                       if q.get("topic_id") == "T-CUC-01"
+                       and q.get("status") == "approved"
+                       and q.get("reviewed_by") and q.get("reviewed_at")]
+            cnt = _c.Counter((q["band"], q["kp"]) for q in counted)
+            chk("写回后过题量闸口径：黄瓜 17 个知识点各 ≥6",
+                len(cnt) == 17 and min(cnt.values()) >= 6,
+                f"{len(cnt)} 个 kp，最少 {min(cnt.values()) if cnt else 0}")
+            chk("写回后番茄题一道没少",
+                sum(1 for q in after if q["topic_id"] == "T-TOM-01") == 107,
+                sum(1 for q in after if q["topic_id"] == "T-TOM-01"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -715,6 +789,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="候选题审核作业包")
     ap.add_argument("--export", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--title", default=None, metavar="NAME",
+                    help="出表文件名与标题（如「黄瓜开课总表」）；默认「候选N道审核表」")
     ap.add_argument("--topic", default=None, metavar="CODE",
                     help="导出时整批预填归属课题（如 T-CUC-01）；只是默认值，不是替人下结论")
     ap.add_argument("--import", dest="import_path", default=None, metavar="FILE")
@@ -732,7 +808,8 @@ def main() -> int:
         return selftest()
 
     if args.export:
-        d = export(args.out, topic=args.topic, cand_path=args.candidate)
+        d = export(args.out, topic=args.topic, cand_path=args.candidate,
+                   title=args.title)
         rel = lambda p: os.path.relpath(p, ROOT).replace("\\", "/") if p else "（未生成）"
         print(f"审核作业包已生成（{d['count']} 道）：")
         print("  " + rel(d["xlsx"]))

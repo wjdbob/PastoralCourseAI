@@ -110,6 +110,29 @@ def builtin_checks() -> list:
     else:
         chk("黄瓜候选包待审且归黄瓜", False, "缺 assess/candidates_cucumber.json")
 
+    # 黄瓜开课总表（第十二轮）：33 道新出 + 83 道复用压成一个包。
+    # 这才是「一次审完就能开课」的入口——包必须干净：全 pending、全归黄瓜、
+    # 无 bootstrap 假签、每 kp 够 6 道，否则审完照样开不了课。
+    tot = os.path.join(ROOT, "assess", "candidates_cucumber_total.json")
+    if os.path.exists(tot):
+        trows = json.load(io.open(tot, encoding="utf-8"))
+        ok_tot = (len(trows) == 116
+                  and all(t.get("status") == "pending" and not t.get("reviewed_by")
+                          and t.get("topic_id") == "T-CUC-01" for t in trows)
+                  and len({t.get("id") for t in trows}) == len(trows))
+        chk("黄瓜开课总表 116 道待审且归黄瓜", ok_tot, f"{len(trows)} 道")
+        tk = collections.Counter((t.get("band"), t.get("kp")) for t in trows)
+        chk("总表 17 个知识点各 ≥6 道",
+            len(tk) == 17 and min(tk.values()) >= 6,
+            f"{len(tk)} 个 kp，最少 {min(tk.values()) if tk else 0}")
+        chk("总表来源三档齐全（新出/round2/round3）",
+            {t.get("origin_batch") for t in trows}
+            == {"新出", "round2复用", "round3复用"},
+            sorted({t.get("origin_batch") for t in trows}))
+    else:
+        chk("黄瓜开课总表 116 道待审且归黄瓜", False,
+            "缺 assess/candidates_cucumber_total.json")
+
     bank = os.path.join(ROOT, "assess", "questions.json")
     qs = json.load(io.open(bank, encoding="utf-8"))["questions"]
     no_cred = [q["id"] for q in qs
@@ -280,6 +303,10 @@ def main(fast: bool = False) -> int:
          _cmd("tools/add_questions_cucumber.py", "--check")),
         ("黄瓜候选包自测（含方案与模拟组卷）",
          _cmd("tools/add_questions_cucumber.py", "--selftest")),
+        ("黄瓜开课总表 · 116 道配额与语境校验",
+         _cmd("tools/build_cucumber_bank.py", "--check")),
+        ("黄瓜开课总表自测（含故意破坏看闸）",
+         _cmd("tools/build_cucumber_bank.py", "--selftest")),
     ]
     if not fast:
         steps += [
