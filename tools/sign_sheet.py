@@ -1,0 +1,291 @@
+# -*- coding: utf-8 -*-
+"""三学段审读单的双签汇总：把散在三个 md 里的签字栏并成一页。
+
+为什么要汇总：
+
+1. 签字栏在三份文件末尾，教研组要开三个文件才能签完；漏签一个学段，
+   `fill_topic --check` 只报「reviewed_by 长度不足」，看不出是哪个学段漏的。
+2. 更要紧的是顺序。必改项没处理就签，签完照样过不了闸——比如 SCI-3-4-04
+   的课标条目号空着，双签齐了 `--apply` 仍然被拦。所以汇总页把「必改项」
+   摆在签字栏上面，先改后签。
+3. 这份页子不进版本库（out/），它是给人打印、手写、回收的作业材料。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+FILL_DIR = os.path.join(ROOT, "prep", "fill", "T-CUC-01")
+BANDS = ("3-4", "5-6", "7-9")
+OUT_MD = os.path.join(ROOT, "out", "黄瓜三学段双签汇总.md")
+
+PLACEHOLDER = ("＿", "___", "…", "待填", "待定")
+
+
+def sheet_path(band: str) -> str:
+    return os.path.join(FILL_DIR, f"{band}_审读单.md")
+
+
+def parse_changes(text: str) -> list:
+    """取「教研组改定记录」那张表：[(必改项, 说明, 改定后)]。
+
+    表格结构固定，但会被编辑器重排成对齐的空格，所以按 | 切、不按列宽切。
+    """
+    lines = text.splitlines()
+    start = None
+    for i, ln in enumerate(lines):
+        if ln.startswith("##") and "改定记录" in ln:
+            start = i
+            break
+    if start is None:
+        return []
+    rows = []
+    for ln in lines[start + 1:]:
+        s = ln.strip()
+        if s.startswith("##"):
+            break
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        if "必改项" in cells[0]:                       # 表头
+            continue
+        if all(set(c) <= set("-: ") and c for c in cells):   # 分隔行
+            continue
+        rows.append(tuple(cells[:3]) if len(cells) >= 3 else (cells[0], cells[1], ""))
+    return rows
+
+
+def parse_signs(text: str) -> dict:
+    """取签字区：{"1": (姓名, 日期), "2": (姓名, 日期)}，未填为 ""。"""
+    out = {"1": ("", ""), "2": ("", "")}
+    tail = text[text.rfind("两位审核人"):] if "两位审核人" in text else ""
+    for ln in tail.splitlines():
+        m = re.match(r"\s*([12])[.、]\s*(.*?)　?日期[：:]\s*(.*)$", ln)
+        if not m:
+            continue
+        idx, name, date = m.group(1), m.group(2).strip(), m.group(3).strip()
+        out[idx] = (name, date)
+    return out
+
+
+def _blank(v: str) -> bool:
+    v = (v or "").strip()
+    return not v or any(p in v for p in PLACEHOLDER)
+
+
+def read_all() -> list:
+    rows = []
+    for b in BANDS:
+        p = sheet_path(b)
+        if not os.path.exists(p):
+            rows.append({"band": b, "exists": False})
+            continue
+        text = open(p, encoding="utf-8").read()
+        rows.append({"band": b, "exists": True, "changes": parse_changes(text),
+                     "signs": parse_signs(text), "path": p})
+    return rows
+
+
+def report(rows: list) -> str:
+    L = []
+    A = L.append
+    A("# 黄瓜搭架与攀援生长（T-CUC-01）· 三学段双签汇总")
+    A("")
+    A("> 由 `tools/sign_sheet.py` 生成。签字请签在**审读单原件**上，不要签在这份汇总页上——")
+    A("> 汇总页只用来核对「哪个学段还差谁」，签完把结论填回 `topic_fill.json`。")
+    A("")
+
+    total_missing = 0
+    for r in rows:
+        if r.get("changes"):
+            n = sum(1 for c in r["changes"] if _blank(c[2]) if len(c) > 2)
+            total_missing += n
+    A(f"三个学段共 {sum(len(r.get('changes') or []) for r in rows)} 条必改项，"
+      f"其中 **{total_missing} 条还没填改定结果**。")
+    A("")
+    A("**签字顺序不能反**：必改项没处理就签，签完 `--apply` 照样被闸拦下——")
+    A("课标条目号空着，双签齐了也没用。先把改定结果填进审读单，再签。")
+    A("")
+
+    A("## 一、签字栏（照抄到三份审读单原件上）")
+    A("")
+    A("| 学段 | 审核人 1 | 日期 1 | 审核人 2 | 日期 2 | 状态 |")
+    A("|---|---|---|---|---|---|")
+    for r in rows:
+        if not r.get("exists"):
+            A(f"| {r['band']} | — | — | — | — | **审读单缺失** |")
+            continue
+        s = r["signs"]
+        n1, d1 = s["1"]
+        n2, d2 = s["2"]
+        done = not _blank(n1) and not _blank(n2)
+        if done and n1.strip() == n2.strip():
+            state = "**两人同名，无效**"
+        elif done:
+            state = "已双签"
+        elif not _blank(n1) or not _blank(n2):
+            state = "缺一位"
+        else:
+            state = "待签"
+        A(f"| {r['band']} | {n1 or '＿＿＿＿'} | {d1 or '＿＿＿＿'} | "
+          f"{n2 or '＿＿＿＿'} | {d2 or '＿＿＿＿'} | {state} |")
+    A("")
+    A("两位必须是**不同真名**——`fill_topic.py --check` 有这一道闸（`len(set(names)) != 2`），")
+    A("同名会被判「两位审核人必须是不同的人」。系统不会代人签字。")
+    A("")
+
+    A("## 二、签之前必须先处理完的必改项")
+    A("")
+    for r in rows:
+        if not r.get("exists"):
+            continue
+        A(f"### {r['band']} 学段（{len(r['changes'])} 条）")
+        A("")
+        if not r["changes"]:
+            A("这份审读单里没有必改项表。")
+            A("")
+            continue
+        A("| 必改项 | 说明 | 改定结果 |")
+        A("|---|---|---|")
+        for c in r["changes"]:
+            item = c[0]
+            desc = c[1] if len(c) > 1 else ""
+            got = c[2] if len(c) > 2 else ""
+            mark = "_待填_" if _blank(got) else got
+            A(f"| {item} | {desc} | {mark} |")
+        A("")
+
+    A("## 三、签完怎么回填")
+    A("")
+    A("1. 把两位真名与日期写进 `prep/fill/T-CUC-01/topic_fill.json` 的")
+    A("   `topic.reviewed_by`（数组，两个不同名字）与 `topic.reviewed_at`（YYYY-MM-DD）。")
+    A("2. 校验：")
+    A("")
+    A("```bash")
+    A("python tools/fill_topic.py --check prep/fill/T-CUC-01/topic_fill.json")
+    A("```")
+    A("")
+    A("3. 校验通过后启用（这一步才会把注册表从 `skeleton` 切成 `filled`、学生端可见）：")
+    A("")
+    A("```bash")
+    A("python tools/fill_topic.py --apply prep/fill/T-CUC-01/topic_fill.json \\")
+    A("    --reviewer 姓名一 --reviewer 姓名二 --date 2026-12-XX")
+    A("```")
+    A("")
+    A("4. 最后跑一次 `python tools/ci.py --fast`，确认没把别处碰坏。")
+    A("")
+    A("## 四、签字范围说清楚")
+    A("")
+    A("双签签的是**学段内容**：目标卡、课时设计、任务卡、安全提示，以及上面那张必改项表。")
+    A("**不含题目审核**——116 道题的审核记录在 `assess/review_log.jsonl` 与审核作业包里，")
+    A("是另一条线，别混在一起签。")
+    return "\n".join(L) + "\n"
+
+
+# ----------------------------------------------------------------------
+def selftest() -> int:
+    res = []
+
+    def chk(name, cond, detail=""):
+        res.append((name, bool(cond), str(detail)[:160]))
+
+    # 1. 占位识别
+    chk("空串算没填", _blank(""))
+    chk("下划线算没填", _blank("＿＿＿＿"))
+    chk("三个下划线算没填", _blank("___"))
+    chk("真名算填了", not _blank("张玉兰"))
+    chk("名字里带下划线仍算没填", _blank("张＿兰"))
+
+    # 2. 表格解析（含被编辑器对齐过的分隔行）
+    text = """## 四、教研组改定记录
+
+| 必改项 | 说明 | 改定后 |
+|---|---|---|
+| 补课标条目号 | SCI 的 ref 空着 |  |
+| 课时数 | 3 课时对不对得上 | 改成 4 |
+
+## 五、别的
+"""
+    rows = parse_changes(text)
+    chk("解析出 2 行必改项", len(rows) == 2, rows)
+    chk("第一行三项都对", rows[0][0] == "补课标条目号" and "ref 空着" in rows[0][1], rows[0])
+    chk("改定结果能读出来", rows[1][2] == "改成 4", rows[1])
+    chk("不会把表头当数据", all("必改项" != r[0] for r in rows))
+    chk("不会把分隔行当数据", all("---" not in r[0] for r in rows))
+
+    text2 = text.replace("|---|---|---|", "| ------ | ---------- | --- |")
+    chk("分隔行被对齐过也认得出", len(parse_changes(text2)) == 2)
+
+    # 3. 签字区解析
+    sg = """两位审核人（不同真名）：
+
+1. ＿＿＿＿＿＿　日期：＿＿＿＿＿＿
+2. 张玉兰　日期：2026-12-10
+"""
+    d = parse_signs(sg)
+    chk("第一位未填", _blank(d["1"][0]))
+    chk("第二位读得出姓名", d["2"][0] == "张玉兰", d["2"])
+    chk("第二位读得出日期", d["2"][1] == "2026-12-10", d["2"])
+
+    # 4. 真库：三份审读单都在
+    real = read_all()
+    chk("三个学段审读单都在", all(r.get("exists") for r in real),
+        [r["band"] for r in real if not r.get("exists")])
+    chk("每份都解析出必改项", all(r.get("changes") for r in real),
+        [(r["band"], len(r.get("changes") or [])) for r in real])
+
+    # 5. 汇总页必须把「先改后签」写在签字表前面
+    md = report(real)
+    chk("汇总页提醒了先改后签", "签字顺序不能反" in md)
+    chk("汇总页说明了双签不能同名", "不同真名" in md)
+    chk("汇总页区分了题目审核另一条线", "不含题目审核" in md)
+    i_order = md.find("签字顺序不能反")
+    i_sign = md.find("## 一、签字栏")
+    chk("「先改后签」这句在签字栏之前", 0 < i_order < i_sign, (i_order, i_sign))
+
+    bad = [r for r in res if not r[1]]
+    for name, ok, detail in res:
+        print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  ← {detail}" if not ok else ""))
+    print(f"\n共 {len(res)} 项，通过 {len(res) - len(bad)}，失败 {len(bad)}")
+    return 1 if bad else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="三学段审读单双签汇总")
+    ap.add_argument("--write", action="store_true", help="写 out/黄瓜三学段双签汇总.md")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+
+    if a.selftest:
+        return selftest()
+
+    rows = read_all()
+    md = report(rows)
+    if a.write:
+        os.makedirs(os.path.dirname(OUT_MD), exist_ok=True)
+        with open(OUT_MD, "w", encoding="utf-8", newline="\n") as f:
+            f.write(md)
+        print(f"已写出：{os.path.relpath(OUT_MD, ROOT)}")
+
+    for r in rows:
+        if not r.get("exists"):
+            print(f"{r['band']}: 审读单缺失")
+            continue
+        s = r["signs"]
+        n = len(r["changes"])
+        st = "已双签" if (not _blank(s["1"][0]) and not _blank(s["2"][0])) else "待签"
+        print(f"{r['band']}: 必改项 {n} 条，{st}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

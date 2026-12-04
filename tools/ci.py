@@ -373,6 +373,12 @@ def main(fast: bool = False) -> int:
          _cmd("tools/balance_keys.py", "--selftest")),
         ("题目审核漂移 · 重排之外的内容改动",
          _cmd("-m", "assess.cli", "review", "--drift")),
+        # 课标条目号是「待补」清单，不是硬闸：现状就有 7 条待查，
+        # 所以只跑自测（分类逻辑对不对），不用 --check 卡 CI。
+        ("课标条目号体检自测（分类 / 红线 / 学科出处）",
+         _cmd("tools/curriculum_refs.py", "--selftest")),
+        ("三学段双签汇总自测（解析 / 占位 / 先改后签）",
+         _cmd("tools/sign_sheet.py", "--selftest")),
     ]
     if not fast:
         steps += [
