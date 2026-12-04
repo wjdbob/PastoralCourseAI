@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "QCU-34-01",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "stem": "一株黄瓜秧由哪几部分组成？",
+    "options": [
+      {
+        "key": "A",
+        "text": "只有茎和叶"
+      },
+      {
+        "key": "B",
+        "text": "根、茎、叶、花、果实、种子"
+      },
+      {
+        "key": "C",
+        "text": "根、叶和果实"
+      },
+      {
+        "key": "D",
+        "text": "茎、叶、花和果"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "只算了地上看得出的两样，漏了根、花、果实和种子",
+      "C": "把茎、花、种子都漏掉了",
+      "D": "漏了地下的根和种子"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-02",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜的卷须长在茎上，它属于植物体的哪一部分？",
+    "options": [
+      {
+        "key": "A",
+        "text": "根"
+      },
+      {
+        "key": "B",
+        "text": "茎"
+      },
+      {
+        "key": "C",
+        "text": "叶"
+      },
+      {
+        "key": "D",
+        "text": "花"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "根长在土里，卷须长在地上",
+      "C": "卷须不是叶片，它是从茎上长出来的",
+      "D": "花在叶腋处，样子和卷须完全不同"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-03",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "judge",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 25,
+    "stem": "黄瓜的叶子主要用来从土里吸收水分。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把叶和根的分工弄反了：吸水主要靠根，叶子不是用来吸水的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-04",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "我们吃的那根黄瓜，是这株植物的哪一部分？",
+    "options": [
+      {
+        "key": "A",
+        "text": "茎"
+      },
+      {
+        "key": "B",
+        "text": "叶"
+      },
+      {
+        "key": "C",
+        "text": "果实"
+      },
+      {
+        "key": "D",
+        "text": "种子"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "茎是那根爬架的藤，不是吃的瓜",
+      "B": "叶子是叶片，不是吃的瓜",
+      "D": "种子是瓜里面那一粒粒的，不是整根瓜"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-05",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜秧的根长在土里，它主要做什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "开花"
+      },
+      {
+        "key": "B",
+        "text": "把植株固定住，吸收水和养分"
+      },
+      {
+        "key": "C",
+        "text": "制造养分"
+      },
+      {
+        "key": "D",
+        "text": "结出黄瓜"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "开花是花的事，根在土里看不到花",
+      "C": "制造养分主要是叶子的事",
+      "D": "结瓜的是花下面的部分，不是根"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-06",
+    "band": "3-4",
+    "kp": "SCI-3-4-01",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "黄瓜的花谢了以后，花下面的小瓜会一天天长大。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为花谢了就没用了，没注意花下面的小瓜一直在长"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-07",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "把黄瓜种在整天照不到太阳的墙角，最可能出现什么情况？",
+    "options": [
+      {
+        "key": "A",
+        "text": "长得更壮"
+      },
+      {
+        "key": "B",
+        "text": "茎细、叶发黄，长不好"
+      },
+      {
+        "key": "C",
+        "text": "结瓜更多"
+      },
+      {
+        "key": "D",
+        "text": "完全没有影响"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "没有阳光反而更壮，和实际观察相反",
+      "C": "光照不足时结瓜会更少",
+      "D": "忽略了阳光是生长的必要条件"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-08",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "只要每天多浇水，黄瓜不晒太阳也能长好。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把水当成了唯一条件，忽略了阳光和空气"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-09",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 55,
+    "stem": "下大雨后黄瓜地积水两天，黄瓜的根容易烂。这主要说明什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "水太多会把根泡坏，根也需要空气"
+      },
+      {
+        "key": "B",
+        "text": "黄瓜完全不需要水"
+      },
+      {
+        "key": "C",
+        "text": "水里一定有病菌"
+      },
+      {
+        "key": "D",
+        "text": "根怕见到光"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "走另一个极端：黄瓜需要水，只是不能长期泡着",
+      "C": "积水烂根主要是缺氧，不是先有病菌",
+      "D": "根在土里本来就见不到光，与积水无关"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-10",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "中午看到黄瓜叶子蔫了，用手一摸土是干的。最先该做什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "马上把苗拔掉"
+      },
+      {
+        "key": "B",
+        "text": "浇水"
+      },
+      {
+        "key": "C",
+        "text": "把叶子剪掉"
+      },
+      {
+        "key": "D",
+        "text": "搬到阴凉处不管它"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "土干缺水可以补救，不必拔苗",
+      "C": "剪叶解决不了缺水",
+      "D": "不浇水，搬到哪里都还是会蔫"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-11",
+    "band": "3-4",
+    "kp": "SCI-3-4-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "黄瓜要长好，只要有水就行，阳光和空气都不重要。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把三个条件砍成了一个，漏掉阳光和空气"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-12",
+    "band": "3-4",
+    "kp": "SCI-3-4-03",
+    "type": "single",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 60,
+    "stem": "要记录黄瓜卷须每天缠绕到第几节，下面哪种做法最好？",
+    "options": [
+      {
+        "key": "A",
+        "text": "想起来就记一次，随手写在一个本子上"
+      },
+      {
+        "key": "B",
+        "text": "每天同一时间量一次，写清日期和长度"
+      },
+      {
+        "key": "C",
+        "text": "最后凭印象写一个总数"
+      },
+      {
+        "key": "D",
+        "text": "只画一张图，不写日期"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "记的次数和时刻都不固定，看不出变化过程",
+      "C": "凭印象的总数没法核对，也看不出哪天长得快",
+      "D": "没有日期，就看不出先后顺序和快慢"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-13",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜的茎为什么常常要搭架子？",
+    "options": [
+      {
+        "key": "A",
+        "text": "茎又细又软，自己立不住"
+      },
+      {
+        "key": "B",
+        "text": "茎太粗，挡住了走路"
+      },
+      {
+        "key": "C",
+        "text": "为了让瓜更甜"
+      },
+      {
+        "key": "D",
+        "text": "怕被虫子咬"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "黄瓜茎很细，不是挡路的问题",
+      "C": "搭架不改变瓜的甜度",
+      "D": "搭架不是防虫的办法"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-14",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 1,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜的卷须碰到竹竿以后，通常会发生什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "缩回去"
+      },
+      {
+        "key": "B",
+        "text": "绕着竹竿缠上去"
+      },
+      {
+        "key": "C",
+        "text": "断掉"
+      },
+      {
+        "key": "D",
+        "text": "变硬立起来"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "卷须碰到东西不会缩回",
+      "C": "缠上去是正常现象，不会因此断掉",
+      "D": "卷须不会变硬，它是靠缠绕固定的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-15",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜的卷须会先比较一下，专挑最结实的竹竿去缠。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "把卷须想成会挑选，其实它碰到什么就缠什么"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-16",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "stem": "卷须缠住支架以后，黄瓜的茎蔓往哪里长？",
+    "options": [
+      {
+        "key": "A",
+        "text": "顺着支架往上"
+      },
+      {
+        "key": "B",
+        "text": "往土里钻"
+      },
+      {
+        "key": "C",
+        "text": "横着铺在地上"
+      },
+      {
+        "key": "D",
+        "text": "不再生长"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "茎蔓不会往土里钻",
+      "C": "有支架时茎蔓会向上，不是趴在地上",
+      "D": "缠住支架后茎蔓还在继续长"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-17",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "如果一直不给黄瓜搭架，藤蔓最可能出现什么情况？",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己站得笔直"
+      },
+      {
+        "key": "B",
+        "text": "趴在地上，茎蔓互相压着"
+      },
+      {
+        "key": "C",
+        "text": "长得比搭架时更高"
+      },
+      {
+        "key": "D",
+        "text": "不再开花"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "黄瓜茎软，没支架立不起来",
+      "C": "没有支撑，长不到更高",
+      "D": "不搭架也会开花，只是茎蔓乱爬"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-34-18",
+    "band": "3-4",
+    "kp": "SCI-3-4-04",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 30,
+    "stem": "黄瓜顺着架子往上长，叶子能晒到更多太阳。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为往上长只是好看，没联系到叶片见光"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-01",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "stem": "黄瓜以主蔓结瓜为主。主蔓上长出的侧枝一般怎么处理？",
+    "options": [
+      {
+        "key": "A",
+        "text": "全部留下，越多越好"
+      },
+      {
+        "key": "B",
+        "text": "及时摘掉，免得跟主蔓抢养分"
+      },
+      {
+        "key": "C",
+        "text": "等侧枝结了瓜再摘"
+      },
+      {
+        "key": "D",
+        "text": "把主蔓摘掉，只留侧枝"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "侧枝太多会分散养分，主蔓上的瓜长不好",
+      "C": "等结瓜再摘，养分已经被分走了",
+      "D": "黄瓜主要靠主蔓结瓜，摘掉主蔓等于舍本逐末"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-02",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "给黄瓜绑蔓时，绳结应该怎么打？",
+    "options": [
+      {
+        "key": "A",
+        "text": "越紧越好，防止藤蔓下滑"
+      },
+      {
+        "key": "B",
+        "text": "松一些，给茎留出长粗的空间"
+      },
+      {
+        "key": "C",
+        "text": "打成死结，系在茎最细的地方"
+      },
+      {
+        "key": "D",
+        "text": "不用绳，直接用铁丝捆"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "绑太紧会勒伤茎，影响往上输送水和养分",
+      "C": "死结加最细处，最容易勒断",
+      "D": "铁丝又硬又细，最容易压伤茎"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-03",
+    "band": "5-6",
+    "kp": "LAB-5-6-01",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜绑蔓绑得越紧越稳，对茎的生长没有影响。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "distractor_diag": {
+      "T": "只看到\"稳\"，没想到勒紧会压伤茎"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-04",
+    "band": "5-6",
+    "kp": "SCI-5-6-01",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜的一朵花里只有雄蕊，或者只有雌蕊。这样的花叫什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "两性花"
+      },
+      {
+        "key": "B",
+        "text": "单性花"
+      },
+      {
+        "key": "C",
+        "text": "无性花"
+      },
+      {
+        "key": "D",
+        "text": "不完全叶"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "两性花是雄蕊雌蕊长在同一朵花里，黄瓜不是",
+      "C": "没有\"无性花\"这个分类，黄瓜的花是有性别的",
+      "D": "问的是花，不是叶"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-05",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 60,
+    "stem": "黄瓜的雌花开了又谢，花下的小瓜没有长大，反而发黄脱落。最可能是什么原因？",
+    "options": [
+      {
+        "key": "A",
+        "text": "没有完成传粉"
+      },
+      {
+        "key": "B",
+        "text": "水浇多了"
+      },
+      {
+        "key": "C",
+        "text": "架子太矮"
+      },
+      {
+        "key": "D",
+        "text": "叶子太多"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "浇水过多会让根不舒服，但小瓜发黄脱落更常见的原因是没传上粉",
+      "C": "架子高矮影响攀援，不影响小瓜发育",
+      "D": "叶子多通常不是小瓜脱落的直接原因"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-06",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "judge",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 35,
+    "stem": "黄瓜的果实是由雌花的子房发育来的。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为瓜是花谢后新长出来的，不是子房变的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-07",
+    "band": "5-6",
+    "kp": "SCI-5-6-02",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "黄瓜果实里那一粒粒的籽，是由什么发育来的？",
+    "options": [
+      {
+        "key": "A",
+        "text": "花瓣"
+      },
+      {
+        "key": "B",
+        "text": "柱头"
+      },
+      {
+        "key": "C",
+        "text": "胚珠"
+      },
+      {
+        "key": "D",
+        "text": "花萼"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "distractor_diag": {
+      "A": "花瓣会凋落，不变成种子",
+      "B": "柱头接受花粉，本身不变成种子",
+      "D": "花萼在花的下方，不发育成种子"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-08",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 60,
+    "stem": "想研究\"搭架和不搭架对黄瓜结瓜数量有没有影响\"，两组之间唯一不同的条件应该是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "浇水次数"
+      },
+      {
+        "key": "B",
+        "text": "搭架或不搭架"
+      },
+      {
+        "key": "C",
+        "text": "施肥多少"
+      },
+      {
+        "key": "D",
+        "text": "种植的日期"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "浇水不同就分不清是搭架还是浇水造成的影响",
+      "C": "施肥不同同样会干扰结论",
+      "D": "种得早晚不同，长势本来就不同"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-56-09",
+    "band": "5-6",
+    "kp": "SCI-5-6-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "对照实验里，除了要研究的那个条件，其它条件都要保持相同。这是为了什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "节省时间"
+      },
+      {
+        "key": "B",
+        "text": "排除其它因素的影响，才能判断是谁造成的结果"
+      },
+      {
+        "key": "C",
+        "text": "让数据看起来整齐"
+      },
+      {
+        "key": "D",
+        "text": "方便记录"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "保持相同条件不是为了省时间",
+      "C": "整齐好看不是实验目的",
+      "D": "记录方便与实验结论无关"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-79-01",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 55,
+    "stem": "黄瓜卷须碰到支架后卷曲收紧，主要是因为？",
+    "options": [
+      {
+        "key": "A",
+        "text": "接触一侧生长变慢，背对一侧继续伸长"
+      },
+      {
+        "key": "B",
+        "text": "整条卷须同时缩短"
+      },
+      {
+        "key": "C",
+        "text": "卷须的细胞全部死亡"
+      },
+      {
+        "key": "D",
+        "text": "支架把它压弯了"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "两侧同时缩短不会产生卷曲",
+      "C": "细胞死亡后卷须就枯了，不会再收紧",
+      "D": "支架是被动的，卷曲是卷须自身生长造成的"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-79-02",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "judge",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 40,
+    "stem": "黄瓜卷须缠绕是接触引起的两侧生长不一致，不是它主动抓握。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "把植物的向性反应当成有意识的抓握动作"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-79-03",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 2,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "黄瓜茎内主要起支撑作用的组织是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "机械组织"
+      },
+      {
+        "key": "B",
+        "text": "分生组织"
+      },
+      {
+        "key": "C",
+        "text": "表皮"
+      },
+      {
+        "key": "D",
+        "text": "叶肉"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "分生组织负责细胞分裂，不承担支撑",
+      "C": "表皮在表面起保护作用",
+      "D": "叶肉在叶片里，与茎的支撑无关"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-79-04",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 3,
+    "tier": "base",
+    "anchor": false,
+    "est_sec": 50,
+    "stem": "黄瓜茎里的维管束在攀援生长中起什么作用？",
+    "options": [
+      {
+        "key": "A",
+        "text": "只负责支撑"
+      },
+      {
+        "key": "B",
+        "text": "运输水和无机盐、有机物"
+      },
+      {
+        "key": "C",
+        "text": "感受光照方向"
+      },
+      {
+        "key": "D",
+        "text": "储存空气"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "distractor_diag": {
+      "A": "支撑主要靠机械组织，维管束管运输",
+      "C": "感受光的是芽和茎尖，不是维管束",
+      "D": "维管束不储存空气"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-79-05",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "single",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 70,
+    "stem": "从结构与功能相适应的角度看，黄瓜攀援生长最主要的意义是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "把叶片举到光照更好的位置，提高光合效率"
+      },
+      {
+        "key": "B",
+        "text": "让茎长得更粗"
+      },
+      {
+        "key": "C",
+        "text": "减少水分吸收"
+      },
+      {
+        "key": "D",
+        "text": "躲避昆虫取食"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "distractor_diag": {
+      "B": "攀援主要争的是光照，不是茎粗",
+      "C": "攀援与减少吸水没有直接关系",
+      "D": "往上长并不能躲避昆虫"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  },
+  {
+    "id": "QCU-79-06",
+    "band": "7-9",
+    "kp": "BIO-7-9-04",
+    "type": "judge",
+    "bloom": 4,
+    "tier": "challenge",
+    "anchor": false,
+    "est_sec": 45,
+    "stem": "给黄瓜绑蔓时勒得过紧，会压伤茎的维管束，影响水和有机物的运输。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "distractor_diag": {
+      "F": "以为绑紧只是外观问题，没联系到维管束被压迫"
+    },
+    "status": "pending",
+    "source": "cucumber-candidates",
+    "review_batch": "bootstrap-cucumber-v1",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "bootstrap 待审：系统按黄瓜课题语境出题，未经教研组审核、无真人签名。须逐条审核并在审核表填真名后方可入库。",
+    "topic_id": "T-CUC-01"
+  }
+]

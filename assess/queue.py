@@ -214,11 +214,21 @@ def check() -> list:
     if len(bank["questions"]) != expect:
         out.append(f"主题库应为 {expect} 道（107 + 合并清单 {len(applied)}），"
                    f"实际 {len(bank['questions'])} 道")
-    merged = [q for q in bank["questions"] if q.get("source") == "round2-candidates"]
+    # 按「题号是否来自候选包」判定合并题，而不是按 source 字段——
+    # 黄瓜那批包的 source 是 cucumber-candidates，只认 round2-candidates 会把它们漏掉。
+    cand_ids = set()
+    for _p in (CANDIDATE, os.path.join(_HERE, "candidates_cucumber.json")):
+        if os.path.exists(_p):
+            try:
+                cand_ids |= {q.get("id") for q in _load(_p)}
+            except (OSError, ValueError):
+                out.append(f"候选包读不出来：{os.path.basename(_p)}")
+    merged = [q for q in bank["questions"] if q.get("id") in cand_ids]
+    applied_ids = {a.get("qid") for a in applied}
     if merged and not manifest:
         out.append("主题库里出现候选题，却缺 assess/bank_merge.json 合并清单")
     if manifest:
-        if {q["id"] for q in merged} != {a.get("qid") for a in applied}:
+        if {q["id"] for q in merged} != applied_ids:
             out.append("合并清单与主题库里的候选题对不上")
         for a in applied:
             if not _is_real_name(a.get("by", "")):

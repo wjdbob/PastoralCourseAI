@@ -88,6 +88,28 @@ def builtin_checks() -> list:
     else:
         chk("攀援金标候选待审且结构齐全", False, "缺 answer/goldset_candidates_climb.jsonl")
 
+    # 黄瓜候选包（第十一轮）：必须停在 pending、无签名、归属黄瓜。
+    # 一旦有人手改成 approved 或拿掉 topic_id，这批题就绕过了教研组实名审核。
+    cuc = os.path.join(ROOT, "assess", "candidates_cucumber.json")
+    if os.path.exists(cuc):
+        crows = json.load(io.open(cuc, encoding="utf-8"))
+        ok_cuc = (bool(crows)
+                  and all(c.get("status") == "pending" and not c.get("reviewed_by")
+                          and c.get("topic_id") == "T-CUC-01" for c in crows)
+                  and len({c.get("id") for c in crows}) == len(crows))
+        chk("黄瓜候选包待审且归黄瓜", ok_cuc, f"{len(crows)} 道")
+        plan_p = os.path.join(ROOT, "assess", "cucumber_plan.json")
+        if os.path.exists(plan_p):
+            pl = json.load(io.open(plan_p, encoding="utf-8"))
+            chk("黄瓜题量方案与候选包同源", pl.get("new_total") == len(crows),
+                f"方案记 {pl.get('new_total')} 道，候选包 {len(crows)} 道")
+            chk("黄瓜方案每知识点凑够 6 道", bool(pl.get("ok")),
+                [k for k, v in (pl.get("rows") or {}).items() if not v.get("enough")][:3])
+        else:
+            chk("黄瓜题量方案与候选包同源", False, "缺 assess/cucumber_plan.json")
+    else:
+        chk("黄瓜候选包待审且归黄瓜", False, "缺 assess/candidates_cucumber.json")
+
     bank = os.path.join(ROOT, "assess", "questions.json")
     qs = json.load(io.open(bank, encoding="utf-8"))["questions"]
     no_cred = [q["id"] for q in qs
@@ -254,6 +276,10 @@ def main(fast: bool = False) -> int:
         ("候选题审核作业包自测", _cmd("tools/review_queue_sheet.py", "--selftest")),
         ("round2 候选包 97 道结构校验", _cmd("tools/add_questions_round2.py", "--check")),
         ("round3 候选包 68 道结构校验", _cmd("tools/add_questions_round3.py", "--check")),
+        ("黄瓜候选包 33 道 · 语境/红线/学段校验",
+         _cmd("tools/add_questions_cucumber.py", "--check")),
+        ("黄瓜候选包自测（含方案与模拟组卷）",
+         _cmd("tools/add_questions_cucumber.py", "--selftest")),
     ]
     if not fast:
         steps += [
