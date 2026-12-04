@@ -317,8 +317,519 @@ _DRAFT_56 = {
 
 
 # ----------------------------------------------------------------------
+# 3-4 学段草案
+# ----------------------------------------------------------------------
+# 3-4 只做「看见—说出—记下来」，不讲机制（向触性、导管筛管一律不出现）。
+# 挂 4 个知识点；`SCI-3-4-02`（水、阳光、空气）与「搭架」关系不直接，没进目标卡。
+# `SCI-3-4-04`（茎与卷须）是候选知识点，`curriculum_ref` 仍为空——这条会被闸拦下，
+# 属于「等人补条目号」，不是内容写错，所以单独归类为 blocked，不算硬拦。
+_DRAFT_34 = {
+    "card": {
+        "band": "3-4",
+        "main_subject": "science",
+        "aux_subjects": ["labor"],
+        "periods": 3,
+        "curriculum_refs": ["3.1.1", "1.3.1", "2.1.1"],
+        "objectives": [
+            {"verb": "指认",
+             "content": "黄瓜的根、茎、叶、花、果，说出它们各长在植株的什么位置",
+             "kp_code": "SCI-3-4-01"},
+            {"verb": "描述",
+             "content": "黄瓜茎上长的卷须，会绕住插在旁边的竹竿",
+             "kp_code": "SCI-3-4-04"},
+            {"verb": "记录",
+             "content": "用图画和符号记下三天里茎长到哪里、卷须绕了几圈",
+             "kp_code": "SCI-3-4-03"},
+            {"verb": "辨认",
+             "content": "竹竿和麻绳两样农具，说出拿、插、放时要注意什么",
+             "kp_code": "LAB-3-4-01"},
+        ],
+        "key_points": [
+            "根在土里、茎立着、叶长在茎上、花在叶边、果在花后面",
+            "卷须碰到竹竿会绕上去",
+            "图画加符号的记录方式：高到哪、绕几圈",
+            "竹竿尖端朝下插，绳子不绕脖子",
+        ],
+        "difficult_points": [
+            "把卷须当成小叶子，说不出它会绕",
+            "记录只画不看：画的和地里那株对不上",
+        ],
+        "field_activity": "指认一株黄瓜的五个部分；数 5 根卷须绕住了什么、绕几圈；插竹竿拴麻绳；连记三天",
+        "assessment_note": "植株五个部分的标注图 1 张 + 三天记录表 1 份 + 插竿操作过关（竿不晃、绳不松）",
+    },
+    "period_design": {
+        "_defaults": {
+            "board": [
+                "根（土里）· 茎（立着）· 叶（在茎上）· 花（在叶边）· 果（在花后面）",
+                "卷须 = 会绕竿子的小手",
+            ],
+            "materials": ["记录纸", "铅笔", "蜡笔", "放大镜", "竹竿", "麻绳（教师剪好）"],
+            "safety": "只在田埂与畦面走，不踩畦埂；竹竿尖端朝下插，不举高；"
+                      "麻绳由教师剪，不绕颈、不甩绳；摸茎上的小刺要轻。",
+        },
+        "1": {
+            "title": "一株黄瓜上有哪五样东西",
+            "kp": ["SCI-3-4-01"],
+            "obj_limit": 1,
+            "phases": [
+                {"name": "导入·整株端上来",
+                 "place": "classroom", "minutes": 5,
+                 "activity": "教师端一株连根带土的黄瓜放在桌上，先不说名称，请学生指「你认识哪些部分」",
+                 "teacher": "把学生说的词照原话写在黑板左边：胡子、小棍、黄花花",
+                 "student": "指一指、说一说，能说几个说几个"},
+                {"name": "基地活动·在真的黄瓜上找",
+                 "place": "field", "minutes": 18,
+                 "activity": "每组认领 1 株，从上往下找：叶、花、果、茎，最后扒开土看根",
+                 "teacher": "示范轻摸茎上的小刺；提醒根不要拔出来，只扒开一侧的土看",
+                 "student": "每找到一样就在记录纸上打一个勾，并写下它长在哪儿"},
+                {"name": "整理·贴上名称",
+                 "place": "classroom", "minutes": 10,
+                 "activity": "把五样东西画在记录纸的植株图上，贴上名称卡",
+                 "teacher": "只纠位置不纠画法：果长在花的后面（花谢的地方）",
+                 "student": "贴完名称，同桌互相指一遍"},
+                {"name": "归纳·一句话说清位置",
+                 "place": "classroom", "minutes": 7,
+                 "activity": "补成一句话「根在＿＿，茎在＿＿，叶长在＿＿，花在＿＿，果在＿＿」",
+                 "teacher": "板书五个位置；把「卷须算不算叶子」留在黑板右下角",
+                 "student": "说一句完整的话，猜一猜卷须是什么"},
+            ],
+            "key_points": ["五个部分的名称", "五个部分各长在哪儿"],
+            "difficult_points": ["把卷须当成叶子", "以为果长在根上（土里）"],
+            "materials": ["每组 1 株黄瓜（不拔出根）", "记录纸", "名称卡", "放大镜"],
+            "safety": "只扒开一侧的土看根，不拔株；摸茎要轻，小刺会扎手。",
+            "board": ["根·茎·叶·花·果", "果长在花谢的位置"],
+        },
+        "2": {
+            "title": "卷须：它自己找竿子",
+            "kp": ["SCI-3-4-04"],
+            "obj_limit": 1,
+            "phases": [
+                {"name": "导入·一张绕住竿子的照片",
+                 "place": "classroom", "minutes": 5,
+                 "activity": "看卷须绕竹竿的特写照片，猜「它为什么绕上去」",
+                 "teacher": "不判对错，把猜想记在黑板右下角，下课前回来对",
+                 "student": "说一个猜想：怕倒、想往上爬、找东西抓"},
+                {"name": "基地活动·数 5 根卷须",
+                 "place": "field", "minutes": 16,
+                 "activity": "每组找 5 根卷须：看它绕住了什么、绕了几圈、有没有空着没绕的",
+                 "teacher": "提醒卷须很嫩，只用眼睛看、不揪；空绕的也记下来，那是最有意思的一根",
+                 "student": "填表：绕住什么 / 绕几圈 / 有没有空绕"},
+                {"name": "整理·把圈画下来",
+                 "place": "classroom", "minutes": 12,
+                 "activity": "把一根卷须绕竿的样子画下来，用箭头标出它往上绕的方向",
+                 "teacher": "用手比一比顺时针与逆时针；不要求统一方向，真实记下就行",
+                 "student": "画一根卷须，标箭头，写清绕了几圈"},
+                {"name": "归纳·回到猜想",
+                 "place": "classroom", "minutes": 7,
+                 "activity": "对照黑板上的猜想：哪一条和你看到的一样，哪一条不一样",
+                 "teacher": "只说到「碰到竿子就绕上去」，不讲为什么（那是七年级的内容）",
+                 "student": "改一改自己的猜想，说一句「我看到的是＿＿」"},
+            ],
+            "key_points": ["卷须长在茎上、又细又卷", "碰到竿子会绕上去", "空绕的卷须也存在"],
+            "difficult_points": ["以为卷须是叶子", "以为卷须一出生就绕着竿"],
+            "materials": ["放大镜", "记录表", "铅笔"],
+            "safety": "只用眼睛看，不揪卷须；蹲下看时注意身后有人。",
+            "board": ["卷须：碰到竿子 → 绕上去", "空绕的也算一种答案"],
+        },
+        "3": {
+            "title": "插一根竿，连记三天",
+            "kp": ["LAB-3-4-01", "SCI-3-4-03"],
+            "obj_limit": 2,
+            "phases": [
+                {"name": "导入·怎么才记得住",
+                 "place": "classroom", "minutes": 5,
+                 "activity": "看两张不同日期的照片，问「不拍照的话，怎么才记得住它变了」",
+                 "teacher": "引出记录表：要记什么、记在哪一列",
+                 "student": "说出要记的：多高了、卷须绕几圈了"},
+                {"name": "基地操作·插竿与拴绳",
+                 "place": "field", "minutes": 18,
+                 "activity": "每组插 1 根竹竿（离茎 10 cm），用麻绳在竿上系一个活结，把茎轻轻靠上去",
+                 "teacher": "示范插竿：尖端朝下、插到不晃；绳由教师剪好发放，学生只系不解",
+                 "student": "两人合作：一人扶竿一人系绳，系完摇一摇竿，不晃才算好"},
+                {"name": "整理·画好记录表",
+                 "place": "classroom", "minutes": 12,
+                 "activity": "画三列记录表：日期 / 茎高到哪一节 / 卷须绕几圈，填上今天这一行",
+                 "teacher": "示范用符号：○ 表示还没绕，●● 表示绕两圈",
+                 "student": "画表、填第一行，写上三天后要记的日期"},
+                {"name": "约定·三天后再来",
+                 "place": "classroom", "minutes": 5,
+                 "activity": "全班对表：三天后同一时间在同一株上再记一次",
+                 "teacher": "把日期写在黑板角上；提醒中间不要动竿、不要揪卷须",
+                 "student": "在记录表上写下下次的日期"},
+            ],
+            "key_points": ["竹竿插在离茎 10 cm 处，插到不晃", "用符号记录，比写字快", "三天同一时间再记"],
+            "difficult_points": ["竿插得离茎太近，伤到根", "记录表列数不够，三天后没地方写"],
+            "materials": ["竹竿（每组 1 根）", "麻绳（教师剪成 30 cm）", "记录纸", "蜡笔"],
+            "safety": "竹竿尖端朝下插，不举高、不对人；麻绳不绕颈；系绳时手指离活结远一点。",
+            "board": ["插竿：离茎 10 cm，插到不晃", "记录三列：日期 / 高到哪 / 绕几圈"],
+        },
+    },
+    "period_objectives": {
+        "1": {"kp_codes": ["SCI-3-4-01"], "note": "只要求指认与说位置，不要求说作用"},
+        "2": {"kp_codes": ["SCI-3-4-04"], "note": "只观察「碰到就绕」，机制留给 7-9"},
+        "3": {"kp_codes": ["LAB-3-4-01", "SCI-3-4-03"],
+              "note": "插竿与记录同课：竿插好了才有东西可记"},
+    },
+    "task_cards": [
+        {
+            "seq": 1,
+            "title": "认五样：根茎叶花果",
+            "kp_codes": ["SCI-3-4-01"],
+            "minutes": 25,
+            "materials": ["记录纸", "名称卡", "放大镜"],
+            "safety_note": "只扒开一侧的土看根，不拔株；摸茎要轻",
+            "done_criteria": "五样全部找到并贴上名称卡，位置指对（果在花谢处）",
+            "steps": [
+                "从上往下看：先找叶，再找花和果",
+                "顺茎往下摸，摸到小刺就说明这是茎",
+                "扒开一侧的土，看白色的根",
+                "把五张名称卡贴到记录纸的植株图上",
+                "同桌互相指一遍，指错就换回来",
+            ],
+            "record_hint": "植株图画大一点，五样都留出贴卡片的位置",
+            "tier": "base",
+        },
+        {
+            "seq": 2,
+            "title": "数卷须：绕住了什么",
+            "kp_codes": ["SCI-3-4-04"],
+            "minutes": 25,
+            "materials": ["记录表", "铅笔", "放大镜"],
+            "safety_note": "只用眼睛看，不揪卷须；蹲下时注意身后有人",
+            "done_criteria": "数满 5 根卷须，每根都记下绕住什么、绕几圈；空绕的单独标出",
+            "steps": [
+                "在茎上找又细又卷的那根，就是卷须",
+                "看它绕住了竹竿、绳还是另一根卷须",
+                "数圈数：一圈一圈数，不估",
+                "画一根卷须的样子，用箭头标方向",
+                "空着没绕的那根，在备注里写「空绕」",
+            ],
+            "record_hint": "三列：绕住什么 / 圈数 / 备注；圈数用画圈代替写数字也行",
+            "tier": "base",
+        },
+        {
+            "seq": 3,
+            "title": "插一根竿，系一个活结",
+            "kp_codes": ["LAB-3-4-01"],
+            "minutes": 30,
+            "materials": ["竹竿（每组 1 根）", "麻绳（教师剪成 30 cm）"],
+            "safety_note": "竹竿尖端朝下插，不举高、不对人；麻绳不绕颈；绳由教师剪",
+            "done_criteria": "竿插在离茎 10 cm 处、摇一摇不晃；活结系好，茎能靠上去不掉",
+            "steps": [
+                "量一量：竿离茎大约一拃（10 cm）",
+                "尖端朝下，双手扶着往下插，插到不晃",
+                "拿教师发的麻绳，在竿上系一个活结",
+                "把茎轻轻靠到竿边，绳绕一圈，不勒紧",
+                "摇一摇竿，晃就再插深一点",
+            ],
+            "record_hint": "在记录纸上画竿与茎的位置，标上 10 cm",
+            "tier": "base",
+        },
+        {
+            "seq": 4,
+            "title": "连记三天：茎长到哪、卷须绕几圈",
+            "kp_codes": ["SCI-3-4-03"],
+            "minutes": 20,
+            "materials": ["记录表", "蜡笔"],
+            "safety_note": "不踩畦埂；不揪卷须、不动竹竿",
+            "done_criteria": "三天各记一行，共三行；每行都有日期、茎高到哪一节、卷须圈数",
+            "steps": [
+                "第一天：记下日期，数茎长到第几节",
+                "数这株上的卷须绕了几圈，用符号记",
+                "第二、三天同一时间再来，重复上面两步",
+                "三天记完，比一比哪一天长得最多",
+            ],
+            "record_hint": "三行表：日期 / 高到第几节 / 绕几圈（用 ○ ● 表示）",
+            "tier": "base",
+        },
+    ],
+}
+
+
+# ----------------------------------------------------------------------
+# 7-9 学段草案
+# ----------------------------------------------------------------------
+# 7-9 进机制：向触性、导管与筛管、源库、方差。目标 5 条 / 4 课时（上限是课时 +1）。
+# `BIO-7-9-04`（茎的向性与支撑结构）同样是候选知识点、条目号为空，
+# 向触性这条目标因此被闸拦下——这是本轮最实的一处阻塞，不绕开。
+_DRAFT_79 = {
+    "card": {
+        "band": "7-9",
+        "main_subject": "biology",
+        "aux_subjects": ["math", "chinese"],
+        "periods": 4,
+        "curriculum_refs": ["3.2.3", "跨学科/物质与能量",
+                            "统计与概率/方差", "写作/说明性文章"],
+        "objectives": [
+            {"verb": "解释",
+             "content": "卷须接触支架后，接触侧细胞伸长变慢、对侧变快，所以卷须弯向支架缠绕",
+             "kp_code": "BIO-7-9-04"},
+            {"verb": "说明",
+             "content": "绑蔓过紧会压扁导管与筛管，水和有机物运不动，上部叶片与幼瓜先受影响",
+             "kp_code": "BIO-7-9-02"},
+            {"verb": "分析",
+             "content": "搭架后受光面积变大、源到库的运输距离变化，对单株产量意味着什么",
+             "kp_code": "CROSS-7-9-01"},
+            {"verb": "计算并比较",
+             "content": "两组株高的平均数与方差，用离散程度判断长势是否整齐",
+             "kp_code": "MAT-7-9-01"},
+            {"verb": "撰写",
+             "content": "一份含原始数据、图表与结论的搭架对照观察报告",
+             "kp_code": "CHN-7-9-01"},
+        ],
+        "key_points": [
+            "向触性：接触侧伸长受抑、对侧伸长，卷须因此缠绕",
+            "导管运水和无机盐（向上），筛管运有机物（上下双向）",
+            "勒紧 = 压扁输导组织，先伤幼瓜与上部叶",
+            "源（叶）—库（瓜）关系：受光变好，源变强",
+            "方差衡量长势整齐度，平均数只说明高低",
+        ],
+        "difficult_points": [
+            "把卷须缠绕说成「有意识地去抓」",
+            "以为绑得越紧越稳，看不出勒痕是伤害",
+            "只用平均数比较两块地，忽略离散程度",
+        ],
+        "field_activity": "标记卷须 10 分钟内弯曲角度；红墨水染茎看导管；8 字扣与勒紧对照观察 3 天；摘叶与留叶对比测单株产量；两组株高求平均与方差",
+        "assessment_note": "观察报告 1 份（含方差计算与图表）+ 卷须弯曲记录表 1 份 + 绑蔓操作过关",
+    },
+    "period_design": {
+        "_defaults": {
+            "board": [
+                "向触性：接触侧伸长↓、对侧伸长↑ → 卷须缠绕",
+                "导管（水、无机盐，向上）／筛管（有机物，双向）",
+                "勒紧 = 压扁输导组织 → 上部叶与幼瓜先黄",
+            ],
+            "materials": ["刻度尺", "量角器", "记号笔", "红墨水", "刀片（教师用）",
+                          "显微镜", "载玻片", "方格纸"],
+            "safety": "刀片只由教师使用，学生不碰；红墨水不入口、不甩；"
+                      "显微镜搬运双手托底；田间操作沿田埂走，不跨畦沟。",
+        },
+        "1": {
+            "title": "卷须为什么会绕",
+            "kp": ["BIO-7-9-04"],
+            "obj_limit": 1,
+            "phases": [
+                {"name": "导入·先看现象再解释",
+                 "place": "classroom", "minutes": 6,
+                 "activity": "看一段卷须 30 秒内绕上竹竿的延时视频，先描述看到的顺序",
+                 "teacher": "只让学生描述「先碰到、再弯、再绕」，不急着给名词",
+                 "student": "按顺序说出三步"},
+                {"name": "基地观察·标记与计时",
+                 "place": "field", "minutes": 18,
+                 "activity": "选 5 根刚碰到竹竿的卷须，用记号笔在接触点做标记，每 2 分钟记一次弯曲角度",
+                 "teacher": "示范用量角器贴着卷须量；提醒不硬掰，等它自己弯",
+                 "student": "填表：时间 / 角度 / 弯向哪一侧"},
+                {"name": "分析·哪一侧长得快",
+                 "place": "classroom", "minutes": 12,
+                 "activity": "把角度数据画成折线，讨论「弯的一侧是伸长快还是慢」",
+                 "teacher": "追问：如果两侧一样快，会弯吗？引出接触侧伸长受抑",
+                 "student": "画折线，写一句「弯向＿＿侧，说明＿＿侧伸长慢」"},
+                {"name": "归纳·给机制一个名字",
+                 "place": "classroom", "minutes": 4,
+                 "activity": "给出术语「向触性」，与向光性对比",
+                 "teacher": "板书定义；强调这是反应，不是「有意识去抓」",
+                 "student": "用自己的话复述一遍，纠正「它想抓住」的说法"},
+            ],
+            "key_points": ["接触侧伸长慢、对侧快", "向触性 ≠ 有意识", "用角度数据说话"],
+            "difficult_points": ["凭感觉说「它抓住竿子」，讲不出细胞层面的差异"],
+            "materials": ["量角器", "记号笔", "记录表", "秒表"],
+            "safety": "不硬掰卷须；蹲下操作注意身后；工具用完归还。",
+            "board": ["接触 → 接触侧伸长↓ → 弯向支架", "向触性（thigmotropism）"],
+        },
+        "2": {
+            "title": "勒紧一圈会怎样：导管与筛管",
+            "kp": ["BIO-7-9-02"],
+            "obj_limit": 1,
+            "phases": [
+                {"name": "导入·两道勒痕",
+                 "place": "classroom", "minutes": 6,
+                 "activity": "看两张照片：一处 8 字扣、一处勒出深印，问「哪一处上面先黄」",
+                 "teacher": "把学生判断写在黑板上，作为待验证的预测",
+                 "student": "做出预测并说理由"},
+                {"name": "实验·红墨水染茎",
+                 "place": "classroom", "minutes": 18,
+                 "activity": "教师把带叶的黄瓜茎下端插入红墨水 20 分钟，学生横切、纵切，用放大镜与显微镜找染红的位置",
+                 "teacher": "刀片由教师切；示范横切要薄；提示红色在木质部（导管）",
+                 "student": "画横切面，标出染红的圈在哪一层"},
+                {"name": "基地验证·松紧对照",
+                 "place": "field", "minutes": 10,
+                 "activity": "同一株上两处：一处 8 字扣、一处故意勒紧（课后观察 3 天）",
+                 "teacher": "说明这是短时对照，3 天后必须松绑；不在主茎上做",
+                 "student": "挂两个牌，记下位置与日期"},
+                {"name": "归纳·把机制说圆",
+                 "place": "classroom", "minutes": 6,
+                 "activity": "用「导管／筛管／压扁／运不动」四个词连成一句因果链",
+                 "teacher": "补一句：先黄的是上部叶与幼瓜，因为它们在运输的末端",
+                 "student": "写出一条完整因果链"},
+            ],
+            "key_points": ["导管在木质部、运水和无机盐", "筛管在韧皮部、运有机物", "勒紧压扁输导组织"],
+            "difficult_points": ["把导管与筛管的位置记反", "以为勒紧只是「不好看」"],
+            "materials": ["红墨水", "刀片（教师用）", "显微镜", "载玻片", "放大镜"],
+            "safety": "刀片只由教师使用；红墨水不入口、不甩；显微镜双手托底搬运。",
+            "board": ["木质部 → 导管 → 水与无机盐（向上）", "韧皮部 → 筛管 → 有机物（双向）"],
+        },
+        "3": {
+            "title": "搭架、受光与源库",
+            "kp": ["CROSS-7-9-01"],
+            "obj_limit": 1,
+            "phases": [
+                {"name": "导入·两株的叶片",
+                 "place": "field", "minutes": 8,
+                 "activity": "在上架与趴地两株上各取 3 片同位叶，比较叶面积与受光姿态",
+                 "teacher": "提醒摘叶要挑老叶、每株不超过 2 片；量叶长宽算面积",
+                 "student": "记下 6 片叶的长与宽，算出近似面积"},
+                {"name": "分析·源与库",
+                 "place": "classroom", "minutes": 14,
+                 "activity": "画一张「叶（源）→ 茎 → 瓜（库）」的运输示意图，标出搭架改变了哪一段",
+                 "teacher": "追问：叶子被遮住一半，源变强还是变弱？瓜多了，库会不会不够？",
+                 "student": "补全示意图，写出两处变化"},
+                {"name": "定量·摘叶对照",
+                 "place": "field", "minutes": 12,
+                 "activity": "设 3 组：不摘叶、摘 1/3 老叶、摘 2/3 老叶，各 2 株，记坐瓜数与单瓜重",
+                 "teacher": "强调只摘老叶、保留功能叶；一组只改一个量",
+                 "student": "挂牌、记录初始坐瓜数"},
+                {"name": "归纳·产量怎么来的",
+                 "place": "classroom", "minutes": 6,
+                 "activity": "把「受光→源强→运输→库」写成一条链，讨论搭架在哪一环起作用",
+                 "teacher": "点明：搭架不是直接让瓜变大，是让源变强、病害变少",
+                 "student": "写一句结论，指出证据是哪几个数"},
+            ],
+            "key_points": ["源是叶、库是瓜", "搭架改善受光，源变强", "摘叶过度会削弱源"],
+            "difficult_points": ["以为「搭架 = 直接增产」，说不出中间环节"],
+            "materials": ["刻度尺", "记录表", "挂牌"],
+            "safety": "只摘老叶、每株不超过 2 片；不跨畦沟；挂牌不系在生长点。",
+            "board": ["源（叶）→ 运输 → 库（瓜）", "搭架改的是「源」这一端"],
+        },
+        "4": {
+            "title": "方差与观察报告",
+            "kp": ["MAT-7-9-01", "CHN-7-9-01"],
+            "obj_limit": 2,
+            "phases": [
+                {"name": "导入·两块地谁更整齐",
+                 "place": "classroom", "minutes": 8,
+                 "activity": "给两组株高数据（平均数相同、离散不同），问「哪块地长势更整齐」",
+                 "teacher": "先让学生凭感觉判断，再引出需要一个数来量「散不散」",
+                 "student": "说出判断与理由"},
+                {"name": "计算·平均数与方差",
+                 "place": "classroom", "minutes": 14,
+                 "activity": "用自己组的数据算平均数与方差，两组对比",
+                 "teacher": "示范一遍离差平方和的算法；强调方差单位是 cm²，不好直接说「差几厘米」",
+                 "student": "算出两个方差，填进对比表"},
+                {"name": "写作·报告的骨架",
+                 "place": "classroom", "minutes": 12,
+                 "activity": "按「问题—方法—数据—结论—误差」五段搭骨架，先写小标题与图表位置",
+                 "teacher": "发一份写坏的报告（只有结论、没有数据）；让学生指出缺什么",
+                 "student": "搭好五段骨架，把图表贴到指定位置"},
+                {"name": "互评·交换挑错",
+                 "place": "classroom", "minutes": 6,
+                 "activity": "两人交换骨架，按「结论有没有数据支撑」互评一条",
+                 "teacher": "收集典型问题投影：结论写了「明显增产」却无数字",
+                 "student": "写一条互评意见，回去补数据"},
+            ],
+            "key_points": ["方差衡量离散程度", "结论必须有数据支撑", "报告五段：问题—方法—数据—结论—误差"],
+            "difficult_points": ["平均数相同就断定「一样好」", "结论写成感受而不是数据"],
+            "materials": ["计算器", "方格纸", "报告纸"],
+            "safety": "计算器不抛掷；报告纸与田间记录分开保管，避免沾水。",
+            "board": ["方差 = 离差平方的平均（cm²）", "报告五段：问题·方法·数据·结论·误差"],
+        },
+    },
+    "period_objectives": {
+        "1": {"kp_codes": ["BIO-7-9-04"], "note": "机制课：先有角度数据，再给术语"},
+        "2": {"kp_codes": ["BIO-7-9-02"], "note": "从勒痕到输导组织，落到绑蔓的操作规范"},
+        "3": {"kp_codes": ["CROSS-7-9-01"], "note": "源库关系：搭架不直接增产，改的是源"},
+        "4": {"kp_codes": ["MAT-7-9-01", "CHN-7-9-01"],
+              "note": "方差与报告同课：算出来的数就是报告里要用的证据"},
+    },
+    "task_cards": [
+        {
+            "seq": 1,
+            "title": "卷须弯曲计时：10 分钟 5 个角度",
+            "kp_codes": ["BIO-7-9-04"],
+            "minutes": 35,
+            "materials": ["量角器", "记号笔", "记录表", "秒表"],
+            "safety_note": "不硬掰卷须；蹲下操作注意身后；工具用完归还",
+            "done_criteria": "5 根卷须各记 5 个时间点的角度，折线画出来能看出弯向哪一侧",
+            "steps": [
+                "选 5 根刚碰到竹竿的卷须，在接触点做记号",
+                "每 2 分钟量一次卷须与竿的夹角",
+                "记下弯的方向（顺时针 / 逆时针）",
+                "把 5 组数据画成折线",
+                "写一句：弯向哪一侧、说明哪一侧伸长慢",
+            ],
+            "record_hint": "横轴时间 0—10 分钟，纵轴角度 0—90°；5 根用 5 种颜色",
+            "tier": "base",
+        },
+        {
+            "seq": 2,
+            "title": "红墨水染茎：找到导管",
+            "kp_codes": ["BIO-7-9-02"],
+            "minutes": 35,
+            "materials": ["红墨水", "刀片（教师用）", "显微镜", "载玻片", "放大镜"],
+            "safety_note": "刀片只由教师使用，学生不碰；红墨水不入口、不甩",
+            "done_criteria": "横切面图上标出染红那一圈的层位，并能说出它运什么",
+            "steps": [
+                "把带叶茎下端插入红墨水 20 分钟",
+                "教师切薄片，学生取片放到载玻片上",
+                "先放大镜看，再显微镜看，找染红的管",
+                "画横切面：外层、染红的一圈、中心",
+                "标注：染红的一圈是木质部里的导管",
+            ],
+            "record_hint": "画三个同心区域，用红色铅笔涂染红的那一圈",
+            "tier": "base",
+        },
+        {
+            "seq": 3,
+            "title": "松紧对照：8 字扣 vs 勒紧",
+            "kp_codes": ["BIO-7-9-02"],
+            "minutes": 30,
+            "materials": ["麻绳（教师剪好）", "挂牌", "刻度尺"],
+            "safety_note": "勒紧只做在侧枝上，3 天后必须松绑；不在主茎做",
+            "done_criteria": "两处各挂一牌，记下位置、日期与初始茎粗；3 天后能量出差异",
+            "steps": [
+                "在同一株上选两处高度相近的侧枝",
+                "一处 8 字扣（能塞进一指），一处系紧",
+                "各挂一牌写明「松 / 紧」与日期",
+                "量两处茎粗作为初始值",
+                "3 天后复测，记录叶片颜色与茎粗变化",
+            ],
+            "record_hint": "表：位置 / 处理 / 初始茎粗 / 3 天后茎粗 / 叶片颜色",
+            "tier": "base",
+        },
+        {
+            "seq": 4,
+            "title": "源库对照与方差：一份能被人挑错的报告",
+            "kp_codes": ["CROSS-7-9-01", "MAT-7-9-01", "CHN-7-9-01"],
+            "minutes": 40,
+            "materials": ["计算器", "方格纸", "报告纸", "挂牌"],
+            "safety_note": "只摘老叶、每株不超过 2 片；不跨畦沟；挂牌不系在生长点",
+            "done_criteria": "三组各 2 株的数据齐全；两个方差算对；报告五段齐全且结论有数字",
+            "steps": [
+                "设三组：不摘叶、摘 1/3 老叶、摘 2/3 老叶",
+                "每组 2 株挂牌，记初始坐瓜数与单瓜重",
+                "一周后复测，算各组平均数与方差",
+                "画一张柱形图对比三组单瓜重，图注写清样本数",
+                "按五段写报告，结论里必须出现具体数字",
+                "与邻组交换，按「结论有无数据支撑」互评一条",
+            ],
+            "record_hint": "方差保留两位小数；样本只有 2 株，报告里要写明「样本小，结论仅供参考」",
+            "tier": "challenge",
+        },
+    ],
+}
+
+
+# ----------------------------------------------------------------------
 # 组装与校验
 # ----------------------------------------------------------------------
+_DRAFTS = {"3-4": _DRAFT_34, "5-6": _DRAFT_56, "7-9": _DRAFT_79}
+
+
+def _draft(band: str, draft: dict = None) -> dict:
+    if draft is not None:
+        return draft
+    if band not in _DRAFTS:
+        raise SystemExit(f"没有 {band} 的草案；现有 {sorted(_DRAFTS)}")
+    return _DRAFTS[band]
 def _tomato() -> dict:
     return ft._load(TOM)
 
@@ -330,7 +841,7 @@ def build_doc(band: str = "5-6", draft: dict = None) -> dict:
     不会因为「另外两个学段是空的」把本学段的问题淹掉。
     """
     src = _tomato()
-    d = draft or _DRAFT_56
+    d = _draft(band, draft)
     doc = {
         "meta": {"version": "v0.5-fill", "content_status": "filled",
                  "filled_by": "", "filled_at": "",
@@ -382,12 +893,29 @@ def check_band(band: str = "5-6", draft: dict = None,
     mine, other = _split(raw, band)
     infos = []
 
-    d = draft or _DRAFT_56
+    # 「引用的知识点还没标课标条目号」不是内容写错，是等人补 kp 表。
+    # 混在硬拦里会让人以为草案要重写；单列出来，指向那一个动作。
+    blocked = [p for p in mine if "尚未标注课标条目号" in p]
+    mine = [p for p in mine if "尚未标注课标条目号" not in p]
+
+    d = _draft(band, draft)
     # 语境闸：黄瓜的学段草案里出现番茄，说明是从番茄那份直接改的，容易留下串味
     blob = json.dumps(d, ensure_ascii=False)
     for word in ("番茄", "子房发育成果实（番茄）"):
         if word in blob:
             infos.append(f"草案里出现「{word}」，黄瓜学段不该有这处语境")
+
+    # 课标条目号的两种欠账：空的（阻塞）与非数字的（领域名，要换真条目号）
+    ref_blank, ref_soft = [], []
+    for k in [o.get("kp_code") for o in (d.get("card") or {}).get("objectives") or []]:
+        row = kp.get(k) or {}
+        ref = str(row.get("curriculum_ref") or "")
+        if not ref:
+            ref_blank.append(f"{k}（{row.get('name','')}）")
+        elif not __import__("re").match(r"^\d+(\.\d+)*$", ref):
+            ref_soft.append(f"{k}（{row.get('name','')}）→ 现填「{ref}」")
+    ref_blank = list(dict.fromkeys(ref_blank))
+    ref_soft = list(dict.fromkeys(ref_soft))
 
     # 课时分钟核对：一课时 40 分钟，多了就是压堂
     pd = d.get("period_design") or {}
@@ -410,6 +938,7 @@ def check_band(band: str = "5-6", draft: dict = None,
 
     return {"band": band, "problems": mine, "other": other,
             "infos": infos, "short": short, "kps": used,
+            "blocked": blocked, "ref_blank": ref_blank, "ref_soft": ref_soft,
             "coverage": {k: cov.get(k, 0) for k in used}}
 
 
@@ -441,10 +970,11 @@ def merge_into_fill(band: str = "5-6", force: bool = False) -> tuple:
     with io.open(bak, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
 
-    doc["cards"][i] = copy.deepcopy(_DRAFT_56["card"])
-    doc["period_design"][band] = copy.deepcopy(_DRAFT_56["period_design"])
-    doc["period_objectives"][band] = copy.deepcopy(_DRAFT_56["period_objectives"])
-    doc["task_cards"][band] = copy.deepcopy(_DRAFT_56["task_cards"])
+    d = _draft(band)
+    doc["cards"][i] = copy.deepcopy(d["card"])
+    doc["period_design"][band] = copy.deepcopy(d["period_design"])
+    doc["period_objectives"][band] = copy.deepcopy(d["period_objectives"])
+    doc["task_cards"][band] = copy.deepcopy(d["task_cards"])
     doc["meta"]["note"] = (f"{band} 学段为系统起草的草案，未经教研组审读；"
                            "另两学段仍空。双签位空着，不代签。")
     with io.open(FILL, "w", encoding="utf-8", newline="\n") as f:
@@ -455,7 +985,7 @@ def merge_into_fill(band: str = "5-6", force: bool = False) -> tuple:
 
 def dump_draft(band: str = "5-6") -> str:
     """把草案写成独立文件，供教研组逐条改定。"""
-    d = _DRAFT_56
+    d = _draft(band)
     doc = {
         "meta": {
             "version": "v0.5-band-draft",
@@ -483,7 +1013,7 @@ def dump_draft(band: str = "5-6") -> str:
 
 def sheet(band: str = "5-6") -> str:
     """出审读单：每个字段一行，右边留「教研组改定」，末尾留双签位。"""
-    d = _DRAFT_56
+    d = _draft(band)
     L = [f"# {CODE} {band} 学段内容草案（待审读）", "",
          "> 系统起草，未代签。左边是草案，右边留空给教研组改。",
          "> 改完把结论填回 `topic_fill.json`，再走 `fill_topic.py --apply`。", "",
@@ -533,12 +1063,26 @@ def sheet(band: str = "5-6") -> str:
         L.append(f"- 记录提示：{t['record_hint']}")
         L.append("")
 
-    L += ["## 四、教研组改定记录", "",
-          "| 必改项 | 说明 | 改定后 |", "|---|---|---|",
-          "| 课标条目号 | 「统计与概率/数据的表示」不是条目号，要换成真实条目号 |  |",
-          "| 课时数 | 4 课时是否与校历对得上 |  |",
-          "| 任务卡 4 | 拓展层（challenge），是否留给学有余力的小组 |  |",
-          "", "两位审核人（不同真名）：", "",
+    r = check_band(band, d)
+    L += ["## 四、教研组改定记录", "", "| 必改项 | 说明 | 改定后 |", "|---|---|---|"]
+    for k in r["ref_blank"]:
+        L.append(f"| 补课标条目号 | {k} 的 curriculum_ref 还是空的，"
+                 "目标卡引用了它，闸会拦下 |  |")
+    for k in r["ref_soft"]:
+        L.append(f"| 换真条目号 | {k} |  |")
+    periods = (d.get("card") or {}).get("periods")
+    L.append(f"| 课时数 | {periods} 课时是否与校历、基地那一周的花期对得上 |  |")
+    last = [t for t in d["task_cards"] if t.get("tier") == "challenge"]
+    if last:
+        L.append(f"| 任务卡 {last[-1]['seq']} | 拓展层（challenge），"
+                 "是否只发给学有余力的小组 |  |")
+    else:
+        tail = d["task_cards"][-1]
+        L.append(f"| 任务卡 {tail['seq']} | 第 4 张是加练项（{tail['title']}），"
+                 "是否作为课后作业 |  |")
+    unsafe = "田间/农具几条" if band == "3-4" else "田间/刀片/红墨水/显微镜几条"
+    L.append(f"| 安全提示 | {unsafe}是否与本校实际相符 |  |")
+    L += ["", "两位审核人（不同真名）：", "",
           "1. ＿＿＿＿＿＿　日期：＿＿＿＿＿＿", "2. ＿＿＿＿＿＿　日期：＿＿＿＿＿＿", ""]
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"{band}_审读单.md")
@@ -557,7 +1101,7 @@ def selftest() -> int:
         checks.append((name, bool(ok), str(detail)))
 
     def clone():
-        return copy.deepcopy(_DRAFT_56)
+        return copy.deepcopy(_DRAFTS["5-6"])
 
     r = check_band("5-6")
     chk("草案 5-6 过学段闸", not r["problems"], r["problems"][:3])
@@ -686,17 +1230,60 @@ def selftest() -> int:
         len(r["problems"]) == 0 and len(r16["problems"]) > len(r["problems"]),
         (len(r["problems"]), len(r16["problems"])))
 
+    # 17b. 3-4：内容齐、只差一个课标条目号
+    r34 = check_band("3-4")
+    chk("3-4 草案硬拦 0 条", not r34["problems"], r34["problems"][:3])
+    chk("3-4 只挂 1 个待补条目号", len(r34["ref_blank"]) == 1, r34["ref_blank"])
+    chk("3-4 的条目号欠账不混进硬拦", not any("尚未标注" in p for p in r34["problems"]),
+        r34["problems"][:2])
+    chk("3-4 题量全够", not r34["short"], r34["short"])
+    chk("3-4 不讲机制（不出现向触性/导管）",
+        "向触性" not in json.dumps(_DRAFTS["3-4"], ensure_ascii=False)
+        and "导管" not in json.dumps(_DRAFTS["3-4"], ensure_ascii=False))
+
+    # 17c. 7-9：进机制，同样只差一个条目号
+    r79 = check_band("7-9")
+    chk("7-9 草案硬拦 0 条", not r79["problems"], r79["problems"][:3])
+    chk("7-9 只挂 1 个待补条目号", len(r79["ref_blank"]) == 1, r79["ref_blank"])
+    chk("7-9 题量全够", not r79["short"], r79["short"])
+    chk("7-9 讲了向触性机制",
+        "向触性" in json.dumps(_DRAFTS["7-9"], ensure_ascii=False))
+
+    # 17d. 学段之间不能串：3-4 草案塞一条 7-9 的目标
+    d34 = copy.deepcopy(_DRAFTS["3-4"])
+    d34["card"]["objectives"][1]["kp_code"] = "BIO-7-9-04"
+    chk("3-4 挂 7-9 知识点被抓",
+        any("BIO-7-9-04" in p for p in check_band("3-4", d34)["problems"]),
+        check_band("3-4", d34)["problems"][:2])
+
+    # 17e. 7-9 五条目标压到 3 课时 → 承接太多
+    d79 = copy.deepcopy(_DRAFTS["7-9"])
+    d79["card"]["periods"] = 3
+    chk("7-9 目标 5 条压 3 课时被抓",
+        any("单课时承接太多" in p for p in check_band("7-9", d79)["problems"]),
+        check_band("7-9", d79)["problems"][:2])
+
+    # 17f. 7-9 课时挂目标卡外的知识点
+    d79b = copy.deepcopy(_DRAFTS["7-9"])
+    d79b["period_design"]["1"]["kp"] = ["BIO-7-9-03"]
+    chk("7-9 课时挂卡外 kp 被抓",
+        any("BIO-7-9-03" in p for p in check_band("7-9", d79b)["problems"]),
+        check_band("7-9", d79b)["problems"][:2])
+
     # 18. 落盘的那份（topic_fill.json 的 5-6 段）本身也要过闸：
     #     仓库里存着的内容，每次 CI 都得重新量一遍。
     if os.path.exists(FILL):
         live = ft._load(FILL)
-        live56 = {"card": [c for c in live["cards"] if c["band"] == "5-6"][0],
-                  "period_design": live["period_design"]["5-6"],
-                  "period_objectives": live["period_objectives"]["5-6"],
-                  "task_cards": live["task_cards"]["5-6"]}
-        r18 = check_band("5-6", live56)
-        chk("落盘的 5-6 段过学段闸", not r18["problems"], r18["problems"][:3])
-        chk("落盘的 5-6 段无题量缺口", not r18["short"], r18["short"])
+        for b in BANDS:
+            sl = {"card": [c for c in live["cards"] if c["band"] == b][0],
+                  "period_design": live["period_design"][b],
+                  "period_objectives": live["period_objectives"][b],
+                  "task_cards": live["task_cards"][b]}
+            rl = check_band(b, sl)
+            chk(f"落盘的 {b} 段过学段闸", not rl["problems"], rl["problems"][:3])
+            chk(f"落盘的 {b} 段无题量缺口", not rl["short"], rl["short"])
+        chk("落盘的正本未代签", (live.get("topic") or {}).get("reviewed_by") == [],
+            (live.get("topic") or {}).get("reviewed_by"))
 
     bad = [c for c in checks if not c[1]]
     for name, ok, detail in checks:
@@ -720,6 +1307,16 @@ def _report(r: dict) -> None:
             print("  -", p)
     else:
         print("\n硬拦：0 条")
+    if r["blocked"]:
+        print(f"\n待人工补课标条目号（{len(r['blocked'])} 条，内容不用改）：")
+        for p in r["blocked"]:
+            print("  -", p)
+        for k in r["ref_blank"]:
+            print(f"    {k}：answer/kp.json 的 curriculum_ref 还是空串")
+    if r.get("ref_soft"):
+        print("\n课标条目号是领域名，要换成真条目号（不挡校验，但挡住了「可申报」）：")
+        for k in r["ref_soft"]:
+            print("  -", k)
     if r["infos"]:
         print(f"提醒 {len(r['infos'])} 条：")
         for p in r["infos"]:
@@ -735,6 +1332,8 @@ def main() -> int:
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--merge-all", action="store_true")
+    ap.add_argument("--all", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--selftest", action="store_true")
@@ -742,6 +1341,28 @@ def main() -> int:
 
     if a.selftest:
         return selftest()
+
+    if a.all:
+        for b in BANDS:
+            _report(check_band(b))
+            print()
+        p = ft.plan(ft._load(FILL), CODE)
+        print("== 整份文档（fill_topic --plan）==")
+        print(f"可启用：{p['ready']}｜问题 {len(p['problems'])} 条")
+        for x in p["problems"][:6]:
+            print("  -", x)
+        return 0
+
+    if a.merge_all:
+        # 已填的学段跳过而不是中断：批量合并时，三段里常有一段是上一轮做的。
+        for b in BANDS:
+            try:
+                p, _bak = merge_into_fill(b, force=a.force)
+                print(f"已并入 {b}：", os.path.relpath(p, ROOT))
+            except SystemExit:
+                print(f"{b} 已有内容，跳过（要重写加 --force）")
+        print("提示：双签位仍空，未代签。")
+        return 0
 
     if a.merge:
         p, bak = merge_into_fill(a.band, force=a.force)
