@@ -101,6 +101,60 @@ def t_paper(bank: Bank):
         chk(f"{band} 答案键不偏向单一选项", cnt / len(qs) < 0.45,
             f"{top} 占 {cnt}/{len(qs)}")
 
+    # ---- 高阶题补位 --------------------------------------------------
+    # 3-4 卷面 6 题、5 个知识点，覆盖阶段先占掉 5 个名额，补量只剩 1 个位；
+    # 这个位轮到没有 challenge 层的知识点时，pick() 兜底抽 base，
+    # 于是库里明明有 5 道 bloom=3，卷子里一道也进不去。黄瓜 3-4 曾有
+    # 24/40 个 seed 高阶为 0，每份卷都报「只测记忆」。
+    # 判据不是「警告没了」，而是「卷里真的有高阶题，且别的都没坏」。
+    def _bl(q):
+        return int(q.get("bloom") or 2)
+
+    cur = bank.approved("T-CUC-01")
+    ks34 = sorted({q["kp"] for q in cur if q["band"] == "3-4"})
+    bp34 = Blueprint.for_band("3-4", ks34, topic_id="T-CUC-01")
+    bp34_off = Blueprint.for_band("3-4", ks34, topic_id="T-CUC-01")
+    bp34_off.min_higher_order = 0          # 关掉补位，还原成修之前的样子
+    zero, broke, anchor_moved, over = [], [], [], []
+    for s in range(1, 21):
+        p = assemble(bank, bp34, seed=s)
+        p0 = assemble(bank, bp34_off, seed=s)
+        if not any(i["bloom"] >= 3 for i in p.items):
+            zero.append(s)
+        if not p.coverage_ok or len(p.items) != bp34.total_items:
+            broke.append((s, p.gaps, len(p.items)))
+        if p.est_sec > bp34.time_budget_sec:
+            over.append((s, p.est_sec))
+        if ({i["qid"] for i in p.items if i["anchor"]}
+                != {i["qid"] for i in p0.items if i["anchor"]}):
+            anchor_moved.append(s)
+    chk("3-4 每份卷都有 bloom>=3（补位生效）", not zero, f"{len(zero)}/20 份没有：{zero[:5]}")
+    chk("补位不破覆盖、不减题", not broke, broke[:2])
+    chk("补位不动锚题（动了班级间就不可比）", not anchor_moved, anchor_moved[:3])
+    chk("补位不超时长预算", not over, over[:2])
+
+    # 换掉的必须是同知识点的低阶题，换进来的必须是高阶题——
+    # 只数「够不够 1 道」不够，可能只是抽到了另一道同阶题
+    idx = {q["id"]: q for q in cur}
+    p = assemble(bank, bp34, seed=1)
+    p0 = assemble(bank, bp34_off, seed=1)
+    gone, came = set(p0.qids) - set(p.qids), set(p.qids) - set(p0.qids)
+    chk("补位换掉低阶、换进高阶",
+        bool(gone) and all(_bl(idx[i]) < 3 for i in gone)
+        and all(_bl(idx[i]) >= 3 for i in came),
+        {i: _bl(idx[i]) for i in list(gone)[:2] + list(came)[:2]})
+    chk("补位只换同一个知识点（否则覆盖出窟窿）",
+        {idx[i]["kp"] for i in gone} == {idx[i]["kp"] for i in came},
+        ({idx[i]["kp"] for i in gone}, {idx[i]["kp"] for i in came}))
+
+    # 故意弄坏：要求 99 道高阶题时，必须明确报「为什么」，不能挂死也不能装作没事
+    bp99 = Blueprint.for_band("3-4", ks34, topic_id="T-CUC-01")
+    bp99.min_higher_order = 99
+    p99 = assemble(bank, bp99, seed=2)
+    chk("高阶要求做不到时说清原因、不挂死、不破覆盖",
+        p99.coverage_ok and any("bloom>=3" in w for w in p99.warnings),
+        p99.warnings[:1])
+
 
 def t_store(bank: Bank, tmp: str):
     st = Store(os.path.join(tmp, "s1"), bank)

@@ -237,12 +237,61 @@ def assemble(bank: Bank, bp: Blueprint, seed: int = 0,
                 f"预计用时 {total_sec()}s 超出预算 {bp.time_budget_sec}s，"
                 f"已无可替换的短题。建议精简题干或拆成两次自测")
 
+    # ---- 4.5 高阶题补位 --------------------------------------------------
+    # 「覆盖优先」会先把名额占掉：3-4 是 6 题 / 5 个知识点，覆盖就吃掉 5 个，
+    # 补量只剩 1 个位；这个位轮到没有 challenge 层的知识点时，pick() 会兜底
+    # 抽 base 题，于是库里明明有 5 道 bloom=3，卷子里一道也进不去，
+    # 每份卷都报「只测记忆」。这不是题库缺题，是抽样顺序的问题。
+    #
+    # 做法不是把警告删掉，而是补一道：用同知识点的低阶题换成高阶题。
+    # 三条约束——同 kp（覆盖不变）、不动锚题（班级间要比）、时长不超预算。
+    def _higher() -> int:
+        return sum(1 for c in chosen if _bloom(c["q"]) >= 3)
+
+    if _higher() < bp.min_higher_order:
+        # 从最长、最低阶的开始换：既补了高阶，也把卷子压短
+        lows = [c for c in chosen if not c["anchor"] and _bloom(c["q"]) < 3]
+        lows.sort(key=lambda c: (-_sec(c["q"]), _bloom(c["q"])))
+        for c in lows:
+            if _higher() >= bp.min_higher_order:
+                break
+            kp = c["q"]["kp"]
+            alts = [q for q in _candidates(bank, bp, seen, kp)
+                    if q["id"] not in used and _bloom(q) >= 3]
+            if not alts:
+                continue
+            before = total_sec()
+            # 用时尽量贴近原题：换进来一道长题会把刚压好的时长又顶回去
+            alts.sort(key=lambda q: (freshness(q), abs(_sec(q) - _sec(c["q"])),
+                                     -_bloom(q), rng.random()))
+            pick_new = next(
+                (a for a in alts
+                 if before - _sec(c["q"]) + _sec(a) <= max(bp.time_budget_sec, before)),
+                None)
+            if pick_new is None:
+                continue
+            old = c["q"]
+            used.discard(old["id"])
+            used.add(pick_new["id"])
+            if pick_new["id"] in seen:
+                reused.append(pick_new["id"])
+            if old["id"] in reused:
+                reused.remove(old["id"])
+            c["q"] = pick_new               # per_kp 不变：换的是同一个知识点
+
     # ---- 5. 高阶题下限 ---------------------------------------------------
     higher = [c for c in chosen if _bloom(c["q"]) >= 3]
     if len(higher) < bp.min_higher_order:
+        # 补位后再不够，才是真的没题可换：说清楚是哪个环节缺，别让人以为是抽样没抽到
+        kps_with_high = {q["kp"] for q in _candidates(bank, bp, seen) if _bloom(q) >= 3}
+        if not kps_with_high:
+            why = "这张卷覆盖的知识点在库里都没有 bloom>=3 的题，要补题"
+        elif all(c["anchor"] or _bloom(c["q"]) >= 3 for c in chosen):
+            why = "低阶题都是锚题，锚题不能换（换了班级间就不可比）"
+        else:
+            why = "可换的题都被时长预算挡住了，可放宽预算或换更短的高阶题"
         warnings.append(
-            f"bloom>=3 的题只有 {len(higher)} 道（要求 {bp.min_higher_order}），"
-            f"这张卷测不出迁移，只能测记忆")
+            f"bloom>=3 的题只有 {len(higher)} 道（要求 {bp.min_higher_order}）：{why}")
 
     # ---- 6. 排序：基础在前、难度递增，难度曲线平滑 ----------------------
     chosen.sort(key=lambda c: (0 if _tier(c["q"]) == TIER_BASE else 1,
