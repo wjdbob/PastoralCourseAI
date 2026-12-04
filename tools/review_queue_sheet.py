@@ -447,18 +447,28 @@ def plan(decisions: dict, s: dict, bank_path: str = None,
     }
 
 
-def write_log(decisions: dict, dry: bool = True) -> list:
-    """把结论写进队列留痕。dry=True 只算不写。"""
+def write_log(decisions: dict, dry: bool = True, path: str = None) -> dict:
+    """把结论写进队列留痕。dry=True 只算不写。
+
+    页面审核队列只装 round2 的 97 道。合并包（如黄瓜开课总表）里有借自
+    round3 和黄瓜包的题，它们从没进过队列，`act()` 会抛「不在候选队列」。
+    那不是错误——那些题的签字以 `assess/bank_merge.json` 为准，
+    这里单独归一类，别让 64 条正常情况伪装成 64 条失败。
+    """
     from assess import queue as q
-    problems = []
+    queue_ids = {c["id"] for c in q.load_candidates()}
+    written, outside, errors = [], [], []
     for qid, d in decisions.items():
+        if qid not in queue_ids:
+            outside.append(qid)
+            continue
         try:
-            q.act(d["action"], [qid], d["by"], d["note"], dry=dry)
-        except ValueError as e:
-            problems.append(f"{qid}: {e}")
-        except KeyError as e:
-            problems.append(f"{qid}: {e}")
-    return problems
+            q.act(d["action"], [qid], d["by"], d["note"], path=path, dry=dry)
+        except (ValueError, KeyError) as e:
+            errors.append(f"{qid}: {e}")
+        else:
+            written.append(qid)
+    return {"written": written, "outside": outside, "errors": errors}
 
 
 def apply_bank(decisions: dict, s: dict, ack: str, bank_path: str = None,
@@ -635,12 +645,30 @@ def selftest() -> int:
 
         # 全量通过 + 合并预案
         tmp_manifest = os.path.join(tmp, "manifest.json")
+
+        def fresh_bank(name):
+            """自测基线固定取「107 道番茄原题」，不复制真库。
+
+            真库会随各批次写回变长（黄瓜总表写回后已 223 道），直接复制它，
+            204 / 107+97 这些断言全部失准——本轮就是这么挂的。
+            """
+            base = _load(BANK)
+            tom = [q for q in base["questions"]
+                   if q.get("topic_id") in (None, "T-TOM-01")
+                   and not q.get("merged_from")]
+            p = os.path.join(tmp, name)
+            _dump({"meta": base.get("meta", {}), "questions": tom}, p)
+            return p, len(tom)
+
+        tmp_bank, nbase = fresh_bank("bank.json")
+        chk("自测基线固定 107 道番茄题", nbase == 107, nbase)
+
         allappr = [{"qid": q["id"], "verdict": "同意通过", "by": "王景岱", "note": "",
                     "topic": r["topic"], "has_topic_col": True}
                    for q, r in zip(_load(CAND), rows)]
         decisions, _ = validate_rows(allappr)
         s = summary(allappr, decisions)
-        pl = plan(decisions, s, manifest_path=tmp_manifest)
+        pl = plan(decisions, s, bank_path=tmp_bank, manifest_path=tmp_manifest)
         chk("全通过时预案 ready", pl["ready"] and pl["approve"] == 97, str(pl))
         chk("预案给出合并后题量 204", pl["bank_after"] == 204, str(pl["bank_after"]))
 
@@ -653,9 +681,7 @@ def selftest() -> int:
                        manifest_path=tmp_manifest)
         chk("有待定时拒绝合并", not r["ok"], str(r["problems"]))
 
-        # 临时题库上真正合并一次
-        tmp_bank = os.path.join(tmp, "bank.json")
-        shutil.copy2(BANK, tmp_bank)
+        # 临时题库上真正合并一次（基线上面已经建好）
         r2 = apply_bank(decisions, s, ACK_TEXT, bank_path=tmp_bank,
                         out_dir=os.path.join(tmp, "bak"),
                         manifest_path=tmp_manifest)
@@ -663,7 +689,9 @@ def selftest() -> int:
             str(r2.get("problems"))[:120])
         merged = _load(tmp_bank)["questions"]
         chk("合并后题量 107 + 97", len(merged) == 204, str(len(merged)))
-        newq = [q for q in merged if q.get("merged_from")]
+        # 真库里已经有别批次合并进来的题（merged_from 非空），这里只认本次 97 道的范围，
+        # 否则 decisions 里查不到那批题的结论会 KeyError。
+        newq = [q for q in merged if q.get("merged_from") and q["id"] in decisions]
         chk("合并题都带真人姓名", all(q.get("reviewed_by") == "王景岱" for q in newq))
         mismatch = [q["id"] for q in newq
                     if q.get("topic_id") != decisions[q["id"]]["topic"]]
@@ -690,6 +718,17 @@ def selftest() -> int:
         chk("dry 写留痕不落盘", (not before) and (not os.path.exists(log)) and not probs_log,
             str(probs_log))
 
+        # 合并包里借自 round3 的题从没进过页面队列，不能当成 64 条失败
+        wl = write_log({"QCU-34-01": {"action": "approve", "by": "王景岱", "note": ""}},
+                       dry=True, path=log)
+        chk("队列外的题归为 outside 而不是报错",
+            wl["outside"] == ["QCU-34-01"] and not wl["errors"] and not wl["written"],
+            str(wl))
+        one = list(decisions.keys())[0]
+        wl2 = write_log({one: decisions[one]}, dry=True, path=log)
+        chk("队列内的题正常归 written",
+            wl2["written"] == [one] and not wl2["outside"], str(wl2))
+
         # 换候选包：黄瓜 33 道
         cuc = os.path.join(ROOT, "assess", "candidates_cucumber.json")
         if os.path.exists(cuc):
@@ -707,8 +746,7 @@ def selftest() -> int:
                 any("不在候选包" in x for x in
                     validate_rows(crows, _load(CAND))[1]))
             # 写回临时库：归属全落 T-CUC-01，source 保留批次
-            cb = os.path.join(tmp, "cuc_bank.json")
-            shutil.copy2(BANK, cb)
+            cb, _ = fresh_bank("cuc_bank.json")
             cm = os.path.join(tmp, "cuc_manifest.json")
             rc = apply_bank(cdec, summary(crows, cdec), ACK_TEXT, bank_path=cb,
                             out_dir=os.path.join(tmp, "cuc_bak"),
@@ -733,8 +771,7 @@ def selftest() -> int:
                    for q in tsrc]
             tdec, tprob = validate_rows(trs, tsrc)
             chk("总表 116 道全部可审", not tprob and len(tdec) == 116, str(tprob[:2]))
-            tb = os.path.join(tmp, "tot_bank.json")
-            shutil.copy2(BANK, tb)
+            tb, _ = fresh_bank("tot_bank.json")
             tm = os.path.join(tmp, "tot_manifest.json")
             rt = apply_bank(tdec, summary(trs, tdec), ACK_TEXT, bank_path=tb,
                             out_dir=os.path.join(tmp, "tot_bak"),
@@ -855,9 +892,13 @@ def main() -> int:
               f"｜{'可以合并' if pl['ready'] else '还不能合并'}")
 
         if args.write and not problems:
-            wprobs = write_log(decisions, dry=False)
-            print(f"队列留痕已写入：{len(decisions)} 条" +
-                  (f"；{len(wprobs)} 条未写：{wprobs[:3]}" if wprobs else ""))
+            w = write_log(decisions, dry=False)
+            print(f"队列留痕：{len(w['written'])} 条写入页面审核队列")
+            if w["outside"]:
+                print(f"  {len(w['outside'])} 条不在页面队列（合并包里借自 round3 / 别的批次），"
+                      f"签字记在 assess/bank_merge.json")
+            if w["errors"]:
+                print(f"  {len(w['errors'])} 条未写：{w['errors'][:3]}")
         elif args.write:
             print("有校验问题，未写留痕。")
 

@@ -75,13 +75,23 @@ def validate(rows: list) -> list:
     if dup:
         problems.append("编号重复：" + "、".join(dup))
 
+    TOM = "T-TOM-01"
     bank = _load(Q_PATH)["questions"]
-    bank_ids = {q["id"] for q in bank}
-    bank_kps = {(q["band"], q["kp"]) for q in bank}
-    r2_ids = {q["id"] for q in _load(ROUND2)}
+    bank_by_id = {q["id"]: q for q in bank}
+    r2 = _load(ROUND2)
+    r2_ids = {q["id"] for q in r2}
+    cur_ids = {r["id"] for r in rows}
+    # 目标卡只看番茄题：黄瓜课题那 116 道共用 kp 编码，掺进来会让「不在目标卡」失效
+    bank_kps = {(q["band"], q["kp"]) for q in bank
+                if (q.get("topic_id") or TOM) == TOM}
 
-    have = collections.Counter((q["band"], q["kp"]) for q in bank)
-    for q in _load(ROUND2):
+    # 「12 → 16」= 番茄库（已排除 round2 与本包的题）+ round2 全部，再往上加本包。
+    # 写回后 round2 有 52 道已在库、本包有 31 道已在库，不排除就会把自己算两遍。
+    base = [q for q in bank
+            if (q.get("topic_id") or TOM) == TOM
+            and q["id"] not in r2_ids and q["id"] not in cur_ids]
+    have = collections.Counter((q["band"], q["kp"]) for q in base)
+    for q in r2:
         have[(q["band"], q["kp"])] += 1
 
     for r in rows:
@@ -90,8 +100,13 @@ def validate(rows: list) -> list:
         if band is None:
             problems.append(f"{rid} 编号前缀无法判学段")
             continue
-        if rid in bank_ids:
-            problems.append(f"{rid} 已存在于主题库")
+        if rid in bank_by_id:
+            # 写回后本包的题本来就在库里。同号同内容＝同一道题已合并，放行；
+            # 同号不同内容＝真冲突，说明有人拿旧编号塞了别的题。
+            old = bank_by_id[rid]
+            if (old.get("band"), old.get("kp"), old.get("stem")) != (
+                    band, r.get("kp"), r.get("stem")):
+                problems.append(f"{rid} 已存在于主题库且内容不同")
         if rid in r2_ids:
             problems.append(f"{rid} 与 round2 编号冲突")
         if (band, r.get("kp")) not in bank_kps:

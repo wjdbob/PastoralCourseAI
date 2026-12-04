@@ -159,8 +159,12 @@ def _clean(q: dict, label: str, band: str, kp: str) -> dict:
 # ----------------------------------------------------------------------
 # 校验
 # ----------------------------------------------------------------------
-def check(items: list, plan_path: str = None, strict: bool = False) -> tuple:
-    """返回 (problems, warns)。problems 非空就不该落盘。"""
+def check(items: list, plan_path: str = None, strict: bool = False,
+          bank_path: str = None) -> tuple:
+    """返回 (problems, warns)。problems 非空就不该落盘。
+
+    bank_path 只在自测里用：注入一个「本包已写回」的临时库，验证闸 4 不会误判。
+    """
     pl = _load(plan_path or PLAN)["rows"]
     bands = _bands()
     problems, warns = [], []
@@ -183,15 +187,26 @@ def check(items: list, plan_path: str = None, strict: bool = False) -> tuple:
     if bad_band:
         problems.append(f"{len(bad_band)} 道学段不在课题范围 {bands}：{bad_band[:5]}")
 
-    # 闸4：题号唯一，且不能撞主题库
+    # 闸4：题号唯一，且不能撞主题库里「别人的」题
     ids = [q["id"] for q in real]
     dup = [k for k, v in collections.Counter(ids).items() if v > 1]
     if dup:
         problems.append(f"{len(dup)} 个题号重复：{dup[:5]}")
-    bank_ids = {q["id"] for q in _load(BANK)["questions"]}
-    clash = [i for i in set(ids) if i in bank_ids]
+    bank_rows = {q["id"]: q for q in _load(bank_path or BANK)["questions"]}
+    this_pack = os.path.basename(OUT)
+    clash, merged = [], []
+    for i in set(ids):
+        old = bank_rows.get(i)
+        if old is None:
+            continue
+        # 本包写回过的题当然在库里，merged_from 指向自己就是同一道题，放行。
+        # 指向别的包、或者根本没有 merged_from，说明这个号被占了。
+        if old.get("merged_from") == this_pack:
+            merged.append(i)
+        else:
+            clash.append(i)
     if clash:
-        problems.append(f"{len(clash)} 道题号已在主题库：{clash[:5]}")
+        problems.append(f"{len(clash)} 道题号已在主题库里且不是本包合并的：{clash[:5]}")
 
     # 闸5：每个知识点够 6 道（plan 的配额必须真的落成题）
     per = collections.Counter((q["band"], q["kp"]) for q in real)
@@ -380,6 +395,27 @@ def selftest() -> int:
         items7 = build(plan_path=tmp_plan)
         p7, _ = check(items7, plan_path=tmp_plan)
         chk("复用题号不存在能查出", any("找不到" in x for x in p7), str(p7[:1]))
+
+        # 写回之后的回归点：116 道全在库里。闸 4 必须能分清「本包合并的」和「被别的包占的」，
+        # 否则每跑一次 --check 都报 116 个假冲突——这一轮就是这么挂的 7 项 CI。
+        tmpdir8 = tempfile.mkdtemp(prefix="cuc_bank_")
+        pack_name = os.path.basename(OUT)
+        mine = {"meta": {}, "questions":
+                [dict(q, status="approved", merged_from=pack_name) for q in real]}
+        p8 = os.path.join(tmpdir8, "mine.json")
+        with io.open(p8, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(mine, f, ensure_ascii=False)
+        chk("本包已写回时不误报题号冲突", not check(items, bank_path=p8)[0],
+            str(check(items, bank_path=p8)[0][:1]))
+        theirs = {"meta": {}, "questions":
+                  [dict(q, status="approved", merged_from="candidates_round2.json")
+                   for q in real]}
+        p9 = os.path.join(tmpdir8, "theirs.json")
+        with io.open(p9, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(theirs, f, ensure_ascii=False)
+        chk("题号被别的包占用时能查出",
+            any("不是本包合并" in x for x in check(items, bank_path=p9)[0]),
+            str(check(items, bank_path=p9)[0][:1]))
 
         # 模拟组卷
         sm = simulate(real, out_dir=tempfile.mkdtemp(prefix="cuc_st_"))

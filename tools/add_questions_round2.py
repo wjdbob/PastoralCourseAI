@@ -66,10 +66,19 @@ def validate(rows: list) -> list:
     if dup:
         problems.append("编号重复：" + "、".join(dup))
 
-    existing = json.load(io.open(Q_PATH, encoding="utf-8"))["questions"]
-    existing_ids = {q["id"] for q in existing}
-    existing_kps = {(q["band"], q["kp"]) for q in existing}
-    have = collections.Counter((q["band"], q["kp"]) for q in existing)
+    TOM = "T-TOM-01"
+    bank = json.load(io.open(Q_PATH, encoding="utf-8"))["questions"]
+    cand_ids = {r.get("id") for r in rows}
+    # 基线 = 主题库里不属于本候选包的番茄题。
+    # 两个坑：① 本包的题可能已经通过审核表写回库了，不排除会把自己算成「已存在」，
+    # 题量也会凭空多出一份；② 黄瓜课题那 116 道与本包共用 kp 编码（SCI-3-4-01 等），
+    # 算进来会让番茄的每个 kp 虚高好几道，误报「补后超过 16 道」。
+    base = [q for q in bank
+            if q.get("id") not in cand_ids
+            and (q.get("topic_id") or TOM) == TOM]
+    existing_ids = {q["id"] for q in base}
+    existing_kps = {(q["band"], q["kp"]) for q in base}
+    have = collections.Counter((q["band"], q["kp"]) for q in base)
 
     for r in rows:
         rid = r.get("id", "<无编号>")

@@ -217,12 +217,18 @@ def check() -> list:
     # 按「题号是否来自候选包」判定合并题，而不是按 source 字段——
     # 黄瓜那批包的 source 是 cucumber-candidates，只认 round2-candidates 会把它们漏掉。
     cand_ids = set()
-    for _p in (CANDIDATE, os.path.join(_HERE, "candidates_cucumber.json")):
+    for _p in (CANDIDATE,
+               os.path.join(_HERE, "candidates_round3.json"),
+               os.path.join(_HERE, "candidates_cucumber.json"),
+               os.path.join(_HERE, "candidates_cucumber_total.json")):
         if os.path.exists(_p):
             try:
                 cand_ids |= {q.get("id") for q in _load(_p)}
             except (OSError, ValueError):
                 out.append(f"候选包读不出来：{os.path.basename(_p)}")
+    # 合并清单里的题一律算「来自候选包」：黄瓜开课总表里有 31 道是从 round3 借的，
+    # 只认 round2 + cucumber 两个包会把这 31 道漏在 merged 之外，误报「对不上」。
+    cand_ids |= {a.get("qid") for a in applied}
     merged = [q for q in bank["questions"] if q.get("id") in cand_ids]
     applied_ids = {a.get("qid") for a in applied}
     if merged and not manifest:
