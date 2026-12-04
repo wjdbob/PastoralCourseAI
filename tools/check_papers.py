@@ -27,13 +27,21 @@ def main() -> int:
     bank = Bank()
     ok = True
     print("=" * 72)
-    print("组卷覆盖验收：每学段连出 8 份单元卷")
+    print("组卷覆盖验收：每课题 × 每学段连出 8 份单元卷")
     print("=" * 72)
-    for band in ("3-4", "5-6", "7-9"):
-        kps = bank.kp_codes(band)
-        bp = Blueprint.for_band(band, kps)
+    # 必须按课题分别组卷：真实调用永远带 topic_id（api/service 必传）。
+    # 两个课题混在一个池子里，判断题占比会变，客观题分母忽大忽小，
+    # 「答案扎堆」的判断就跟着飘——那不是题库的问题，是验收口径的问题。
+    topics = sorted({q.get("topic_id") for q in bank.approved() if q.get("topic_id")})
+    for topic in topics:
+      for band in ("3-4", "5-6", "7-9"):
+        kps = sorted({q["kp"] for q in bank.approved(topic) if q["band"] == band})
+        if not kps:
+            continue
+        bp = Blueprint.for_band(band, kps, topic_id=topic)
         seen, gaps, short, reused, secs = {}, [], [], 0, []
         high0 = []          # 一份卷里 bloom>=3 一道都没有：只能测记忆，测不出迁移
+        keyhot = []         # 某字母扎堆到「全选它就能拿分」：卷子失效
         for r in range(ROUNDS):
             p = assemble(bank, bp, seed=1000 + r, seen=dict(seen))
             if not p.coverage_ok:
@@ -42,14 +50,28 @@ def main() -> int:
                 short.append((r, len(p.items), bp.total_items))
             if not any(it["bloom"] >= 3 for it in p.items):
                 high0.append(r)
+            # 与 paper.key_bad 同一判据：至少 3 道，且占比 >=40%。
+            # 5 题里 2 道同答案（40%）是鸽笼必然，不算卷子失效。
+            kc, kn = {}, 0
+            for it in p.items:
+                q = bank.get(it["qid"])
+                if q["type"] in ("single", "multi"):
+                    kn += 1
+                    for k in q["answer"]:
+                        kc[k] = kc.get(k, 0) + 1
+            if kn >= 5:
+                kto, kcnt = max(kc.items(), key=lambda x: x[1])
+                if kcnt >= 3 and kcnt / kn >= 0.4:
+                    keyhot.append((r, kto, kcnt, kn))
             reused += len(p.reused)
             secs.append(p.est_sec)
             for it in p.items:
                 seen[it["qid"]] = r
-        bad = bool(gaps or short or high0)
+        bad = bool(gaps or short or high0 or keyhot)
         ok &= not bad
-        print(f"  {band}: {len(kps)} 个知识点 × {ROUNDS} 份卷｜目标 {bp.total_items} 题/卷"
+        print(f"  {topic} {band}: {len(kps)} 个知识点 × {ROUNDS} 份卷｜目标 {bp.total_items} 题/卷"
               f"｜覆盖缺口 {len(gaps)}｜题量不足 {len(short)}｜高阶为 0 的卷 {len(high0)}"
+              f"｜答案扎堆的卷 {len(keyhot)}"
               f"｜复用 {reused} 次｜时长 {min(secs)}—{max(secs)}s（预算 {bp.time_budget_sec}s）")
         if gaps:
             print("    缺口：", gaps[:6])
@@ -57,6 +79,8 @@ def main() -> int:
             print("    题量不足：", short[:6])
         if high0:
             print(f"    ⚠️ 第 {high0[:6]} 份卷没有 bloom>=3 的题（只能测记忆）")
+        if keyhot:
+            print(f"    ⚠️ 答案扎堆：{keyhot[:3]}")
         if max(secs) > bp.time_budget_sec:
             print(f"    ⚠️ 最长卷 {max(secs)}s 超预算 {bp.time_budget_sec}s")
     print("-" * 72)

@@ -237,6 +237,101 @@ def assemble(bank: Bank, bp: Blueprint, seed: int = 0,
                 f"预计用时 {total_sec()}s 超出预算 {bp.time_budget_sec}s，"
                 f"已无可替换的短题。建议精简题干或拆成两次自测")
 
+    # ---- 4.4 答案键补位 --------------------------------------------------
+    # 一份 8 题的卷子有 4 题答 B，学生不看题全选 B 就能拿一半分——这不是难度问题，
+    # 是卷子失效了。题库层面的分布已经调过（tools/balance_keys.py），但单卷仍会偏：
+    # 每题只能从同一个知识点的几道里挑，有些知识点答案天然扎堆。
+    # 做法与高阶补位同源：换成同知识点、答案字母不同的题，不动锚题、不超时长。
+    from collections import Counter
+
+    def _key_stat() -> tuple:
+        c, n = Counter(), 0
+        for ch in chosen:
+            q = ch["q"]
+            if q["type"] in ("single", "multi") and isinstance(q["answer"], list):
+                n += 1
+                for k in q["answer"]:
+                    c[k] += 1
+        return c, n
+
+    swapped_out = set()      # 换出去的题不再换回来，否则两道题之间会来回倒
+
+    def key_bad():
+        """某字母扎堆到「靠猜就能拿分」的程度了吗？返回 (字母, 道数, 客观题数)。
+
+        为什么要 cnt >= 3：5 道题分 4 个字母，必有一个字母出现 2 次（鸽笼），
+        40% 在小卷上是数学必然，不是卷子失效。3-4 的卷子只有 5 道客观题，
+        不加这条会 8/40 份永久报警，而且会白换 8 道题——换了也没用。
+        """
+        c, n = _key_stat()
+        if n < 5:
+            return None
+        top, cnt = c.most_common(1)[0]
+        if cnt >= 3 and cnt / n >= 0.4:
+            return (top, cnt, n)
+        return None
+
+    def fix_keys(limit: int = 0) -> int:
+        """把扎堆的答案键压下去。返回换了几道。"""
+        fixed = 0
+        for _ in range(len(chosen) if limit <= 0 else limit):
+            bad = key_bad()
+            if not bad:
+                break
+            top, cnt, n = bad
+            # 低阶题优先换（题多、影响小），但高阶题也能换——
+            # 7-9 的卷子十道里有六七道是 bloom>=3，只认低阶根本换不动。
+            # 换进来的必须同阶，这样高阶数量不变，不会把上一步的成果推翻。
+            lows = [ch for ch in chosen
+                    if not ch["anchor"]
+                    and ch["q"]["type"] in ("single", "multi")
+                    and ch["q"]["answer"] == [top]]
+            lows.sort(key=lambda ch: (_bloom(ch["q"]), -_sec(ch["q"])))
+            done = False
+            for ch in lows:
+                kp = ch["q"]["kp"]
+                # 原题是高阶的，换进来的也必须是高阶（否则高阶下限又破了）；
+                # 原题是低阶的，换进高阶反而是加分。不加这条，bloom=2 的题
+                # 在库里只有一道时（比如 LAB-5-6-01）就一道也换不动。
+                want_high = _bloom(ch["q"]) >= 3
+                alts = [q for q in _candidates(bank, bp, seen, kp)
+                        if q["id"] not in used and q["id"] not in swapped_out
+                        and (_bloom(q) >= 3 or not want_high)
+                        and q["type"] in ("single", "multi")
+                        and len(q["answer"]) == 1 and q["answer"] != [top]]
+                if not alts:
+                    continue
+                before = total_sec()
+                c_now, _n = _key_stat()
+                # 先换到当前最少的字母上：一次替换就最能压低峰值
+                ob = _bloom(ch["q"])
+                alts.sort(key=lambda q: (freshness(q),
+                                         c_now.get(q["answer"][0], 0),
+                                         abs(_bloom(q) - ob),
+                                         abs(_sec(q) - _sec(ch["q"])), rng.random()))
+                newq = next((a for a in alts
+                             if before - _sec(ch["q"]) + _sec(a)
+                             <= max(bp.time_budget_sec, before)), None)
+                if newq is None:
+                    continue
+                old = ch["q"]
+                used.discard(old["id"])
+                swapped_out.add(old["id"])
+                used.add(newq["id"])
+                if newq["id"] in seen:
+                    reused.append(newq["id"])
+                if old["id"] in reused:
+                    reused.remove(old["id"])
+                ch["q"] = newq
+                fixed += 1
+                done = True
+                break
+            if not done:
+                break
+        return fixed
+
+    key_fixed = fix_keys()
+
     # ---- 4.5 高阶题补位 --------------------------------------------------
     # 「覆盖优先」会先把名额占掉：3-4 是 6 题 / 5 个知识点，覆盖就吃掉 5 个，
     # 补量只剩 1 个位；这个位轮到没有 challenge 层的知识点时，pick() 会兜底
@@ -279,6 +374,10 @@ def assemble(bank: Bank, bp: Blueprint, seed: int = 0,
                 reused.remove(old["id"])
             c["q"] = pick_new               # per_kp 不变：换的是同一个知识点
 
+    # 高阶补位可能又引入一道答案扎堆的题：只补救两题，不做全局重排，
+    # 否则两步补位会互相推翻，越换越远。
+    key_fixed += fix_keys(limit=2)
+
     # ---- 5. 高阶题下限 ---------------------------------------------------
     higher = [c for c in chosen if _bloom(c["q"]) >= 3]
     if len(higher) < bp.min_higher_order:
@@ -300,21 +399,14 @@ def assemble(bank: Bank, bp: Blueprint, seed: int = 0,
     # ---- 7. 答案键分布 ---------------------------------------------------
     # 一份 8 题的卷子里 5 题答 B，学生根本不用看题，全选 B 就能拿 62 分。
     # 这不是难度问题，是卷子失效了。
-    from collections import Counter
-    keys = Counter()
-    n_obj = 0
-    for c in chosen:
-        q = c["q"]
-        if q["type"] in ("single", "multi") and isinstance(q["answer"], list):
-            n_obj += 1
-            for k in q["answer"]:
-                keys[k] += 1
-    if n_obj >= 5:
-        top, cnt = keys.most_common(1)[0]
-        if cnt / n_obj >= 0.4:
-            warnings.append(
-                f"答案分布偏向 {top}（{cnt}/{n_obj}）—— 学生靠猜就能拿分，"
-                f"请调整部分题的选项顺序后重新组卷")
+    bad_key = key_bad()
+    if bad_key:
+        top, cnt, n_obj = bad_key
+        tried = (f"已用同知识点的题换过 {key_fixed} 道仍偏，" if key_fixed
+                 else "这几个知识点的题答案都扎堆，没有别的可换，")
+        warnings.append(
+            f"答案分布偏向 {top}（{cnt}/{n_obj}）：{tried}"
+            f"要补答案不同的题，或调这几道的选项顺序")
 
     items = []
     for i, c in enumerate(chosen, 1):

@@ -267,6 +267,24 @@ def builtin_checks() -> list:
         chk("学段内容草案已落库且带学段闸", False,
             "缺 prep/fill/T-CUC-01/topic_fill.json")
 
+    # 答案键重排：改的是选项位置，不是内容。留痕必须齐全，且不能冒充审核人。
+    bq = json.load(io.open(os.path.join(ROOT, "assess", "questions.json"),
+                           encoding="utf-8"))["questions"]
+    reordered = [q for q in bq if q.get("option_reorder")]
+    rl = []
+    rl_p = os.path.join(ROOT, "assess", "review_log.jsonl")
+    if os.path.exists(rl_p):
+        rl = [json.loads(x) for x in io.open(rl_p, encoding="utf-8") if x.strip()]
+    reorder_log = [r for r in rl if r.get("action") == "reorder"]
+    chk("答案键重排有系统留痕（不冒充审核人）",
+        bool(reordered) and len(reorder_log) == len(reordered)
+        and all((r.get("by") or "").startswith("system:") for r in reorder_log),
+        f"{len(reordered)} 道重排 / {len(reorder_log)} 条留痕")
+    off = [q["id"] for q in reordered
+           if not q.get("option_reorder", {}).get("swap", "").endswith(
+               "<->" + str((q.get("answer") or [""])[0]))]
+    chk("重排过的题，答案落在目标字母上", not off, off[:3])
+
     sheet_py = os.path.join(ROOT, "tools", "review_queue_sheet.py")
     if os.path.exists(sheet_py):
         src = io.open(sheet_py, encoding="utf-8").read()
@@ -349,6 +367,12 @@ def main(fast: bool = False) -> int:
          _cmd("tools/build_cucumber_bank.py", "--selftest")),
         ("5-6 学段内容草案 · 学段闸自测",
          _cmd("tools/fill_band.py", "--selftest")),
+        ("答案键均衡 · 六个课题学段分布判据",
+         _cmd("tools/balance_keys.py", "--check")),
+        ("答案键均衡自测（含语义不变式与故意弄坏）",
+         _cmd("tools/balance_keys.py", "--selftest")),
+        ("题目审核漂移 · 重排之外的内容改动",
+         _cmd("-m", "assess.cli", "review", "--drift")),
     ]
     if not fast:
         steps += [

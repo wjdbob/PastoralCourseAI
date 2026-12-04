@@ -212,20 +212,27 @@ def adopt(path: Optional[str] = None, logfile: Optional[str] = None,
 
 
 def drift(path: Optional[str] = None, logfile: Optional[str] = None) -> list:
-    """审核后被改过的题：留痕里的指纹与当前内容不一致。"""
+    """审核后被改过的题：留痕里的指纹与当前内容不一致。
+
+    重排（reorder）是一个已知变更，比的是它记下的改后指纹 fp_after——
+    这样「系统调了选项顺序」不会变成假红点，而「调完顺序又有人动了内容」照样能抓到。
+    """
     p = path or BANK_PATH
     raw = load(p)
     last = {}
     for r in read_log(logfile):
-        if r.get("action") in ("approve", "reject", "sign", "adopt"):
+        if r.get("action") in ("approve", "reject", "sign", "adopt", "reorder"):
             last[r["qid"]] = r
     out = []
     for q in raw["questions"]:
         r = last.get(q["id"])
-        if not r or not r.get("fp"):
+        if not r:
+            continue
+        want = r.get("fp_after") if r.get("action") == "reorder" else r.get("fp")
+        if not want:
             continue
         cur = fingerprint(q)
-        if cur != r["fp"]:
+        if cur != want:
             out.append({"qid": q["id"], "stem": title(q), "by": r.get("by"),
-                        "at": r.get("at"), "fp_log": r["fp"], "fp_now": cur})
+                        "at": r.get("at"), "fp_log": want, "fp_now": cur})
     return out

@@ -155,6 +155,67 @@ def t_paper(bank: Bank):
         p99.coverage_ok and any("bloom>=3" in w for w in p99.warnings),
         p99.warnings[:1])
 
+    # ---- 答案键补位 --------------------------------------------------
+    # 一份 8 题的卷子 4 题答 B，学生不看题全选 B 就能拿一半分。
+    # 题库分布已经调平（tools/balance_keys.py），但单卷仍会偏：每题只能从
+    # 同一个知识点的几道里挑。所以组卷也要补位，不是只报警告。
+    from collections import Counter
+
+    def keys_of(p):
+        c, n = Counter(), 0
+        for i in p.items:
+            q = bank.get(i["qid"])
+            if q["type"] in ("single", "multi"):
+                n += 1
+                for k in q["answer"]:
+                    c[k] += 1
+        return c, n
+
+    def clustered(p):
+        """与 paper.key_bad 同一判据：至少 3 道，且占比 >=40%。"""
+        c, n = keys_of(p)
+        if n < 5:
+            return None
+        top, cnt = c.most_common(1)[0]
+        return (top, cnt, n) if cnt >= 3 and cnt / n >= 0.4 else None
+
+    bad = []
+    for band in ("3-4", "5-6", "7-9"):
+        ks = sorted({q["kp"] for q in bank.approved("T-CUC-01") if q["band"] == band})
+        bp = Blueprint.for_band(band, ks, topic_id="T-CUC-01")
+        for s in range(1, 21):
+            p = assemble(bank, bp, seed=s)
+            if clustered(p):
+                bad.append((band, s, clustered(p)))
+            if len(set(p.qids)) != len(p.qids):
+                bad.append((band, s, "同一道题出现两次"))
+    chk("黄瓜三学段 20 个 seed 都不再答案扎堆", not bad, bad[:4])
+
+    # 5 题里 2 道同答案（40%）是鸽笼必然，不该报——否则 3-4 会永久红
+    bp34c = Blueprint.for_band("3-4", ks34, topic_id="T-CUC-01")
+    five = sum(1 for s in range(1, 41)
+               if (lambda p: (lambda c, n: n == 5 and max(c.values()) == 2)(
+                   *keys_of(p)))(assemble(bank, bp34c, seed=s)))
+    chk("3-4 的小卷存在 5 题 2 道同答案的情况（说明判据确实要留口子）",
+        five > 0, f"{five}/40")
+
+    # 补位不许把锚题换掉，也不许把题量换多换少
+    for band in ("3-4", "5-6", "7-9"):
+        ks = bank.kp_codes(band)
+        bp = Blueprint.for_band(band, ks)
+        for s in (3, 7, 11):
+            p = assemble(bank, bp, seed=s)
+            anch = [i for i in p.items if i["anchor"]]
+            # 锚题只能少不能多（题库里这个学段的锚题本来就不够 3 道），
+            # 而且卷里每一道锚题都必须真的是题库里标了 anchor 的题——
+            # 补位要是不小心把普通题当锚题塞进来，这条就会红。
+            chk(f"{band} 答案键补位后锚题没被换掉（seed {s}）",
+                len(anch) <= bp.anchor_count
+                and all(bank.get(i["qid"]).get("anchor") for i in anch),
+                (len(anch), bp.anchor_count))
+            chk(f"{band} 答案键补位后题量不变（seed {s}）",
+                len(p.items) == bp.total_items, len(p.items))
+
 
 def t_store(bank: Bank, tmp: str):
     st = Store(os.path.join(tmp, "s1"), bank)
