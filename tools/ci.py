@@ -227,6 +227,39 @@ def builtin_checks() -> list:
     else:
         chk("课题填充作业台存在且声明不代填", False, "缺 tools/fill_topic.py")
 
+    # 5-6 学段草案：内容一旦进库，就要能被人审、也要能持续被量。
+    # 学段闸本身在命令步里跑（tools/fill_band.py --selftest），
+    # 这里只做静态事实核对：填了哪一段、有没有顺手代签。
+    fill_56 = os.path.join(ROOT, "prep", "fill", "T-CUC-01", "topic_fill.json")
+    fb_py = os.path.join(ROOT, "tools", "fill_band.py")
+    if os.path.exists(fill_56) and os.path.exists(fb_py):
+        fdoc = json.load(io.open(fill_56, encoding="utf-8"))
+        cards = {c.get("band"): c for c in fdoc.get("cards") or []}
+        tc = fdoc.get("task_cards") or {}
+        pd = fdoc.get("period_design") or {}
+        chk("5-6 草案：4 课时 + 4 张任务卡",
+            len([k for k in (pd.get("5-6") or {}) if not str(k).startswith("_")]) == 4
+            and len(tc.get("5-6") or []) == 4,
+            f"{len(tc.get('5-6') or [])} 张任务卡")
+        chk("5-6 草案只填这一段（3-4 / 7-9 仍空）",
+            not (cards.get("3-4") or {}).get("main_subject")
+            and not (cards.get("7-9") or {}).get("main_subject"),
+            [b for b in ("3-4", "5-6", "7-9")
+             if (cards.get(b) or {}).get("main_subject")])
+        chk("5-6 草案未代签（双签位为空）",
+            (fdoc.get("topic") or {}).get("reviewed_by") == [],
+            (fdoc.get("topic") or {}).get("reviewed_by"))
+        chk("5-6 草案只挂有已审题的知识点",
+            not any(k == "SCI-5-6-03"
+                    for o in ((cards.get("5-6") or {}).get("objectives") or [])
+                    for k in [o.get("kp_code")]),
+            "SCI-5-6-03 在黄瓜名下 0 道已审题")
+        chk("5-6 审读单可读（含改定表与双签位）",
+            os.path.exists(os.path.join(ROOT, "prep", "fill", "T-CUC-01",
+                                        "5-6_审读单.md")))
+    else:
+        chk("5-6 草案已落库且带学段闸", False, "缺 prep/fill/T-CUC-01/topic_fill.json")
+
     sheet_py = os.path.join(ROOT, "tools", "review_queue_sheet.py")
     if os.path.exists(sheet_py):
         src = io.open(sheet_py, encoding="utf-8").read()
@@ -307,6 +340,8 @@ def main(fast: bool = False) -> int:
          _cmd("tools/build_cucumber_bank.py", "--check")),
         ("黄瓜开课总表自测（含故意破坏看闸）",
          _cmd("tools/build_cucumber_bank.py", "--selftest")),
+        ("5-6 学段内容草案 · 学段闸自测",
+         _cmd("tools/fill_band.py", "--selftest")),
     ]
     if not fast:
         steps += [
