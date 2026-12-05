@@ -48,18 +48,30 @@ def _load(path: str = KP_PATH) -> list:
 
 
 def classify(kp: dict) -> str:
-    """ok / empty / domain。
+    """ok / noted / pending / empty / domain。
 
-    只看形状，不判断号码对不对——对不对只能人对着课标原文核。
+    只看形状与标注，不判断号码对不对——对不对只能人对着课标原文核。
+
+    加 noted 与 pending 两个桶，是因为 2026-12-05 落地课标号后出现了两类值：
+      noted    数学、语文、劳动三套课标根本不用「X.Y」编号，写的是定位串
+               （ref_status = position / methodology / out_of_standard）。
+               它们看着不像号，但**是对的**，不能再算「领域名」。
+      pending  编号已知不对、原文又没核到，系统拒绝给号（BIO-7-9-03）。
+    不加这两桶，清单会把 8 条正确的标注报成问题，真正的待核反而被淹掉。
     """
     ref = (kp.get("curriculum_ref") or "").strip()
+    st = (kp.get("ref_status") or "").strip()
+    if st == "pending_curriculum_ref":
+        return "pending"
     if not ref:
         return "empty"
+    if st in ("position", "methodology", "out_of_standard"):
+        return "noted"
     return "ok" if NUM_REF.search(ref) else "domain"
 
 
 def scan(kps: list) -> dict:
-    out = {"ok": [], "empty": [], "domain": []}
+    out = {"ok": [], "noted": [], "pending": [], "empty": [], "domain": []}
     for k in kps:
         out[classify(k)].append(k)
     return out
@@ -90,14 +102,31 @@ def report(kps: list) -> str:
     A("> 由 `tools/curriculum_refs.py` 生成，**每次 kp.json 变动后重跑即可**，不要手改这份文件。")
     A("> 系统只分类、不填号码：自编课标条目号是本项目的红线。")
     A("")
-    A(f"知识点共 **{len(kps)}** 条：带条目号 {len(s['ok'])}｜空着 {len(s['empty'])}｜"
-      f"填的是领域名 {len(s['domain'])}。")
+    A(f"知识点共 **{len(kps)}** 条：条目号 {len(s['ok'])}｜"
+      f"按课标口径标注 {len(s['noted'])}｜待核 {len(s['pending'])}｜"
+      f"空 {len(s['empty'])}｜领域名 {len(s['domain'])}。")
     A("")
-    if not s["empty"] and not s["domain"]:
+    if not s["empty"] and not s["domain"] and not s["pending"]:
         A("没有待查项。")
         return "\n".join(L) + "\n"
 
-    A("## 一、卡住校验的（`fill_topic.py --check` 直接报错）")
+    A("## 一、编号已知不对、但原文未核到（系统拒绝给号）")
+    A("")
+    if not s["pending"]:
+        A("无。")
+        A("")
+    else:
+        A("| 知识点 | 学段 | 学科 | 名称 | 现在挂的 |")
+        A("|---|---|---|---|---|")
+        for k in s["pending"]:
+            A(f"| `{k['code']}` | {k['band']} | {k.get('subject','')} | "
+              f"{k['name']} | `{k['curriculum_ref']}`（已确认不属该编号） |")
+        A("")
+        A("这些号在课标里指别的东西，但正确的号没拿到原文，所以**不填新号**——"
+          "填一个看起来合理的，比留着错的更难发现。")
+        A("")
+
+    A("## 二、卡住校验的（`fill_topic.py --check` 直接报错）")
     A("")
     if not s["empty"]:
         A("无。")
@@ -113,7 +142,7 @@ def report(kps: list) -> str:
           "目标卡没有课标条目号就不能申报，`--apply` 也就过不去。")
         A("")
 
-    A("## 二、不挡校验、但挡「可申报」的（填的是领域名）")
+    A("## 三、不挡校验、但挡「可申报」的（没标注、又不像号的）")
     A("")
     if not s["domain"]:
         A("无。")
@@ -126,28 +155,35 @@ def report(kps: list) -> str:
               f"{k['name']} | `{k['curriculum_ref']}` |")
         A("")
 
-    A("## 三、按学科看：哪个学科一条真条目号都没有")
+    A("## 四、按学科看：哪个学科一条真条目号都没有")
     A("")
-    A("这一节比逐条看更能说明问题——如果某个学科下所有知识点填的都是领域名，"
-      "那不是漏了几个，是这个学科从建表起就没对着课标核过。")
+    A("这一节比逐条看更能说明问题——如果某个学科下所有知识点都「按口径标注」，"
+      "那不是漏了几个，是**这套课标本身就不分 X.Y 条目**，只能写定位串。")
     A("")
     subj = {}
+    keys = ("ok", "noted", "pending", "empty", "domain")
     for k in kps:
-        subj.setdefault(k.get("subject", "?"), {"ok": 0, "empty": 0, "domain": 0})
-        subj[k.get("subject", "?")][classify(k)] += 1
-    A("| 学科 | 带条目号 | 空 | 领域名 | 课标出处 |")
-    A("|---|---|---|---|---|")
+        s0 = subj.setdefault(k.get("subject", "?"), {x: 0 for x in keys})
+        s0[classify(k)] += 1
+    A("| 学科 | 条目号 | 按口径标注 | 待核 | 空 | 领域名 | 课标出处 |")
+    A("|---|---|---|---|---|---|---|")
     for name, c in sorted(subj.items(), key=lambda x: (x[1]["ok"], x[0])):
         book = SUBJECT_BOOK.get(name, "（未登记该学科对应的课标）")
-        flag = "**整科无真条目号**" if c["ok"] == 0 else ""
-        A(f"| {name} | {c['ok']} | {c['empty']} | {c['domain']} | {book} {flag} |")
+        if c["ok"] == 0 and c["noted"] > 0:
+            flag = "**该课标不分条目号**"
+        elif c["ok"] == 0:
+            flag = "**整科无真条目号**"
+        else:
+            flag = ""
+        A(f"| {name} | {c['ok']} | {c['noted']} | {c['pending']} | {c['empty']} | "
+          f"{c['domain']} | {book} {flag} |")
     A("")
 
-    A("## 四、去哪里找（同科同段已用过的条目号）")
+    A("## 五、去哪里找（同科同段已用过的条目号）")
     A("")
     A("编号规律自己看最可靠：同一学科同一学段里，相邻号码往往同属一节。")
     A("")
-    for k in s["empty"] + s["domain"]:
+    for k in s["empty"] + s["domain"] + s["pending"]:
         ps = peers(kps, k)
         A(f"**`{k['code']}` {k['name']}**（{k['band']} / {k.get('subject','')}）")
         A("")
@@ -206,6 +242,17 @@ def selftest() -> int:
         {k: len(v) for k, v in s.items()})
     chk("scan 不丢条目", sum(len(v) for v in s.values()) == len(fake))
 
+    # 2b. 落地课标号带来的两类新值，必须归对桶，否则正确的标注会被报成问题
+    chk("写了定位串且标了 position 的，算「按口径标注」不算领域名",
+        classify({"curriculum_ref": "数学课标·第四学段·统计与概率·(5)",
+                  "ref_status": "position"}) == "noted")
+    chk("标了 out_of_standard 的，也算已标注",
+        classify({"curriculum_ref": "超出本学段（科学课标7-9·7.1）",
+                  "ref_status": "out_of_standard"}) == "noted")
+    chk("已知编号不对、又没给新号的，单列「待核」而不是当成正常",
+        classify({"curriculum_ref": "3.4.1",
+                  "ref_status": "pending_curriculum_ref"}) == "pending")
+
     # 3. 参照系只给同 subject 同 band，不含自己
     ps = peers(fake, fake[1])
     chk("参照系只列同科同段", [p["code"] for p in ps] == ["A"], [p["code"] for p in ps])
@@ -257,8 +304,10 @@ def main() -> int:
         with open(OUT_MD, "w", encoding="utf-8", newline="\n") as f:
             f.write(md)
         print(f"已写出：{os.path.relpath(OUT_MD, ROOT)}")
-    print(f"知识点 {len(kps)} 条：带条目号 {len(s['ok'])}｜"
-          f"空 {len(s['empty'])}｜领域名 {len(s['domain'])}")
+    print(f"知识点 {len(kps)} 条：条目号 {len(s['ok'])}｜按课标口径标注 {len(s['noted'])}｜"
+          f"待核 {len(s['pending'])}｜空 {len(s['empty'])}｜领域名 {len(s['domain'])}")
+    for k in s["pending"]:
+        print(f"  [待核] {k['code']}  {k['band']}  {k['name']}  ← {k['curriculum_ref']}（已知不属该号）")
     for k in s["empty"]:
         print(f"  [空]   {k['code']}  {k['band']}  {k['name']}")
     for k in s["domain"]:

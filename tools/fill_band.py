@@ -59,8 +59,9 @@ _DRAFT_56 = {
         "main_subject": "science",
         "aux_subjects": ["math", "labor"],
         "periods": 4,
-        "curriculum_refs": ["3.2.1", "3.2.2", "1.2.1", "2.2.3",
-                            "统计与概率/数据的表示"],
+        "curriculum_refs": ["8.1", "8.1", "课程目标·5~6学段·探究实践",
+                            "劳动课标·第三学段·农业生产劳动",
+                            "数学课标·第三学段·统计与概率·数据的收集、整理与表达·(2)"],
         "objectives": [
             {"verb": "辨认",
              "content": "黄瓜的雄花和雌花，说出「雌花下面带着一条小黄瓜」这条区分依据",
@@ -329,7 +330,8 @@ _DRAFT_34 = {
         "main_subject": "science",
         "aux_subjects": ["labor"],
         "periods": 3,
-        "curriculum_refs": ["3.1.1", "1.3.1", "2.1.1"],
+        "curriculum_refs": ["5.4", "课程目标·3~4学段·探究实践",
+                            "劳动课标·第二学段·农业生产劳动"],
         "objectives": [
             {"verb": "指认",
              "content": "黄瓜的根、茎、叶、花、果，说出它们各长在植株的什么位置",
@@ -558,8 +560,9 @@ _DRAFT_79 = {
         "main_subject": "biology",
         "aux_subjects": ["math", "chinese"],
         "periods": 4,
-        "curriculum_refs": ["3.2.3", "跨学科/物质与能量",
-                            "统计与概率/方差", "写作/说明性文章"],
+        "curriculum_refs": ["4.2.1、4.2.2", "4.3.3",
+                            "数学课标·第四学段·统计与概率·抽样与数据分析·(5)",
+                            "语文课标·第四学段·实用性阅读与交流·(1)"],
         "objectives": [
             {"verb": "解释",
              "content": "卷须接触支架后，接触侧细胞伸长变慢、对侧变快，所以卷须弯向支架缠绕",
@@ -1230,10 +1233,10 @@ def selftest() -> int:
         len(r["problems"]) == 0 and len(r16["problems"]) > len(r["problems"]),
         (len(r["problems"]), len(r16["problems"])))
 
-    # 17b. 3-4：内容齐、只差一个课标条目号
+    # 17b. 3-4：内容齐、课标条目号已补齐（原缺 SCI-3-4-04，现标为超出本学段）
     r34 = check_band("3-4")
     chk("3-4 草案硬拦 0 条", not r34["problems"], r34["problems"][:3])
-    chk("3-4 只挂 1 个待补条目号", len(r34["ref_blank"]) == 1, r34["ref_blank"])
+    chk("3-4 的课标条目号已补齐（原缺 SCI-3-4-04）", not r34["ref_blank"], r34["ref_blank"])
     chk("3-4 的条目号欠账不混进硬拦", not any("尚未标注" in p for p in r34["problems"]),
         r34["problems"][:2])
     chk("3-4 题量全够", not r34["short"], r34["short"])
@@ -1241,10 +1244,10 @@ def selftest() -> int:
         "向触性" not in json.dumps(_DRAFTS["3-4"], ensure_ascii=False)
         and "导管" not in json.dumps(_DRAFTS["3-4"], ensure_ascii=False))
 
-    # 17c. 7-9：进机制，同样只差一个条目号
+    # 17c. 7-9：进机制，课标条目号已补齐（原缺 BIO-7-9-04，现挂 7.1）
     r79 = check_band("7-9")
     chk("7-9 草案硬拦 0 条", not r79["problems"], r79["problems"][:3])
-    chk("7-9 只挂 1 个待补条目号", len(r79["ref_blank"]) == 1, r79["ref_blank"])
+    chk("7-9 的课标条目号已补齐（原缺 BIO-7-9-04）", not r79["ref_blank"], r79["ref_blank"])
     chk("7-9 题量全够", not r79["short"], r79["short"])
     chk("7-9 讲了向触性机制",
         "向触性" in json.dumps(_DRAFTS["7-9"], ensure_ascii=False))
