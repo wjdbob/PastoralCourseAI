@@ -1372,9 +1372,14 @@ def selftest() -> int:
              if l.startswith(("| 课时数", "| 安全提示"))]
     chk("审读单里两条本校事实仍是待填",
         len(_row2) == 2 and all("【待本校填】" in l for l in _row2), _row2)
-    _sign = [l for l in _sheet_md.splitlines()
-             if "＿＿" in l and "日期" in l and re.match(r"^\s*[12][.、]", l)]
-    chk("结论不越界成签字（签字栏只由人动）",
+    # 签字行形如「1. 张三　日期：2026-12-05」。不能只找「日期」两字就认——
+    # 任务卡步骤里有「1. 第一天：记下日期，数茎长到第几节」，会被一起抓进来。
+    # 区别在冒号：签字的日期后面跟的是全角冒号。
+    def _is_sign(l):
+        return bool(re.match(r"^\s*[12][.、]\s*\S.*?日期[：:]", l))
+
+    _sign = [l for l in _sheet_md.splitlines() if _is_sign(l)]
+    chk("签字位是两行，且工具没往里写东西",
         "reviewed_by" not in _sheet_md and len(_sign) == 2, _sign)
 
     # 17b3. inject 这条支路：5-6 / 7-9 的表是增量修订的，行结构不能重排
@@ -1393,10 +1398,19 @@ def selftest() -> int:
     chk("存档条目不出现在依据里",
         "BIO-7-9-02" not in _with_footnotes(_base_md, _resolutions("7-9"),
                                             only={"BIO-7-9-04"}))
-    chk("inject 后签字栏仍是空的",
-        all("＿＿＿＿＿＿　日期：＿＿＿＿＿＿" in io.open(
-            os.path.join(OUT_DIR, f"{b}_审读单.md"), encoding="utf-8").read()
-            for b in ("5-6", "7-9")))
+    # 签没签是人的事，工具只管结构：两个签字位必须在，且不被注入的内容污染。
+    # 旧断言要求「签字栏永远是空的」——谁一签字它就红，3-4 / 5-6 / 7-9 填过之后
+    # 已经误报三次。错的是断言，不是签字：inject 只走「改定记录」章节的行，
+    # 签字栏在该章节之外，结构上就碰不到。
+    _sig = {}
+    for b in ("5-6", "7-9"):
+        _t = io.open(os.path.join(OUT_DIR, f"{b}_审读单.md"), encoding="utf-8").read()
+        _sig[b] = [l for l in _t.splitlines() if _is_sign(l)]
+    chk("inject 后签字位仍是两行",
+        all(len(v) == 2 for v in _sig.values()), _sig)
+    chk("签字位里没有工具写的内容",
+        all("reviewed_by" not in l and "【" not in l
+            for v in _sig.values() for l in v), _sig)
 
     # 17c. 7-9：进机制，课标条目号已补齐（原缺 BIO-7-9-04，现挂 7.1）
     r79 = check_band("7-9")

@@ -31,6 +31,9 @@ PLACEHOLDER = ("＿", "___", "…", "待填", "待定")
 _FILL = "＿_ \t\u3000"
 # 称呼不是姓名。闸要的是能追到人的名字
 _TITLE_HINT = ("老师", "教师", "某", "主任", "校长", "组长")
+# 中文里最典型的虚拟人名。格式上完全合规（两个字、互不相同），闸拦不住，
+# 只能提示；误报代价低（真有叫王五的极少），漏报代价高（会当成真人签了字）。
+_SUSPECT_NAME = re.compile(r"^[张王李赵刘][三四五六七八九]$|^某{2,}$|^[xX×]{2,}$")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
@@ -178,6 +181,9 @@ def report(rows: list) -> str:
             notes = []
             if any(h in c1 + c2 for h in _TITLE_HINT):
                 notes.append("姓名像是称呼，不是真名")
+            hits = [x for x in (c1, c2) if _SUSPECT_NAME.match(x)]
+            if hits:
+                notes.append("疑似占位名 " + "、".join(hits))
             if any(_core(d) and not DATE_RE.fullmatch(_core(d)) for d in (d1, d2)):
                 notes.append("日期不是 YYYY-MM-DD")
             state = "已双签" + ("（" + "；".join(notes) + "）" if notes else "")
@@ -190,6 +196,10 @@ def report(rows: list) -> str:
     A("")
     A("两位必须是**不同真名**——`fill_topic.py --check` 有这一道闸（`len(set(names)) != 2`），")
     A("同名会被判「两位审核人必须是不同的人」。系统不会代人签字。")
+    A("")
+    A("状态栏里的`疑似占位名`只提示、不拦截。`张三`、`李四`这类名字两个字、互不相同、")
+    A("不在黑名单里，`--apply` 会直接放行——闸只能拦明显是假的。出现这条提示，")
+    A("说明那一格还没落到真人身上，别拿它当审读记录用。")
     A("")
 
     A("## 二、签之前必须先处理完的必改项")
@@ -265,6 +275,14 @@ def selftest() -> int:
     chk("名字里夹下划线也算填了", not _blank("张＿兰"))
     chk("只有下划线和空格仍算没填", _blank("＿ ＿ ＿"))
 
+    # 1b. 占位名：格式完全合规，闸拦不住，只能提示
+    chk("张三算疑似占位", bool(_SUSPECT_NAME.match("张三")))
+    chk("李四算疑似占位", bool(_SUSPECT_NAME.match("李四")))
+    chk("某某算疑似占位", bool(_SUSPECT_NAME.match("某某")))
+    chk("张玉兰不算占位", not _SUSPECT_NAME.match("张玉兰"))
+    chk("李一不算占位（真有此名）", not _SUSPECT_NAME.match("李一"))
+    chk("王老师归称呼那档，不算占位", not _SUSPECT_NAME.match("王老师"))
+
     # 2. 表格解析（含被编辑器对齐过的分隔行）
     text = """## 四、教研组改定记录
 
@@ -308,6 +326,22 @@ def selftest() -> int:
     chk("汇总页提醒了先改后签", "签字顺序不能反" in md)
     chk("汇总页说明了双签不能同名", "不同真名" in md)
     chk("汇总页区分了题目审核另一条线", "不含题目审核" in md)
+    chk("汇总页说明了占位名只提示不拦", "只提示、不拦截" in md)
+
+    # 占位名必须真的出现在状态栏，不能只是写了条说明
+    fake = [{"band": "3-4", "exists": True, "changes": [], "checklists": [],
+             "signs": {"1": ("张三", "2026-12-05"), "2": ("李四", "2026-12-05")}}]
+    md_fake = report(fake)
+    row_fake = [l for l in md_fake.splitlines() if l.startswith("| 3-4")]
+    chk("张三李四会打出占位名提示",
+        "疑似占位名 张三、李四" in md_fake, row_fake[:1])
+
+    good = [{"band": "5-6", "exists": True, "changes": [], "checklists": [],
+             "signs": {"1": ("张玉兰", "2026-12-05"), "2": ("李建国", "2026-12-05")}}]
+    row_good = [l for l in report(good).splitlines() if l.startswith("| 5-6")]
+    # 只看签字行：说明段里本来就有「疑似占位名」这个词，整篇搜会永远命中
+    chk("真名不触发占位名提示",
+        bool(row_good) and "疑似占位名" not in row_good[0], row_good[:1])
     i_order = md.find("签字顺序不能反")
     i_sign = md.find("## 一、签字栏")
     chk("「先改后签」这句在签字栏之前", 0 < i_order < i_sign, (i_order, i_sign))
