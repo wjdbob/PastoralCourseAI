@@ -379,6 +379,12 @@ def main(fast: bool = False) -> int:
          _cmd("tools/curriculum_refs.py", "--selftest")),
         ("三学段双签汇总自测（解析 / 占位 / 先改后签）",
          _cmd("tools/sign_sheet.py", "--selftest")),
+        # 对照表要跟 kp.json 的现填值对账，库一改它就过期，所以这条是硬闸：
+        # 不要求课标号正确，只要求表里写的「现填」与库里一致。
+        ("课标条目号对照表 · 与 kp.json 对账",
+         _cmd("tools/kp_ref_map.py", "--check")),
+        ("课标条目号对照表自测（分组 / 红线 / 逐行可勾）",
+         _cmd("tools/kp_ref_map.py", "--selftest")),
     ]
     if not fast:
         steps += [
