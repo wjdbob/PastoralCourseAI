@@ -397,14 +397,21 @@ def render():
     A("| 文件 | 改什么（只改数据字段） |")
     A("|---|---|")
     A("| `answer/kp.json` | `curriculum_ref`；新增 `ref_status`（verified/candidate/position/methodology/out_of_standard）与 `ref_note` |")
-    A("| `prep/fill/T-CUC-01/topic_fill.json` | 卡片 `curriculum_refs` 数组里的号（一条引两个次位概念时自动拆成两元素） |")
+    A("| `prep/fill/T-CUC-01/topic_fill.json` | 卡片 `curriculum_refs` 数组里的号（元素与 kp 字段一字不差，**不拆分**） |")
     A("| `db/002_seed.sql` | kp 表与 topic_band 表里的引用值 |")
-    A("| `prep/fill/T-CUC-01/{3-4,5-6,7-9}_审读单.md` | 表格里那行课标号 |")
+    A("| `prep/fill/T-CUC-01/{3-4,5-6,7-9}_审读单.md` | **只换「课标条目号」那一行**，必改项里的「原填「…」」是历史记录，不能动 |")
+    A("| `prep/topic.json`、三份 `band_*_草案.json`、九份 `data/prep/plan_*.json` | 同名引用字段（这些不是历史归档，是校验器会读的现行数据） |")
     A("")
-    A("**故意不改**，因为它们记的是「当时」或者只是示例：`prep/README.md`（示例文字）、"
-      "`db/001_schema.sql`（注释里的 `{\"3.2.1\",\"5.1.3\"}`）、`prep/topic.json` 与 "
-      "`data/prep/plan_*.json`（历史计划归档）、`band_*_草案.json`（历史草案）。"
-      "全局替换会把这几处的示例一起改掉，看起来像改全了，其实改坏了。")
+    A("**只故意不改两处**，因为它们只是示例：`prep/README.md`（示例文字）、"
+      "`db/001_schema.sql`（注释里的 `{\"3.2.1\",\"5.1.3\"}`）。"
+      "全局替换会把示例一起改掉，看起来像改全了，其实是把文档改坏。")
+    A("")
+    A("踩过的两个坑，写在这里免得下次重演：")
+    A("")
+    A("1. **`_dump` 不能统一缩进。** `topic_fill.json` 用 1 个空格、其他用 2 个。"
+      "统一成 2 会让 2542 行全变，真改动淹没在格式噪音里。现在按原文件缩进走。")
+    A("2. **审读单不能全文替换。** 必改项表里写着「原填「A」→ 已改为「B」」，"
+      "全文替换会把它改成「原填「B」→ 已改为「B」」，语义反了。现在只替换课标条目号那一行。")
     A("")
     A("**好消息**：审核指纹只覆盖题干、选项、答案、错项诊断（`assess/review.py:39`），"
       "不含 `curriculum_ref`。所以换号**不触发题目重审**，`drift` 也不会报。")
