@@ -385,8 +385,18 @@ def validate_doc(doc: dict, code: str, kp: dict = None,
         objs = c.get("objectives") or []
         if len(objs) < 3:
             bad(f"{tag} 至少 3 条目标，实际 {len(objs)}")
-        if isinstance(periods, int) and periods >= 1 and len(objs) > periods + 1:
-            bad(f"{tag} 目标 {len(objs)} 条 > 课时 {periods} + 1，单课时承接太多")
+        # 「目标数 ≤ 课时 + 1」本意是拦「一节课塞太多新内容」。复习目标不引入
+        # 新内容（内容在低学段已教，这里只当比较两块地的工具），故不计入负荷。
+        # 但要求显式 review=True：想多塞一条真新内容，这条闸照样拦。
+        n_review = sum(1 for o in objs if o.get("review") is True)
+        if n_review > 1:
+            bad(f"{tag} 复习目标最多 1 条（实际 {n_review}），这个口子不能开成通道")
+        if isinstance(periods, int) and periods >= 1:
+            limit = periods + 1 + n_review
+            if len(objs) > limit:
+                tail = f" + 复习 {n_review}" if n_review else ""
+                bad(f"{tag} 目标 {len(objs)} 条 > 课时 {periods} + 1{tail}，"
+                    "单课时承接太多")
         used = set()
         for i, o in enumerate(objs, 1):
             verb = str(o.get("verb") or "").strip()
@@ -839,6 +849,28 @@ def selftest() -> int:
                         paths, backup_dir=os.path.join(tmp, "bak"))
         chk("命令行审核人与文档不一致被拒", not r2["ok"] and r2["stage"] == "reviewers")
         chk("自测未改动真课题文件 prep/topic.json", _sha(real_topic) == real_hash)
+
+        # 「复习目标不计入负荷」这个口子：能开，但不能开成通道。
+        # 3-4 段是 3 目标 / 3 课时，上限 4，可以再加一条而不触顶；
+        # 校验本身不区分内容新旧，所以我们只测「计数规则」这一层。
+        d = clone()
+        c = d["cards"][1]                       # 5-6 段：5 目标 / 4 课时
+        base = len(c["objectives"])
+        chk("5-6 段样本是 5 目标 4 课时（上限 5）",
+            base == 5 and c["periods"] == 4, f"{base}/{c['periods']}")
+        _extra = {"verb": "计算并比较", "content": "两块地四周株高的平均数",
+                  "kp_code": c["objectives"][2]["kp_code"]}
+        c["objectives"].append(dict(_extra))
+        chk("第 6 条普通目标被负荷闸拦下",
+            any("单课时承接太多" in x for x in validate_doc(d, "T-TOM-01", kp, kmap, bank)))
+        c["objectives"][-1]["review"] = True
+        chk("标了 review 的复习目标放行",
+            not any("单课时承接太多" in x
+                    for x in validate_doc(d, "T-TOM-01", kp, kmap, bank)))
+        c["objectives"].append(dict(_extra, review=True))
+        chk("两条复习目标被拦（口子不能开成通道）",
+            any("复习目标最多 1 条" in x
+                for x in validate_doc(d, "T-TOM-01", kp, kmap, bank)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
