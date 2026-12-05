@@ -27,6 +27,11 @@ BANDS = ("3-4", "5-6", "7-9")
 OUT_MD = os.path.join(ROOT, "out", "黄瓜三学段双签汇总.md")
 
 PLACEHOLDER = ("＿", "___", "…", "待填", "待定")
+# 填格时用的填充字符：老师在「＿＿＿＿」中间写名字是正常填法，得先剥掉再判
+_FILL = "＿_ \t\u3000"
+# 称呼不是姓名。闸要的是能追到人的名字
+_TITLE_HINT = ("老师", "教师", "某", "主任", "校长", "组长")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def sheet_path(band: str) -> str:
@@ -77,9 +82,21 @@ def parse_signs(text: str) -> dict:
     return out
 
 
+def _core(v: str) -> str:
+    """剥掉填格用的下划线与空白，留下人真正写进去的字。"""
+    return (v or "").strip(_FILL)
+
+
 def _blank(v: str) -> bool:
-    v = (v or "").strip()
-    return not v or any(p in v for p in PLACEHOLDER)
+    """判断一格是不是还没填。
+
+    先剥填充字符再看剩下什么：3-4 那格填成了「＿＿王老师＿＿」，两边下划线还在，
+    按老逻辑会判成「没填」。那是正常填法，不是空。
+    """
+    core = _core(v)
+    if not core:
+        return True
+    return any(p in core for p in PLACEHOLDER if p.strip(_FILL))
 
 
 def parse_checklists(text: str) -> list:
@@ -134,8 +151,9 @@ def report(rows: list) -> str:
     A(f"三个学段共 {total} 条必改项：**{total - total_missing - total_draft} 条已有结论**，"
       f"{total_draft} 条是建议稿或待本校填，{total_missing} 条还空着。")
     A("")
-    A("只有带`【已核原文】`的才算定论。带`【AI 拟·待追认】`的是方案、"
-      "带`【待本校填】`的是 AI 没有数据、问了也是编——这两类在签字前都要落定。")
+    A("`【已核原文】`与`【已定】`是定论；`【已替换·请核对】`要核对那一句；"
+      "`【AI 拟·待追认】`是方案、`【待本校填】`是 AI 没有数据、问了也是编——"
+      "后两类在签字前都要落定。")
     A("")
     A("**签字顺序不能反**：必改项没处理就签，签完 `--apply` 照样被闸拦下——")
     A("课标条目号空着，双签齐了也没用。先把改定结果填进审读单，再签。")
@@ -152,17 +170,23 @@ def report(rows: list) -> str:
         s = r["signs"]
         n1, d1 = s["1"]
         n2, d2 = s["2"]
-        done = not _blank(n1) and not _blank(n2)
-        if done and n1.strip() == n2.strip():
+        c1, c2 = _core(n1), _core(n2)
+        done = bool(c1) and bool(c2)
+        if done and c1 == c2:
             state = "**两人同名，无效**"
         elif done:
-            state = "已双签"
+            notes = []
+            if any(h in c1 + c2 for h in _TITLE_HINT):
+                notes.append("姓名像是称呼，不是真名")
+            if any(_core(d) and not DATE_RE.fullmatch(_core(d)) for d in (d1, d2)):
+                notes.append("日期不是 YYYY-MM-DD")
+            state = "已双签" + ("（" + "；".join(notes) + "）" if notes else "")
         elif not _blank(n1) or not _blank(n2):
             state = "缺一位"
         else:
             state = "待签"
-        A(f"| {r['band']} | {n1 or '＿＿＿＿'} | {d1 or '＿＿＿＿'} | "
-          f"{n2 or '＿＿＿＿'} | {d2 or '＿＿＿＿'} | {state} |")
+        A(f"| {r['band']} | {c1 or '＿＿＿＿'} | {_core(d1) or '＿＿＿＿'} | "
+          f"{c2 or '＿＿＿＿'} | {_core(d2) or '＿＿＿＿'} | {state} |")
     A("")
     A("两位必须是**不同真名**——`fill_topic.py --check` 有这一道闸（`len(set(names)) != 2`），")
     A("同名会被判「两位审核人必须是不同的人」。系统不会代人签字。")
@@ -235,7 +259,11 @@ def selftest() -> int:
     chk("下划线算没填", _blank("＿＿＿＿"))
     chk("三个下划线算没填", _blank("___"))
     chk("真名算填了", not _blank("张玉兰"))
-    chk("名字里带下划线仍算没填", _blank("张＿兰"))
+    # 老师把名字写在下划线中间是正常填法。旧逻辑见「＿＿」就判空，把 3-4 那一格
+    # 填好的字判成了没填——判据要剥掉填充字符再看。
+    chk("名字填在下划线中间算填了", not _blank("＿＿王老师＿＿＿＿"))
+    chk("名字里夹下划线也算填了", not _blank("张＿兰"))
+    chk("只有下划线和空格仍算没填", _blank("＿ ＿ ＿"))
 
     # 2. 表格解析（含被编辑器对齐过的分隔行）
     text = """## 四、教研组改定记录

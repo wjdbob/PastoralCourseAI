@@ -978,7 +978,8 @@ def _resolutions(band: str) -> dict:
 
 
 _STATE_TAG = {"confirm": "【已核原文】", "draft": "【AI 拟·待追认】",
-              "needs_school": "【待本校填】"}
+              "needs_school": "【待本校填】",
+              "settled": "【已定】", "replaced": "【已替换·请核对】"}
 
 
 def _res_cell(res: dict, key: str) -> str:
@@ -990,13 +991,115 @@ def _res_cell(res: dict, key: str) -> str:
     return _STATE_TAG.get(it.get("state"), "") + text
 
 
-def _res_basis(res: dict) -> list:
-    """把有依据的几条收成表下方的脚注，免得表格撑爆。"""
+def _res_basis(res: dict, only=None) -> list:
+    """把有依据的几条收成表下方的脚注，免得表格撑爆。
+
+    only 给了就只列这些 key——存档备用、表上没有对应行的条目不能出现在依据里，
+    否则教研组会去表里找一个不存在的行。
+    """
     out = []
     for k, it in (res.get("items") or {}).items():
+        if only is not None and k not in only:
+            continue
         if it.get("basis"):
             out.append(f"- `{k}`：{it['basis']}")
     return out
+
+
+def _row_key(cells: list):
+    """从审读单表格一行推 key。先判首列，再提 kp 号。
+
+    顺序不能反：7-9 的「变更记录」行说明里也提到 BIO-7-9-04（现共 12 道），
+    先提号会把知识点结论填进变更记录那一格。
+    """
+    first = cells[0]
+    if first == "课时数":
+        return "periods"
+    m = re.match(r"任务卡\s*(\d+)", first)
+    if m:
+        return "task_card_%s" % m.group(1)
+    if first == "安全提示":
+        return "safety"
+    if first == "变更记录":
+        return "change"
+    desc = cells[1] if len(cells) > 1 else ""
+    m = re.search(r"([A-Z]+-\d+-\d+-\d+)", desc)
+    return m.group(1) if m else None
+
+
+def inject(band: str):
+    """只填「改定后」那一列，不重排行、不动草案列。
+
+    为什么不能靠 --sheet 重生成：5-6 / 7-9 的审读单是多次 `--apply` 增量修订的，
+    与模板当前输出对不上——重生成会丢「已定」两条、又多冒出三条已被认可的
+    methodology / position 口径。行结构必须保住，只补空格。
+    """
+    p = os.path.join(OUT_DIR, f"{band}_审读单.md")
+    res = _resolutions(band)
+    if not (res.get("items") or {}):
+        raise SystemExit(f"{band} 没有改定结论文件：{band}_改定结论.json")
+    lines = io.open(p, encoding="utf-8").read().splitlines()
+    out, filled, used = [], 0, set()
+    in_sec = False
+    for ln in lines:
+        if ln.startswith("##"):
+            in_sec = "改定记录" in ln
+            out.append(ln)
+            continue
+        if in_sec and ln.strip().startswith("|"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            header = "必改项" in cells[0]
+            sep = bool(cells) and all(set(c) <= set("-: ") and c for c in cells)
+            if len(cells) >= 2 and not header and not sep:
+                key = _row_key(cells)
+                if key and key in res["items"]:
+                    out.append(f"| {cells[0]} | {cells[1]} | {_res_cell(res, key)} |")
+                    filled += 1
+                    used.add(key)
+                    continue
+        out.append(ln)
+    io.open(p, "w", encoding="utf-8", newline="\n").write(
+        _with_footnotes("\n".join(out) + "\n", res, only=used))
+    return p, filled, sorted(set(res["items"]) - used)
+
+
+_MARK_BASIS = "**结论依据**"
+_MARK_CHECK = "**待本校核对**"
+
+
+def _with_footnotes(text: str, res: dict, only=None) -> str:
+    """在签字栏之前补「结论依据」与「待本校核对」两段。
+
+    幂等：先把旧的这两段连同其间的空白切掉再重建，跑几次结果一样。
+    切到「两位审核人」为止，不碰签字栏本身。only 限定只列表上真有的条目。
+    """
+    cut = [text.find(m) for m in (_MARK_BASIS, _MARK_CHECK) if m in text]
+    if cut:
+        start = min(cut)
+        i = text.find("两位审核人", start)
+        if i > 0:
+            text = text[:start] + text[i:]
+    basis = _res_basis(res, only)
+    cl = []
+    for k, it in (res.get("items") or {}).items():
+        if only is not None and k not in only:
+            continue
+        for c in it.get("checklist") or []:
+            cl.append("- " + c)
+    block = ""
+    if basis:
+        block += (_MARK_BASIS + "（这几条有原文或提交记录可查，出处如下）：\n\n"
+                  + "\n".join(basis) + "\n\n")
+    if cl:
+        block += (_MARK_CHECK + "（只有本校教师能答，AI 没有这些数据）：\n\n"
+                  + "\n".join(cl) + "\n\n")
+    if block:
+        i = text.find("两位审核人")
+        if i < 0:                      # 没有签字栏就接在末尾，不吞掉最后一行
+            text = text.rstrip() + "\n\n" + block
+        else:
+            text = text[:i] + block + text[i:]
+    return text
 
 
 def sheet(band: str = "5-6") -> str:
@@ -1072,7 +1175,10 @@ def sheet(band: str = "5-6") -> str:
     else:
         L.append(f"| 任务卡 {tk['seq']} | 最后一张是加练项（{tk['title']}），"
                  f"是否作为课后作业 | {_res_cell(res, key)} |")
-    unsafe = "田间/农具几条" if band == "3-4" else "田间/刀片/红墨水/显微镜几条"
+    # 按学段给器材：5-6 没有刀片和显微镜，那是 7-9 的；写成一样的会让人去核不存在的东西
+    unsafe = {"3-4": "田间/农具几条",
+              "5-6": "田间/竹竿/麻绳/花粉几条",
+              "7-9": "田间/刀片/红墨水/显微镜几条"}.get(band, "各条")
     L.append(f"| 安全提示 | {unsafe}是否与本校实际相符 | {_res_cell(res, 'safety')} |")
     L.append(f"| 变更记录 | {d.get('change_note') or '本版无结构调整'} | "
              f"{_res_cell(res, 'change')} |")
@@ -1252,7 +1358,7 @@ def selftest() -> int:
     res34 = _resolutions("3-4")
     chk("3-4 结论表 6 条齐", len(res34.get("items") or {}) == 6,
         list((res34.get("items") or {}).keys()))
-    chk("无结论文件的学段不编结论", not _resolutions("5-6").get("items"))
+    chk("无结论文件的学段不编结论", not _resolutions("9-9").get("items"))
     chk("有原文依据的带【已核原文】",
         _res_cell(res34, "SCI-3-4-03").startswith("【已核原文】"))
     chk("本校事实必须显形为【待本校填】",
@@ -1266,8 +1372,31 @@ def selftest() -> int:
              if l.startswith(("| 课时数", "| 安全提示"))]
     chk("审读单里两条本校事实仍是待填",
         len(_row2) == 2 and all("【待本校填】" in l for l in _row2), _row2)
-    chk("结论不越界成签字",
-        "reviewed_by" not in _sheet_md and "＿＿＿＿＿＿　日期：＿＿＿＿＿＿" in _sheet_md)
+    _sign = [l for l in _sheet_md.splitlines()
+             if "＿＿" in l and "日期" in l and re.match(r"^\s*[12][.、]", l)]
+    chk("结论不越界成签字（签字栏只由人动）",
+        "reviewed_by" not in _sheet_md and len(_sign) == 2, _sign)
+
+    # 17b3. inject 这条支路：5-6 / 7-9 的表是增量修订的，行结构不能重排
+    chk("表格行 key：变更记录不被说明里的 kp 号带偏",
+        _row_key(["变更记录", "2026-12-05 接收原 3-4 的 6 道卷须题（BIO-7-9-04 现共 12 道）", ""])
+        == "change")
+    chk("表格行 key：课时 / 任务卡 / 安全都认得出",
+        _row_key(["课时数", "4 课时是否与校历…", ""]) == "periods"
+        and _row_key(["任务卡 4", "拓展层（challenge）…", ""]) == "task_card_4"
+        and _row_key(["安全提示", "田间/刀片几条…", ""]) == "safety")
+    r56 = _resolutions("5-6")
+    _base_md = "表\n\n两位审核人（不同真名）：\n\n1. ＿＿＿＿＿＿\n"
+    _once = _with_footnotes(_base_md, r56, only=set(r56["items"]))
+    chk("脚注幂等（跑两次不会叠一份）",
+        _once == _with_footnotes(_once, r56, only=set(r56["items"])))
+    chk("存档条目不出现在依据里",
+        "BIO-7-9-02" not in _with_footnotes(_base_md, _resolutions("7-9"),
+                                            only={"BIO-7-9-04"}))
+    chk("inject 后签字栏仍是空的",
+        all("＿＿＿＿＿＿　日期：＿＿＿＿＿＿" in io.open(
+            os.path.join(OUT_DIR, f"{b}_审读单.md"), encoding="utf-8").read()
+            for b in ("5-6", "7-9")))
 
     # 17c. 7-9：进机制，课标条目号已补齐（原缺 BIO-7-9-04，现挂 7.1）
     r79 = check_band("7-9")
@@ -1364,6 +1493,7 @@ def main() -> int:
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--inject", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 
@@ -1403,6 +1533,15 @@ def main() -> int:
         p = dump_draft(a.band)
         print("草案已写入：", os.path.relpath(p, ROOT))
         print("提示：这只是草案，reviewed_by 为空，未代签。")
+        return 0
+
+    if a.inject:
+        p, n, miss = inject(a.band)
+        print(f"已填 {n} 格：", os.path.relpath(p, ROOT))
+        if miss:
+            print("结论文件里这几条在这份审读单上没有对应行（存档备用）：",
+                  "、".join(miss))
+        print("行结构与草案列未动；签字栏未动。")
         return 0
 
     if a.sheet:
