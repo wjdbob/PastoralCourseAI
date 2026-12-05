@@ -270,6 +270,21 @@ def h_unlock(ctx: Context, m, q: dict, b: dict):
 # ----------------------------------------------------------------------
 # 7. 组卷（仅 approved 题；派发即快照，返回 issue_id 供作答）
 # ----------------------------------------------------------------------
+def _kp_for_quiz(ctx: Context, tid: str, band: str) -> list:
+    """组卷的知识点集合以目标卡为准，不以题库为准。
+
+    题库里会留着目标卡上没有的题：3-4 的 SCI-3-4-02（水/阳光/空气）当初就决定
+    不教，7-9 的 BIO-7-9-01（光合呼吸）属于别的单元。按题库全集组卷，这两组题
+    会被抽进没教过它们的卷子——「有题无课」。卷子该照课出，不照题库出。
+
+    目标卡取不到时退回旧行为（按题库全集），骨架课题进不到这里
+    （resolve_topic 已对非 filled 抛 409）。
+    """
+    card = ctx.course(tid).card(band)
+    codes = list(card.kp_codes) if card else []
+    return codes or ctx.bank().kp_codes(band, topic_id=tid)
+
+
 def h_quiz(ctx: Context, m, q: dict, b: dict):
     from assess.paper import Blueprint, assemble
     band = q.get("band", "5-6")
@@ -282,7 +297,8 @@ def h_quiz(ctx: Context, m, q: dict, b: dict):
     tid = ctx.resolve_topic(q.get("topic_id"))
     kw = {"items": n} if n else {}
     # 按课题隔离候选池：番茄题不会被组进别的课题卷子
-    bp = Blueprint.for_band(band, bank.kp_codes(band, topic_id=tid),
+    # 知识点取目标卡而非题库：没教的知识点即使有题也不组进来
+    bp = Blueprint.for_band(band, _kp_for_quiz(ctx, tid, band),
                             topic_id=tid, **kw)
     paper = assemble(bank, bp, seed=seed)
     issue = ctx.store().issue(paper,

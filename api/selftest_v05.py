@@ -172,6 +172,18 @@ def _checks():
             all("answer" not in q and "distractor_diag" not in q
                 for q in (data.get("questions") or [])), "答案字段泄漏")
 
+        # ---- 4b. 有题无课：组卷按目标卡过滤，不按题库全集 ----
+        # 题库里留着目标卡没挂的题（3-4 的水/阳光/空气当初决定不教，
+        # 7-9 的光合呼吸属于别的单元）。照题库出卷 = 抽到没教的内容。
+        for band, off_card in (("3-4", "SCI-3-4-02"), ("7-9", "BIO-7-9-01")):
+            st, d, _ = api("GET",
+                           f"/api/quiz?band={band}&n=20&seed=3&topic_id=T-CUC-01")
+            data = d.get("data", {})
+            kps = {q["kp"] for q in (data.get("questions") or [])}
+            chk(f"{band} 组卷不含目标卡外的 {off_card}",
+                st == 200 and bool(kps) and off_card not in kps,
+                f"status={st} kps={sorted(kps)}")
+
         # ---- 5. 跨学段知识点映射 ----
         st, d, _ = api("GET", "/api/kp-map")
         data = d.get("data", {})
