@@ -82,6 +82,21 @@ def _blank(v: str) -> bool:
     return not v or any(p in v for p in PLACEHOLDER)
 
 
+def parse_checklists(text: str) -> list:
+    """取审读单里的「待本校核对」清单——只有本校教师能答的那几条。"""
+    if "**待本校核对**" not in text:
+        return []
+    tail = text.split("**待本校核对**")[-1]
+    out = []
+    for ln in tail.splitlines():
+        s = ln.strip()
+        if s.startswith(">"):
+            break
+        if s.startswith("- "):
+            out.append(s[2:].strip())
+    return out
+
+
 def read_all() -> list:
     rows = []
     for b in BANDS:
@@ -91,7 +106,8 @@ def read_all() -> list:
             continue
         text = open(p, encoding="utf-8").read()
         rows.append({"band": b, "exists": True, "changes": parse_changes(text),
-                     "signs": parse_signs(text), "path": p})
+                     "signs": parse_signs(text), "path": p,
+                     "checklists": parse_checklists(text)})
     return rows
 
 
@@ -105,12 +121,21 @@ def report(rows: list) -> str:
     A("")
 
     total_missing = 0
+    total_draft = 0
     for r in rows:
         if r.get("changes"):
-            n = sum(1 for c in r["changes"] if _blank(c[2]) if len(c) > 2)
-            total_missing += n
-    A(f"三个学段共 {sum(len(r.get('changes') or []) for r in rows)} 条必改项，"
-      f"其中 **{total_missing} 条还没填改定结果**。")
+            for c in r["changes"]:
+                got = c[2] if len(c) > 2 else ""
+                if _blank(got):
+                    total_missing += 1
+                elif "【待本校填】" in got or "【AI 拟" in got:
+                    total_draft += 1
+    total = sum(len(r.get("changes") or []) for r in rows)
+    A(f"三个学段共 {total} 条必改项：**{total - total_missing - total_draft} 条已有结论**，"
+      f"{total_draft} 条是建议稿或待本校填，{total_missing} 条还空着。")
+    A("")
+    A("只有带`【已核原文】`的才算定论。带`【AI 拟·待追认】`的是方案、"
+      "带`【待本校填】`的是 AI 没有数据、问了也是编——这两类在签字前都要落定。")
     A("")
     A("**签字顺序不能反**：必改项没处理就签，签完 `--apply` 照样被闸拦下——")
     A("课标条目号空着，双签齐了也没用。先把改定结果填进审读单，再签。")
@@ -163,6 +188,13 @@ def report(rows: list) -> str:
             mark = "_待填_" if _blank(got) else got
             A(f"| {item} | {desc} | {mark} |")
         A("")
+        if r.get("checklists"):
+            A("这个学段还有几件事**只有本校教师能答**，AI 没有校历、花期、地块信息，"
+              "问了也是编：")
+            A("")
+            for c in r["checklists"]:
+                A(f"- {c}")
+            A("")
 
     A("## 三、签完怎么回填")
     A("")

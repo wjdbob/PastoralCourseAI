@@ -25,6 +25,7 @@ import copy
 import io
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -340,7 +341,7 @@ _DRAFT_34 = {
              "content": "黄瓜的根、茎、叶、花、果，说出它们各长在植株的什么位置",
              "kp_code": "SCI-3-4-01"},
             {"verb": "记录",
-             "content": "用图画和符号记下三天里茎长到哪里、卷须绕了几圈",
+             "content": "用图画和符号记下三天里茎长到第几节、展开的叶子多了几片",
              "kp_code": "SCI-3-4-03"},
             {"verb": "辨认",
              "content": "竹竿和麻绳两样农具，说出拿、插、放时要注意什么",
@@ -348,22 +349,22 @@ _DRAFT_34 = {
         ],
         "key_points": [
             "根在土里、茎立着、叶长在茎上、花在叶边、果在花后面",
-            "卷须碰到竹竿会绕上去",
-            "图画加符号的记录方式：高到哪、绕几圈",
+            "卷须会缠住竿子，它不是叶子——只看到会缠，不问为什么",
+            "图画加符号的记录方式：到第几节、展开的叶子几片",
             "竹竿尖端朝下插，绳子不绕脖子",
         ],
         "difficult_points": [
-            "把卷须当成小叶子，说不出它会绕",
+            "把卷须当成一片叶子，分不清它和叶",
             "记录只画不看：画的和地里那株对不上",
         ],
-        "field_activity": "指认一株黄瓜的五个部分；数 5 根卷须绕住了什么、绕几圈；插竹竿拴麻绳；连记三天",
+        "field_activity": "指认一株黄瓜的五个部分；数这株长到第几节、展开的叶子有几片；插竹竿拴麻绳；连记三天",
         "assessment_note": "植株五个部分的标注图 1 张 + 三天记录表 1 份 + 插竿操作过关（竿不晃、绳不松）",
     },
     "period_design": {
         "_defaults": {
             "board": [
                 "根（土里）· 茎（立着）· 叶（在茎上）· 花（在叶边）· 果（在花后面）",
-                "卷须 = 会绕竿子的小手",
+                "卷须 = 会缠住竿子的小手，不是叶子",
             ],
             "materials": ["记录纸", "铅笔", "蜡笔", "放大镜", "竹竿", "麻绳（教师剪好）"],
             "safety": "只在田埂与畦面走，不踩畦埂；竹竿尖端朝下插，不举高；"
@@ -410,7 +411,7 @@ _DRAFT_34 = {
                  "place": "classroom", "minutes": 5,
                  "activity": "看两张不同日期的照片，问「不拍照的话，怎么才记得住它变了」",
                  "teacher": "引出记录表：要记什么、记在哪一列",
-                 "student": "说出要记的：多高了、卷须绕几圈了"},
+                 "student": "说出要记的：长到第几节了、叶子多了几片"},
                 {"name": "基地操作·插竿与拴绳",
                  "place": "field", "minutes": 18,
                  "activity": "每组插 1 根竹竿（离茎 10 cm），用麻绳在竿上系一个活结，把茎轻轻靠上去",
@@ -418,8 +419,8 @@ _DRAFT_34 = {
                  "student": "两人合作：一人扶竿一人系绳，系完摇一摇竿，不晃才算好"},
                 {"name": "整理·画好记录表",
                  "place": "classroom", "minutes": 12,
-                 "activity": "画三列记录表：日期 / 茎高到哪一节 / 卷须绕几圈，填上今天这一行",
-                 "teacher": "示范用符号：○ 表示还没绕，●● 表示绕两圈",
+                 "activity": "画三列记录表：日期 / 茎到第几节 / 展开的叶片数，填上今天这一行",
+                 "teacher": "示范用符号：○ 表示没有，● 表示 1；卷须绕住的就在备注格画个圈，没有就写 ○",
                  "student": "画表、填第一行，写上三天后要记的日期"},
                 {"name": "约定·三天后再来",
                  "place": "classroom", "minutes": 5,
@@ -431,7 +432,7 @@ _DRAFT_34 = {
             "difficult_points": ["竿插得离茎太近，伤到根", "记录表列数不够，三天后没地方写"],
             "materials": ["竹竿（每组 1 根）", "麻绳（教师剪成 30 cm）", "记录纸", "蜡笔"],
             "safety": "竹竿尖端朝下插，不举高、不对人；麻绳不绕颈；系绳时手指离活结远一点。",
-            "board": ["插竿：离茎 10 cm，插到不晃", "记录三列：日期 / 高到哪 / 绕几圈"],
+            "board": ["插竿：离茎 10 cm，插到不晃", "记录三列：日期 / 到第几节 / 叶片数"],
         },
     },
     "period_objectives": {
@@ -478,19 +479,21 @@ _DRAFT_34 = {
         },
         {
             "seq": 3,
-            "title": "连记三天：茎长到哪、卷须绕几圈",
+            "title": "连记三天：茎到第几节、叶子多了几片",
             "kp_codes": ["SCI-3-4-03"],
             "minutes": 20,
             "materials": ["记录表", "蜡笔"],
             "safety_note": "不踩畦埂；不揪卷须、不动竹竿",
-            "done_criteria": "三天各记一行，共三行；每行都有日期、茎高到哪一节、卷须圈数",
+            "done_criteria": "三天各记一行，共三行；每行都有日期、茎到第几节、展开的叶片数；"
+                             "已抽卷须的组在备注格加记圈数，没有的写 ○",
             "steps": [
                 "第一天：记下日期，数茎长到第几节",
-                "数这株上的卷须绕了几圈，用符号记",
-                "第二、三天同一时间再来，重复上面两步",
+                "数一数展开的叶子有几片（只数完全展开的，卷着的芽不算）",
+                "已经抽出卷须的，看它缠住了什么、绕了几圈，写在备注格；没有就不写",
+                "第二、三天同一时间再来，重复上面三步",
                 "三天记完，比一比哪一天长得最多",
             ],
-            "record_hint": "三行表：日期 / 高到第几节 / 绕几圈（用 ○ ● 表示）",
+            "record_hint": "三行表：日期 / 到第几节 / 叶片数（卷须圈数记在备注，有则记）",
             "tier": "base",
         },
     ],
@@ -965,9 +968,41 @@ def dump_draft(band: str = "5-6") -> str:
     return path
 
 
+def _resolutions(band: str) -> dict:
+    """读该学段的改定结论（若已起草）。没有就返回空表，行为与旧版一致。"""
+    p = os.path.join(OUT_DIR, f"{band}_改定结论.json")
+    if not os.path.exists(p):
+        return {"items": {}}
+    with io.open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+_STATE_TAG = {"confirm": "【已核原文】", "draft": "【AI 拟·待追认】",
+              "needs_school": "【待本校填】"}
+
+
+def _res_cell(res: dict, key: str) -> str:
+    """第 3 列的一格。带状态标签，谁也一眼看不出这是签字。"""
+    it = (res.get("items") or {}).get(key)
+    if not it:
+        return ""
+    text = (it.get("text") or "").replace("|", "／").replace("\n", " ")
+    return _STATE_TAG.get(it.get("state"), "") + text
+
+
+def _res_basis(res: dict) -> list:
+    """把有依据的几条收成表下方的脚注，免得表格撑爆。"""
+    out = []
+    for k, it in (res.get("items") or {}).items():
+        if it.get("basis"):
+            out.append(f"- `{k}`：{it['basis']}")
+    return out
+
+
 def sheet(band: str = "5-6") -> str:
     """出审读单：每个字段一行，右边留「教研组改定」，末尾留双签位。"""
     d = _draft(band)
+    res = _resolutions(band)
     L = [f"# {CODE} {band} 学段内容草案（待审读）", "",
          "> 系统起草，未代签。左边是草案，右边留空给教研组改。",
          "> 改完把结论填回 `topic_fill.json`，再走 `fill_topic.py --apply`。", "",
@@ -1021,22 +1056,39 @@ def sheet(band: str = "5-6") -> str:
     L += ["## 四、教研组改定记录", "", "| 必改项 | 说明 | 改定后 |", "|---|---|---|"]
     for k in r["ref_blank"]:
         L.append(f"| 补课标条目号 | {k} 的 curriculum_ref 还是空的，"
-                 "目标卡引用了它，闸会拦下 |  |")
+                 f"目标卡引用了它，闸会拦下 | {_res_cell(res, k)} |")
     for k in r["ref_soft"]:
-        L.append(f"| 换真条目号 | {k} |  |")
+        m = re.match(r"([A-Z]+-\d+-\d+-\d+)", k)
+        L.append(f"| 课标条目号 | {k} | {_res_cell(res, m.group(1) if m else k)} |")
     periods = (d.get("card") or {}).get("periods")
-    L.append(f"| 课时数 | {periods} 课时是否与校历、基地那一周的花期对得上 |  |")
+    L.append(f"| 课时数 | {periods} 课时是否与校历、基地那一周的花期对得上 | "
+             f"{_res_cell(res, 'periods')} |")
     last = [t for t in d["task_cards"] if t.get("tier") == "challenge"]
+    tk = last[-1] if last else d["task_cards"][-1]
+    key = f"task_card_{tk['seq']}"
     if last:
-        L.append(f"| 任务卡 {last[-1]['seq']} | 拓展层（challenge），"
-                 "是否只发给学有余力的小组 |  |")
+        L.append(f"| 任务卡 {tk['seq']} | 拓展层（challenge），"
+                 f"是否只发给学有余力的小组 | {_res_cell(res, key)} |")
     else:
-        tail = d["task_cards"][-1]
-        L.append(f"| 任务卡 {tail['seq']} | 最后一张是加练项（{tail['title']}），"
-                 "是否作为课后作业 |  |")
+        L.append(f"| 任务卡 {tk['seq']} | 最后一张是加练项（{tk['title']}），"
+                 f"是否作为课后作业 | {_res_cell(res, key)} |")
     unsafe = "田间/农具几条" if band == "3-4" else "田间/刀片/红墨水/显微镜几条"
-    L.append(f"| 安全提示 | {unsafe}是否与本校实际相符 |  |")
-    L.append(f"| 变更记录 | {d.get('change_note') or '本版无结构调整'} |  |")
+    L.append(f"| 安全提示 | {unsafe}是否与本校实际相符 | {_res_cell(res, 'safety')} |")
+    L.append(f"| 变更记录 | {d.get('change_note') or '本版无结构调整'} | "
+             f"{_res_cell(res, 'change')} |")
+    basis = _res_basis(res)
+    if basis:
+        L += ["", "**结论依据**（上表带`【已核原文】`的几条，原文出处如下）：", ""]
+        L += basis
+    cl = []
+    for it in (res.get("items") or {}).values():
+        for c in it.get("checklist") or []:
+            cl.append("- " + c)
+    if cl:
+        L += ["", "**待本校核对**（只有本校教师能答，AI 没有这些数据）：", ""]
+        L += cl
+    if res.get("note"):
+        L += ["", f"> {res['note']}"]
     L += ["", "两位审核人（不同真名）：", "",
           "1. ＿＿＿＿＿＿　日期：＿＿＿＿＿＿", "2. ＿＿＿＿＿＿　日期：＿＿＿＿＿＿", ""]
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -1195,6 +1247,27 @@ def selftest() -> int:
     chk("3-4 不讲机制（不出现向触性/导管）",
         "向触性" not in json.dumps(_DRAFTS["3-4"], ensure_ascii=False)
         and "导管" not in json.dumps(_DRAFTS["3-4"], ensure_ascii=False))
+
+    # 17b2. 改定结论的注入：能填的要填，不能填的必须显形，且绝不能变成签字
+    res34 = _resolutions("3-4")
+    chk("3-4 结论表 6 条齐", len(res34.get("items") or {}) == 6,
+        list((res34.get("items") or {}).keys()))
+    chk("无结论文件的学段不编结论", not _resolutions("5-6").get("items"))
+    chk("有原文依据的带【已核原文】",
+        _res_cell(res34, "SCI-3-4-03").startswith("【已核原文】"))
+    chk("本校事实必须显形为【待本校填】",
+        _res_cell(res34, "periods").startswith("【待本校填】")
+        and _res_cell(res34, "safety").startswith("【待本校填】"))
+    chk("AI 方案与定论分开标",
+        _res_cell(res34, "task_card_3").startswith("【AI 拟·待追认】"))
+    _sheet_md = io.open(os.path.join(OUT_DIR, "3-4_审读单.md"), encoding="utf-8").read()
+    _sec4 = _sheet_md.split("## 四、教研组改定记录")[-1]
+    _row2 = [l for l in _sec4.splitlines()
+             if l.startswith(("| 课时数", "| 安全提示"))]
+    chk("审读单里两条本校事实仍是待填",
+        len(_row2) == 2 and all("【待本校填】" in l for l in _row2), _row2)
+    chk("结论不越界成签字",
+        "reviewed_by" not in _sheet_md and "＿＿＿＿＿＿　日期：＿＿＿＿＿＿" in _sheet_md)
 
     # 17c. 7-9：进机制，课标条目号已补齐（原缺 BIO-7-9-04，现挂 7.1）
     r79 = check_band("7-9")
