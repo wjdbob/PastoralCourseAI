@@ -21,12 +21,29 @@ from .paper import Blueprint, assemble, render_student, render_teacher
 from . import report as rp
 from .store import Store
 
-def _bp(bank: Bank, band: str, items=None, seed=0) -> Blueprint:
-    kps = bank.kp_codes(band)
+def _card_kp_codes(topic: str, band: str) -> list:
+    """目标卡上的知识点。读的是同一份卡片数据，不另立口径。"""
+    from prep.cards import Course
+    from prep.store import PrepStore
+    course = Course(selections_path=PrepStore().selections_path, topic_id=topic)
+    card = course.card(band)
+    return list(card.kp_codes) if card else []
+
+
+def _bp(bank: Bank, band: str, items=None, seed=0, topic=None) -> Blueprint:
+    """不传 topic 时沿用旧行为（按题库全集），v0.1 调用方零改动。
+
+    传了 topic 就按目标卡出卷——与 API 的 h_quiz 同一口径。这个差别只在
+    题库留着卡外题时才显现：API 不抽，命令行也不该抽，否则教研组看到的
+    预览卷和学生拿到的卷不是同一张。
+    """
     kw = {}
     if items:
         kw["items"] = items
-    return Blueprint.for_band(band, kps, **kw)
+    if not topic:
+        return Blueprint.for_band(band, bank.kp_codes(band), **kw)
+    kps = _card_kp_codes(topic, band) or bank.kp_codes(band, topic_id=topic)
+    return Blueprint.for_band(band, kps, topic_id=topic, **kw)
 
 
 # ----------------------------------------------------------------------
@@ -48,7 +65,7 @@ def cmd_check(args):
 
 def cmd_paper(args):
     bank = Bank()
-    bp = _bp(bank, args.band, args.items, args.seed)
+    bp = _bp(bank, args.band, args.items, args.seed, args.topic)
     seen = {}
     if args.seen:
         seen = {q.strip(): 1 for q in args.seen.split(",") if q.strip()}
@@ -368,6 +385,8 @@ def main(argv=None) -> int:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default="out")
     p.add_argument("--seen", default="", help="近期已见题 id，逗号分隔")
+    p.add_argument("--topic", default=None,
+                   help="课题号；给了就按目标卡出卷，与 API 同一口径")
     p.set_defaults(func=cmd_paper)
 
     p = sub.add_parser("review", help="题目审核（C17）：列表 / 通过 / 驳回 / 补签")

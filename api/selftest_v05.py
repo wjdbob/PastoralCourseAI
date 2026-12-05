@@ -173,16 +173,25 @@ def _checks():
                 for q in (data.get("questions") or [])), "答案字段泄漏")
 
         # ---- 4b. 有题无课：组卷按目标卡过滤，不按题库全集 ----
-        # 题库里留着目标卡没挂的题（3-4 的水/阳光/空气当初决定不教，
-        # 7-9 的光合呼吸属于别的单元）。照题库出卷 = 抽到没教的内容。
-        for band, off_card in (("3-4", "SCI-3-4-02"), ("7-9", "BIO-7-9-01")):
+        # 题库里会留着目标卡没挂的题。照题库出卷 = 抽到没教的内容。
+        # 断言的是「卷内 kp ⊆ 目标卡 kp」这个不变量，不写死具体 kp ——
+        # 教研组将来真把某知识点补进卡里，写死的断言会反过来报假警。
+        card_kps = {c["band"]: {o["kp_code"] for o in c.get("objectives", [])}
+                    for c in json.load(open(
+                        os.path.join(ROOT, "prep", "topics", "T-CUC-01.json"),
+                        encoding="utf-8"))["cards"]}
+        for band, kps_on_card in card_kps.items():
             st, d, _ = api("GET",
                            f"/api/quiz?band={band}&n=20&seed=3&topic_id=T-CUC-01")
             data = d.get("data", {})
-            kps = {q["kp"] for q in (data.get("questions") or [])}
-            chk(f"{band} 组卷不含目标卡外的 {off_card}",
-                st == 200 and bool(kps) and off_card not in kps,
-                f"status={st} kps={sorted(kps)}")
+            qs = data.get("questions") or []
+            got = {q["kp"] for q in qs}
+            chk(f"{band} 组卷知识点不超出目标卡",
+                st == 200 and bool(got) and got <= kps_on_card,
+                f"status={st} 卡外={sorted(got - kps_on_card)}")
+            # 另一半是「有课无题」：卡上写了却不给题，卷子就缺一块
+            chk(f"{band} 组卷覆盖目标卡全部知识点",
+                kps_on_card <= got, f"缺 {sorted(kps_on_card - got)}")
 
         # ---- 5. 跨学段知识点映射 ----
         st, d, _ = api("GET", "/api/kp-map")

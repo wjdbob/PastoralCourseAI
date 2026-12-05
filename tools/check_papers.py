@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 
@@ -21,6 +22,28 @@ from assess.bank import Bank                                   # noqa: E402
 from assess.paper import Blueprint, assemble                  # noqa: E402
 
 ROUNDS = 8
+
+
+def _filled_cards() -> list:
+    """[(code, band, [kp...])]，只取 content_status=filled 的课题。
+
+    skeleton 课题没有目标卡，课程口径无从谈起。
+    """
+    reg = json.load(open(os.path.join(ROOT, "prep", "topics", "registry.json"),
+                         encoding="utf-8"))
+    out = []
+    for t in reg.get("topics", []):
+        if t.get("content_status") != "filled" or not t.get("source"):
+            continue
+        path = os.path.join(ROOT, t["source"])
+        if not os.path.exists(path):
+            continue
+        for c in json.load(open(path, encoding="utf-8")).get("cards") or []:
+            kps = sorted({o["kp_code"] for o in (c.get("objectives") or [])
+                          if o.get("kp_code")})
+            if kps:
+                out.append((t["code"], c["band"], kps))
+    return out
 
 
 def main() -> int:
@@ -83,6 +106,27 @@ def main() -> int:
             print(f"    ⚠️ 答案扎堆：{keyhot[:3]}")
         if max(secs) > bp.time_budget_sec:
             print(f"    ⚠️ 最长卷 {max(secs)}s 超预算 {bp.time_budget_sec}s")
+    # ---- 课程口径：卷子按目标卡出，不按题库全集 ----
+    # 上面一轮证明「题库每个 kp 都能出题」，那是题库健康度；这一轮证明
+    # 「卷子只出教过的内容」，那是课程契约。两件事混在一起，后者会被前者
+    # 掩盖 —— 题库越全，越看不出卷子超纲。
+    print("-" * 72)
+    print("课程口径：按目标卡出卷（filled 课题）")
+    for code, band, card_kps in _filled_cards():
+        bp = Blueprint.for_band(band, card_kps, topic_id=code)
+        p = assemble(bank, bp, seed=1000)
+        got = {it["kp"] for it in p.items}
+        over = sorted(got - set(card_kps))
+        miss = sorted(set(card_kps) - got)
+        ok &= not over and not miss
+        flag = "" if not (over or miss) else "  ← 不一致"
+        print(f"  {code} {band}: 卡上 {len(card_kps)} 个 kp｜出 {len(p.items)} 题"
+              f"｜超纲 {len(over)}｜漏 {len(miss)}{flag}")
+        if over:
+            print(f"    超纲（没教却出了题）：{over}")
+        if miss:
+            print(f"    漏出（教了却没题）：{miss}")
+
     print("-" * 72)
     print("组卷覆盖验收：通过" if ok else "组卷覆盖验收：未通过")
     return 0 if ok else 1
