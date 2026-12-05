@@ -34,32 +34,27 @@
     {
       "code": "T-CUC-01",
       "name": "黄瓜搭架与攀援生长",
-      "name_status": "candidate",
+      "name_status": "confirmed",
       "crop": "黄瓜",
       "season": "春夏",
       "term": "2026-2027-1",
-      "topic_status": "draft",
-      "content_status": "skeleton",
+      "topic_status": "published",
+      "content_status": "filled",
       "source": "prep/topics/T-CUC-01.json",
       "bands": [
         "3-4",
         "5-6",
         "7-9"
       ],
-      "filled_bands": [],
-      "student_visible": false,
-      "reviewed_by": null,
-      "fill_required": [
-        "三学段目标卡（每学段 objectives 含可观察行为动词 + kp_code + 课标条目号）",
-        "三学段课时设计 period_design（每课时 title / kp / phases / 材料 / 安全）",
-        "三学段课时目标勾选种子 period_objectives",
-        "三学段任务卡 task_cards（每学段 ≥4 张，含完成标准与安全提示）",
-        "新增知识点写入 answer/kp.json 并挂课标条目号与学段",
-        "跨学段知识点映射写入 answer/kp_map.json",
-        "每知识点 ≥6 道已审核题（走审核队列，实名补签后才可进卷）",
-        "教研组两人实名审核并在签收单签字"
+      "filled_bands": [
+        "3-4",
+        "5-6",
+        "7-9"
       ],
-      "note": "候选课题名，待教研组确认与填充"
+      "student_visible": true,
+      "reviewed_by": "王景岱、周杰",
+      "fill_required": [],
+      "note": "2026-12-05 由 王景岱、周杰 填写并复核"
     },
     {
       "code": "T-BEAN-01",

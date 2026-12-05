@@ -264,9 +264,13 @@ def builtin_checks() -> list:
                       if (kp_idx.get(k) or {}).get("band") != b or cov.get(k, 0) < 6]
             chk(f"{b} 挂的知识点都在本学段且题量 ≥6", not bad_kp,
                 [(k, cov.get(k, 0)) for k in bad_kp])
-        chk("三段内容草案未代签（双签位为空）",
-            (fdoc.get("topic") or {}).get("reviewed_by") == [],
-            (fdoc.get("topic") or {}).get("reviewed_by"))
+        # 不是「双签位必须为空」。签好了就该有名字；要拦的是「系统替人签」——
+        # 空着，或恰好两位不同的真名，两者都合法。单人 / 同名 / 占位名算异常。
+        _rv = (fdoc.get("topic") or {}).get("reviewed_by") or []
+        _rv_ok = (len(_rv) in (0, 2)
+                  and (not _rv or (len(set(_rv)) == 2
+                                   and all(len(x.strip()) >= 2 for x in _rv))))
+        chk("三段内容草案没有系统代签（空，或恰好两位不同真名）", _rv_ok, _rv)
         chk("三张学段审读单齐全",
             all(os.path.exists(os.path.join(ROOT, "prep", "fill", "T-CUC-01",
                                             f"{b}_审读单.md")) for b in ("3-4", "5-6", "7-9")))

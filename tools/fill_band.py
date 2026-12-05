@@ -1453,8 +1453,13 @@ def selftest() -> int:
             rl = check_band(b, sl)
             chk(f"落盘的 {b} 段过学段闸", not rl["problems"], rl["problems"][:3])
             chk(f"落盘的 {b} 段无题量缺口", not rl["short"], rl["short"])
-        chk("落盘的正本未代签", (live.get("topic") or {}).get("reviewed_by") == [],
-            (live.get("topic") or {}).get("reviewed_by"))
+        # 不是「签字必须为空」——签好了就该有名字。要拦的是「工具替人签」：
+        # 要么空着，要么恰好两位不同真名。占位名 / 单人 / 同名都算异常。
+        _rv = (live.get("topic") or {}).get("reviewed_by") or []
+        _ok_rv = (len(_rv) in (0, 2)
+                  and (not _rv or (len(set(_rv)) == 2
+                                   and all(len(x.strip()) >= 2 for x in _rv))))
+        chk("落盘的正本没有代签（空，或恰好两位不同真名）", _ok_rv, _rv)
 
     bad = [c for c in checks if not c[1]]
     for name, ok, detail in checks:

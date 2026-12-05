@@ -98,11 +98,21 @@ def _checks():
         summary = data.get("summary") or {}
         chk("课题列表 200", st == 200, f"status={st}")
         chk("课题 6—8 个", 6 <= len(ts) <= 8, f"实际 {len(ts)}")
-        chk("只有 1 个已填充", summary.get("filled") == 1,
-            f"filled={summary.get('filled')}")
-        chk("骨架 7 个", summary.get("skeleton") == 7,
-            f"skeleton={summary.get('skeleton')}")
+        # 原写「只有 1 个已填充 / 骨架 7 个」。黄瓜双签发布会把这个数改掉，
+        # 但改的是数据不是缺陷。该守的是不变量：v0.1 闭环至少 1 个可用，
+        # 骨架仍有待填的，且两类之和等于总数（没有第三种状态被漏计）。
+        chk("至少 1 个已填充课题（v0.1 闭环仍可用）",
+            summary.get("filled", 0) >= 1, f"filled={summary.get('filled')}")
+        chk("骨架课题仍有待填（≥6 个）",
+            summary.get("skeleton", 0) >= 6, f"skeleton={summary.get('skeleton')}")
+        chk("filled + skeleton = 课题总数（无漏计状态）",
+            summary.get("filled", 0) + summary.get("skeleton", 0) == len(ts),
+            f"{summary.get('filled')}+{summary.get('skeleton')} vs {len(ts)}")
         skel = [t for t in ts if t.get("content_status") == "skeleton"]
+        # 骨架样例从注册表现取，不写死代号 —— 写死的那天它一发布就红，
+        # 而红的原因跟缺陷无关。取不到就是真问题：说明没有骨架课题了。
+        SKEL = skel[0]["code"] if skel else None
+        chk("能取到一个骨架课题作样例", SKEL is not None, f"骨架={len(skel)}")
         chk("骨架课题全部 student_visible=false",
             skel and all(not t.get("student_visible") for t in skel),
             f"可见骨架 {[t['code'] for t in skel if t.get('student_visible')]}")
@@ -122,7 +132,7 @@ def _checks():
         # ---- 4. 骨架课题：详情如实说明，内容端点一律拒绝 ----
         # 详情端点给 200 + 填充清单是刻意的：教师要知道「还差什么」，
         # 但 objective_card 必须为 None，绝不能拿番茄的目标卡顶替。
-        st, d, _ = api("GET", "/api/topics/T-CUC-01?band=5-6")
+        st, d, _ = api("GET", f"/api/topics/{SKEL}?band=5-6")
         data = d.get("data", {})
         msg = json.dumps(d, ensure_ascii=False)
         chk("骨架课题详情 200 且带填充清单",
@@ -138,10 +148,10 @@ def _checks():
         chk("未注册课题 → 404", st == 404, f"status={st}")
 
         st, d, _ = api("POST", "/api/lesson-plan",
-                       {"band": "5-6", "period": 1, "topic_id": "T-CUC-01"})
+                       {"band": "5-6", "period": 1, "topic_id": SKEL})
         chk("骨架课题备课 → 409", st == 409, f"status={st}")
 
-        st, d, _ = api("GET", "/api/quiz?band=5-6&n=3&topic_id=T-CUC-01")
+        st, d, _ = api("GET", f"/api/quiz?band=5-6&n=3&topic_id={SKEL}")
         chk("骨架课题组卷 → 409", st == 409, f"status={st}")
 
         st, d, _ = api("GET", "/api/quiz?band=5-6&n=3&topic_id=T-TOM-01")
@@ -236,9 +246,17 @@ def _checks():
             all(o.get("needs_human") for o in objs), "有目标未标 needs_human")
         chk("草案目标只挂本学段知识点",
             all(o.get("kp_code") for o in objs), "有目标缺 kp_code")
-        chk("草案带课题状态提示",
-            (data.get("topic") or {}).get("content_status") == "skeleton",
-            str(data.get("topic")))
+        # 这条原本写死 == "skeleton"。黄瓜一旦双签发布，它就红——但红的原因不是
+        # 缺陷，是断言把「课题还没发布」当成了永久前提。改为与注册表对账：
+        # 响应里的 content_status 必须反映真实状态，不能是写死的一个值。
+        _reg = json.load(open(os.path.join(ROOT, "prep", "topics", "registry.json"),
+                              encoding="utf-8"))
+        _real = next((t.get("content_status") for t in _reg["topics"]
+                      if t.get("code") == "T-CUC-01"), None)
+        chk("草案带课题状态提示（与注册表一致）",
+            _real in ("skeleton", "filled")
+            and (data.get("topic") or {}).get("content_status") == _real,
+            f"注册表={_real} 响应={str(data.get('topic'))}")
 
         st, d, _ = api("POST", "/api/objectives/generate",
                        {"topic_id": "T-GHOST-99", "band": "5-6"})

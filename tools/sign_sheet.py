@@ -90,6 +90,34 @@ def _core(v: str) -> str:
     return (v or "").strip(_FILL)
 
 
+def sign_state(r: dict) -> tuple:
+    """一格一学段的签字判定：返回 (是否已双签, 状态文字)。
+
+    判定与措辞只此一处，第二节要按「已签但必改项还空着」出提示，
+    必须和第一节那张表用同一套判断，否则两处会互相矛盾。
+    """
+    s = r["signs"]
+    n1, d1 = s["1"]
+    n2, d2 = s["2"]
+    c1, c2 = _core(n1), _core(n2)
+    done = bool(c1) and bool(c2)
+    if done and c1 == c2:
+        return False, "**两人同名，无效**"
+    if done:
+        notes = []
+        if any(h in c1 + c2 for h in _TITLE_HINT):
+            notes.append("姓名像是称呼，不是真名")
+        hits = [x for x in (c1, c2) if _SUSPECT_NAME.match(x)]
+        if hits:
+            notes.append("疑似占位名 " + "、".join(hits))
+        if any(_core(d) and not DATE_RE.fullmatch(_core(d)) for d in (d1, d2)):
+            notes.append("日期不是 YYYY-MM-DD")
+        return True, "已双签" + ("（" + "；".join(notes) + "）" if notes else "")
+    if not _blank(n1) or not _blank(n2):
+        return False, "缺一位"
+    return False, "待签"
+
+
 def _blank(v: str) -> bool:
     """判断一格是不是还没填。
 
@@ -158,8 +186,28 @@ def report(rows: list) -> str:
       "`【AI 拟·待追认】`是方案、`【待本校填】`是 AI 没有数据、问了也是编——"
       "后两类在签字前都要落定。")
     A("")
-    A("**签字顺序不能反**：必改项没处理就签，签完 `--apply` 照样被闸拦下——")
-    A("课标条目号空着，双签齐了也没用。先把改定结果填进审读单，再签。")
+    _signed = [r for r in rows if r.get("exists") and sign_state(r)[0]]
+    _open_bands = []
+    for r in _signed:
+        n = 0
+        for c in (r.get("changes") or []):
+            got = c[2] if len(c) > 2 else ""
+            if _blank(got) or "【待本校填】" in got or "【AI 拟" in got:
+                n += 1
+        if n:
+            _open_bands.append((r["band"], n))
+    if _open_bands:
+        A("**⚠️ 已经签了字，但还有必改项没落定。** 签字是对整份内容的认可，"
+          "下列条目签了却没给结论，等于把它们一并认可了：")
+        A("")
+        for b, n in _open_bands:
+            A(f"- {b} 学段：已双签，仍有 **{n} 条**标着`【待本校填】`或`【AI 拟`")
+        A("")
+        A("这些必须由本校补上：AI 没有校历、花期、地块、器材、过敏学生这些信息，"
+          "填进去就是编。补法见第二节各学段下面的核对点。")
+    else:
+        A("**签字顺序不能反**：必改项没处理就签，签完 `--apply` 照样被闸拦下——")
+        A("课标条目号空着，双签齐了也没用。先把改定结果填进审读单，再签。")
     A("")
 
     A("## 一、签字栏（照抄到三份审读单原件上）")
@@ -174,23 +222,7 @@ def report(rows: list) -> str:
         n1, d1 = s["1"]
         n2, d2 = s["2"]
         c1, c2 = _core(n1), _core(n2)
-        done = bool(c1) and bool(c2)
-        if done and c1 == c2:
-            state = "**两人同名，无效**"
-        elif done:
-            notes = []
-            if any(h in c1 + c2 for h in _TITLE_HINT):
-                notes.append("姓名像是称呼，不是真名")
-            hits = [x for x in (c1, c2) if _SUSPECT_NAME.match(x)]
-            if hits:
-                notes.append("疑似占位名 " + "、".join(hits))
-            if any(_core(d) and not DATE_RE.fullmatch(_core(d)) for d in (d1, d2)):
-                notes.append("日期不是 YYYY-MM-DD")
-            state = "已双签" + ("（" + "；".join(notes) + "）" if notes else "")
-        elif not _blank(n1) or not _blank(n2):
-            state = "缺一位"
-        else:
-            state = "待签"
+        _done, state = sign_state(r)
         A(f"| {r['band']} | {c1 or '＿＿＿＿'} | {_core(d1) or '＿＿＿＿'} | "
           f"{c2 or '＿＿＿＿'} | {_core(d2) or '＿＿＿＿'} | {state} |")
     A("")
@@ -202,12 +234,16 @@ def report(rows: list) -> str:
     A("说明那一格还没落到真人身上，别拿它当审读记录用。")
     A("")
 
-    A("## 二、签之前必须先处理完的必改项")
+    if _signed:
+        A("## 二、必改项（签字已完成，下列未落定的仍需本校补）")
+    else:
+        A("## 二、签之前必须先处理完的必改项")
     A("")
     for r in rows:
         if not r.get("exists"):
             continue
-        A(f"### {r['band']} 学段（{len(r['changes'])} 条）")
+        _tag = "，已双签" if sign_state(r)[0] else ""
+        A(f"### {r['band']} 学段（{len(r['changes'])} 条{_tag}）")
         A("")
         if not r["changes"]:
             A("这份审读单里没有必改项表。")
@@ -321,9 +357,12 @@ def selftest() -> int:
     chk("每份都解析出必改项", all(r.get("changes") for r in real),
         [(r["band"], len(r.get("changes") or [])) for r in real])
 
-    # 5. 汇总页必须把「先改后签」写在签字表前面
+    # 5. 汇总页的提醒是二选一：没签说「先改后签」，签了说「还有遗留」
     md = report(real)
-    chk("汇总页提醒了先改后签", "签字顺序不能反" in md)
+    _has_order = "签字顺序不能反" in md
+    _has_open = "已经签了字，但还有必改项没落定" in md
+    chk("汇总页提醒二选一（未签说顺序 / 已签说遗留）",
+        _has_order != _has_open, (_has_order, _has_open))
     chk("汇总页说明了双签不能同名", "不同真名" in md)
     chk("汇总页区分了题目审核另一条线", "不含题目审核" in md)
     chk("汇总页说明了占位名只提示不拦", "只提示、不拦截" in md)
@@ -342,9 +381,21 @@ def selftest() -> int:
     # 只看签字行：说明段里本来就有「疑似占位名」这个词，整篇搜会永远命中
     chk("真名不触发占位名提示",
         bool(row_good) and "疑似占位名" not in row_good[0], row_good[:1])
-    i_order = md.find("签字顺序不能反")
+    i_order = max(md.find("签字顺序不能反"),
+                  md.find("已经签了字，但还有必改项没落定"))
     i_sign = md.find("## 一、签字栏")
-    chk("「先改后签」这句在签字栏之前", 0 < i_order < i_sign, (i_order, i_sign))
+    chk("提醒句在签字栏之前（别等看完成绩才说顺序）",
+        0 < i_order < i_sign, (i_order, i_sign))
+
+    # 已签但必改项还挂着：这条分支不能靠真实文件的状态来碰运气
+    _open = [{"band": "7-9", "exists": True, "checklists": [],
+              "changes": [["课时数", "4 课时是否对得上校历", "【待本校填】见核对点 ①。"],
+                          ["安全提示", "几条是否相符", "【待本校填】见核对点 ②。"]],
+              "signs": {"1": ("王景岱", "2026-12-05"), "2": ("周杰", "2026-12-05")}}]
+    md_open = report(_open)
+    chk("已签 + 有遗留会打出⚠️警告", "⚠️ 已经签了字" in md_open)
+    chk("警告里数对了遗留条数", "仍有 **2 条**" in md_open)
+    chk("已签时不再说「先改后签」", "签字顺序不能反" not in md_open)
 
     bad = [r for r in res if not r[1]]
     for name, ok, detail in res:
