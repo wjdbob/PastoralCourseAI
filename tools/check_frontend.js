@@ -111,7 +111,43 @@ const FIXTURES = {
   '/api/attempt': { graded: true, is_correct: true, attempt_uid: 'a1' },
 };
 
+// v1.0 看板下钻的三层返回。不补这三份，dashboard 视图里那条分支会拿到 {}
+// 然后走「这一层没有数据」——视图照样不报错，冒烟就白跑了。
+const DRILL_CLASS = {
+  level: 'class', class_id: 'C506-01', topic_id: 'T-TOM-01',
+  breadcrumb: [{ level: 'class', key: 'C506-01', label: 'C506-01' }],
+  rows: [{ grp_id: 'G01', kp_count: 2, assigned: 6, answered: 6, graded: 6,
+           correct: 3, acc: 0.5, answer_rate: 1.0, mastery: 0.65,
+           level_name: '待巩固', enough_sample: true, weak_kp: ['SCI-5-6-02'] }],
+  next: '传 grp_id 下钻到小组', privacy: '班级 → 小组 → 知识点，不含个人标识',
+};
+const DRILL_GROUP = {
+  level: 'group', class_id: 'C506-01', topic_id: 'T-TOM-01', grp_id: 'G01',
+  breadcrumb: [{ level: 'class', key: 'C506-01', label: 'C506-01' },
+               { level: 'group', key: 'G01', label: 'G01' }],
+  rows: [{ kp: 'SCI-5-6-02', assigned: 3, answered: 3, graded: 3, correct: 0,
+           acc: 0, answer_rate: 1.0, mastery: 0.3, level_name: '未掌握',
+           enough_sample: true, qa_n: 2, qa_l2plus_rate: 0.5 }],
+  next: '传 kp 下钻到题目', privacy: '班级 → 小组 → 知识点，不含个人标识',
+};
+const DRILL_KP = {
+  level: 'kp', class_id: 'C506-01', topic_id: 'T-TOM-01', grp_id: 'G01',
+  kp: 'SCI-5-6-02',
+  breadcrumb: [{ level: 'class', key: 'C506-01', label: 'C506-01' },
+               { level: 'group', key: 'G01', label: 'G01' },
+               { level: 'kp', key: 'SCI-5-6-02', label: 'SCI-5-6-02' }],
+  rows: [{ question_id: 'Q56-04', stem: '花谢后谁发育成果实？', type: 'single',
+           assigned: 3, answered: 3, graded: 3, correct: 0, acc: 0,
+           level_name: '未掌握', enough_sample: true, avg_sec: 41.2 }],
+  next: '已到最细一层', privacy: '班级 → 小组 → 知识点，不含个人标识',
+};
+
 function fixture(url) {
+  if (url.indexOf('/api/dashboard/drill') === 0) {
+    if (url.indexOf('&kp=') > 0) { return DRILL_KP; }
+    if (url.indexOf('&grp_id=') > 0) { return DRILL_GROUP; }
+    return DRILL_CLASS;
+  }
   for (const k of Object.keys(FIXTURES)) {
     if (url.indexOf(k) === 0) { return FIXTURES[k]; }
   }
@@ -176,16 +212,27 @@ function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   }
   await wait(30);
 
+  let dashHtml = '';
   for (const [role, view, needle] of VIEWS) {
     sandbox.location.hash = '#/' + role + '/' + view;
     fire('hashchange');
     await wait(40);
     const html = els.main ? els.main.innerHTML : '';
+    if (view === 'dashboard') { dashHtml = html; }
     const ok = html.length > 100 && html.indexOf(needle) >= 0 && html.indexOf('读取失败') < 0;
     console.log('  [' + (ok ? 'PASS' : 'FAIL') + '] 视图 ' + role + '/' + view +
                 ' 渲染' + (ok ? '' : ' | html=' + html.slice(0, 160).replace(/\n/g, ' ')));
     if (!ok) { failures.push(role + '/' + view); }
   }
+
+  // v1.0 三级下钻：班级层要真渲染出下一层的入口，而不是停在「这一层没有数据」。
+  // 只断言不报错是不够的——fixtures 缺一份，视图照样渲染得很正常，只是没内容。
+  const drillOk = dashHtml.indexOf('data-action="drill"') >= 0 &&
+                  dashHtml.indexOf('看知识点') >= 0 &&
+                  code.indexOf('data-action="drill-up"') >= 0;
+  console.log('  [' + (drillOk ? 'PASS' : 'FAIL') + '] 看板三级下钻 · 入口与回退' +
+              (drillOk ? '' : ' | html=' + dashHtml.slice(0, 200).replace(/\n/g, ' ')));
+  if (!drillOk) { failures.push('drill'); }
 
   // 判断题必须用题目自带的 key，不能按数组下标生成 A/B
   const keyGuard = code.indexOf('x.key != null') >= 0 && code.indexOf('T/F') >= 0;
@@ -194,6 +241,7 @@ function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   // 前端调用的端点必须都在契约里（v0.1 的 11 个 + v0.5 的 5 个）
   const must = ['/api/lesson-plan', '/api/task-cards', '/api/questions/', '/api/dashboard',
+                '/api/dashboard/drill',
                 '/api/qa', '/api/quiz', '/api/attempt',
                 '/api/topics', '/api/kp-map', '/api/questions/queue',
                 '/api/objectives/generate'];
@@ -213,5 +261,5 @@ function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     console.log('未通过 ' + failures.length + ' 项：' + failures.join('、'));
     process.exit(1);
   }
-  console.log('前端冒烟全部通过（' + VIEWS.length + ' 个视图 + 3 项契约）');
+  console.log('前端冒烟全部通过（' + VIEWS.length + ' 个视图 + 4 项契约）');
 })();

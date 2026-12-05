@@ -145,16 +145,21 @@ def builtin_checks() -> list:
     chk("每个知识点至少 6 道（组卷可轮转）", not thin,
         f"{len(thin)} 个：{'、'.join(thin[:5])}")
 
-    # 接入层：v0.1 契约端点必须仍是 11 个（技术方案 §4），v0.5 扩展独立计 5 个。
-    # 只数 ROUTES 列表，不把 ROUTES_V05 混进来 —— 否则契约数的断言会失效。
+    # 接入层：v0.1 契约端点必须仍是 11 个（技术方案 §4），v0.5 / v1.0 各自独立计。
+    # 按 ROUTES_V05 / ROUTES_V10 两处切段：只切一次的话，v1.0 的那条会被算进 v0.5，
+    # 断言就从「5」变成「6」——这种计数错误会让契约数的检查逐渐失去意义。
     svc = os.path.join(ROOT, "api", "service.py")
     if os.path.exists(svc):
         src = io.open(svc, encoding="utf-8").read()
-        head, sep, tail = src.partition("ROUTES_V05 = [")
-        n_api = len(re.findall(r'^\s*\(r"\^/api/', head, re.M)) - 1
-        n_v05 = len(re.findall(r'^\s*\(r"\^/api/', tail, re.M)) if sep else 0
+        head, sep, rest = src.partition("ROUTES_V05 = [")
+        body05, sep2, rest10 = rest.partition("ROUTES_V10 = [")
+        pat = r'^\s*\(r"\^/api/'
+        n_api = len(re.findall(pat, head, re.M)) - 1
+        n_v05 = len(re.findall(pat, body05, re.M)) if sep else 0
+        n_v10 = len(re.findall(pat, rest10, re.M)) if sep2 else 0
         chk("v0.1 契约端点声明 = 11（技术方案 §4）", n_api == 11, f"实际 {n_api}")
         chk("v0.5 扩展端点声明 = 5", n_v05 == 5, f"实际 {n_v05}")
+        chk("v1.0 扩展端点声明 = 1", n_v10 == 1, f"实际 {n_v10}")
         chk("API 层零第三方依赖", "import fastapi" not in src
             and "import flask" not in src and "import requests" not in src)
 
@@ -347,6 +352,7 @@ def main(fast: bool = False) -> int:
         ("组卷覆盖验收 · 3 学段 × 8 卷", _cmd("tools/check_papers.py")),
         ("API 层 11 端点 · 真实 HTTP 自检", _cmd("-m", "api.selftest")),
         ("API 层 v0.5 扩展端点 · 真实 HTTP 自检", _cmd("-m", "api.selftest_v05")),
+        ("API 层 v1.0 看板下钻 · 真实 HTTP 自检", _cmd("-m", "api.selftest_v10")),
         ("课题库 / 题库归属 / 跨学段映射校验", _cmd("tools/check_topics.py", "--check")),
         ("目标卡草案生成器自测", _cmd("-m", "prep.objective_gen", "--selftest")),
         ("候选审核队列自测", _cmd("-m", "assess.queue", "--selftest")),

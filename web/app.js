@@ -1,9 +1,12 @@
-/* 田园校本课程教学智能体 v0.5 · 单页 H5
+/* 田园校本课程教学智能体 v1.0 · 单页 H5
  * 原生 JS，无框架、无构建、无 CDN。所有数据走同源 /api。
  * 角色路由：#/teacher/plan | cards | topics | kp | review | queue | dashboard
  *           #/student/qa | quiz
  * v0.5：课题库驱动。顶栏选中课题后，备课 / 任务卡 / 组卷 / 答疑全部带 topic_id；
  *       骨架课题（未填充）在内容端点上会被服务端拒绝，前端如实展示「待填充」。
+ * v1.0：看板改三级下钻——班级层看小组、小组层看知识点、知识点层看每道题。
+ *       层级由请求参数推导，面包屑回退；答疑次数和「看到第几层提示」跟题目并排，
+ *       因为「题做错了却一次没问」和「题做对了一节课问八次」是两种不同的没懂。
  */
 (function () {
   'use strict';
@@ -540,22 +543,111 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* 教师端 · 掌握度看板                                                  */
+  /* 教师端 · 掌握度看板（v1.0：班级 → 小组 → 知识点 三级下钻）              */
   /* ------------------------------------------------------------------ */
+  async function drill(cid, grp, kp) {
+    var p = '/api/dashboard/drill?class_id=' + encodeURIComponent(cid);
+    if (grp) { p += '&grp_id=' + encodeURIComponent(grp); }
+    if (kp) { p += '&kp=' + encodeURIComponent(kp); }
+    try { return await api(withTopic(p)); } catch (e) { return null; }
+  }
+
+  function _pct(v) {
+    return (v == null) ? '—' : Math.round(v * 100) + '%';
+  }
+
+  function _cell(v) {
+    return (v == null) ? '—' : esc(v);
+  }
+
+  /* 面包屑：最后一级是当前所在，不可点；前面几级点回去。 */
+  function _crumb(dr) {
+    var bs = dr.breadcrumb || [];
+    return bs.map(function (b, i) {
+      var label = esc(b.label || b.key || '—');
+      if (i === bs.length - 1) { return '<b>' + label + '</b>'; }
+      var g = (b.level === 'class') ? '' : (b.key || '');
+      return '<button class="btn small" data-action="drill-up" data-level="' +
+        esc(b.level) + '" data-grp="' + esc(g) + '">' + label + '</button>';
+    }).join(' <span class="muted">›</span> ');
+  }
+
+  function _drillTable(dr) {
+    var rows = dr.rows || [];
+    if (!rows.length) { return '<div class="empty">这一层没有数据</div>'; }
+
+    if (dr.level === 'class') {
+      return '<table><thead><tr><th>小组</th><th>知识点数</th><th>正确 / 已批</th>' +
+        '<th>作答率</th><th>档位</th><th>未掌握的知识点</th><th></th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><td>' + esc(r.grp_id) + '</td><td>' + _cell(r.kp_count) + '</td>' +
+            '<td>' + _cell(r.correct) + ' / ' + _cell(r.graded) + '</td>' +
+            '<td>' + _pct(r.answer_rate) + '</td>' +
+            '<td>' + esc(r.level_name) + '</td>' +
+            '<td>' + ((r.weak_kp && r.weak_kp.length) ? esc(r.weak_kp.join('、')) : '—') + '</td>' +
+            '<td><button class="btn small" data-action="drill" data-grp="' +
+              esc(r.grp_id) + '">看知识点</button></td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    if (dr.level === 'group') {
+      return '<table><thead><tr><th>知识点</th><th>正确 / 已批</th><th>作答率</th>' +
+        '<th>档位</th><th>答疑次数</th><th>看到第 2 层提示</th><th></th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><td>' + esc(r.kp) + '</td>' +
+            '<td>' + _cell(r.correct) + ' / ' + _cell(r.graded) + '</td>' +
+            '<td>' + _pct(r.answer_rate) + '</td>' +
+            '<td>' + esc(r.level_name) + '</td>' +
+            '<td>' + _cell(r.qa_n) + '</td>' +
+            '<td>' + _pct(r.qa_l2plus_rate) + '</td>' +
+            '<td><button class="btn small" data-action="drill" data-grp="' +
+              esc(dr.grp_id) + '" data-kp="' + esc(r.kp) + '">看题目</button></td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    return '<table><thead><tr><th>题号</th><th>题干</th><th>正确 / 已批</th>' +
+      '<th>正确率</th><th>平均用时</th><th>档位</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td>' + esc(r.question_id) + '</td>' +
+          '<td>' + esc(r.stem || '—') + (r.type === 'short' ? ' <span class="tag">主观</span>' : '') + '</td>' +
+          '<td>' + _cell(r.correct) + ' / ' + _cell(r.graded) + '</td>' +
+          '<td>' + _pct(r.acc) + '</td>' +
+          '<td>' + (r.avg_sec == null ? '—' : r.avg_sec + ' 秒') + '</td>' +
+          '<td>' + esc(r.level_name) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
   VIEWS.dashboard = async function () {
     var cid = state.classId || 'C506-01';
     var d = await api(withTopic('/api/dashboard?class_id=' + encodeURIComponent(cid)));
     state.dash = d;
-    $('main').innerHTML = head('教师掌握度看板', '班级 → 小组 → 知识点，不含个人标识；错项分布比正确率更能指向误解。') +
+
+    // 下钻路径跟着 state 走，否则每次 renderView 都会被拉回班级层
+    var path = state.drillPath || { cid: cid, grp: '', kp: '' };
+    if (path.cid !== cid) { path = { cid: cid, grp: '', kp: '' }; }
+    state.drillPath = path;
+    var dr = await drill(cid, path.grp, path.kp);
+
+    var leg = path.kp ? '知识点层' : (path.grp ? '小组层' : '班级层');
+    $('main').innerHTML = head('教师掌握度看板',
+        '班级 → 小组 → 知识点，不含个人标识。班级层报的是小组整体，' +
+        '「一组人平均还行、其实有一个组全没懂」只有下钻才看得见。') +
       '<div class="card"><div class="row">' +
         '<label class="field">班级码<input type="text" id="d-class" value="' + esc(cid) + '" size="14"></label>' +
         '<button type="button" class="btn primary" data-action="load-dash">刷新看板</button>' +
+        '<span class="tag">' + esc(leg) + '</span>' +
       '</div></div>' +
       '<div class="card"><h2>薄弱知识点 Top3</h2>' +
       (d.weak_kp.length ? '<div class="kv">' + d.weak_kp.map(function (w) {
         return '<span>' + esc(w.kp || w.name || JSON.stringify(w)) + '</span>';
       }).join('') + '</div>' : '<div class="empty">样本不足，暂无薄弱点</div>') + '</div>' +
-      '<div class="card"><h2>小组 × 知识点掌握度</h2>' +
+      '<div class="card"><h2>逐级下钻</h2>' +
+      (dr
+        ? '<div class="row">' + _crumb(dr) + '</div>' + _drillTable(dr) +
+          '<p class="muted">' + esc(dr.next) + '｜' + esc(dr.privacy) + '</p>'
+        : '<div class="empty">这个班级还没有派发记录，看板无数据</div>') +
+      '</div>' +
+      '<div class="card"><details><summary>小组 × 知识点全表（平铺，便于对照）</summary>' +
       (d.mastery.length ? '<table><thead><tr><th>小组</th><th>知识点</th><th>正确 / 已批</th><th>作答率</th><th>档位</th><th></th></tr></thead><tbody>' +
         d.mastery.map(function (r) {
           var acc = Number(r.acc == null ? (r.correct_rate == null ? 0 : r.correct_rate) : r.acc);
@@ -563,7 +655,7 @@
             '<td>' + esc(r.correct == null ? '—' : r.correct) + ' / ' + esc(r.graded == null ? '—' : r.graded) + '</td>' +
             '<td>' + esc(r.answer_rate == null ? '—' : r.answer_rate) + '</td><td>' + esc(r.level || r.band || '—') + '</td>' +
             '<td><div class="heat"><i style="width:' + Math.max(0, Math.min(100, Math.round(acc * 100))) + '%"></i></div></td></tr>';
-        }).join('') + '</tbody></table>' : '<div class="empty">暂无作答数据</div>') + '</div>' +
+        }).join('') + '</tbody></table>' : '<div class="empty">暂无作答数据</div>') + '</details></div>' +
       '<div class="card"><h2>错项分布与答疑信号</h2><div class="grid-2">' +
         '<div><strong>错项分布</strong><pre>' + esc(JSON.stringify(d.distractor || [], null, 2)) + '</pre></div>' +
         '<div><strong>答疑信号</strong><pre>' + esc(JSON.stringify(d.signals || [], null, 2)) + '</pre></div>' +
@@ -776,6 +868,18 @@
         renderView();
       } else if (act === 'load-dash') {
         state.classId = $('d-class').value.trim() || 'C506-01';
+        state.drillPath = null;       // 换了班级就回到班级层，别停在上一个班的某个知识点上
+        renderView();
+      } else if (act === 'drill') {
+        state.drillPath = { cid: state.classId || 'C506-01',
+                            grp: el.getAttribute('data-grp') || '',
+                            kp: el.getAttribute('data-kp') || '' };
+        renderView();
+      } else if (act === 'drill-up') {
+        var upLv = el.getAttribute('data-level');
+        state.drillPath = { cid: state.classId || 'C506-01',
+                            grp: (upLv === 'class') ? '' : (el.getAttribute('data-grp') || ''),
+                            kp: '' };
         renderView();
       } else if (act === 'ask') {
         var q = $('q-text').value.trim();

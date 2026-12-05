@@ -8,7 +8,9 @@
  *   浏览器侧 Outbox 暂存，恢复网络后按 attempt_uid 幂等补传。
  * - 完全断网且无缓存的 API：返回结构化 503，前端能明确提示，不假装成功。
  */
-var CACHE = 'pcai-v0.5-1';
+// 缓存名带版本号：改名即整体失效。看板改版后不改这个名字，
+// 已装过 PWA 的设备会一直拿旧 app.js，新功能怎么都刷不出来。
+var CACHE = 'pcai-v1.0-1';
 var SHELL = ['/', '/index.html', '/app.js', '/style.css', '/manifest.webmanifest'];
 var CACHEABLE = [
   /^\/api\/topics(\/|$)/,

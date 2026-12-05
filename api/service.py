@@ -17,6 +17,7 @@ import io
 import json
 import os
 import re
+from collections import defaultdict
 from typing import Optional
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -351,8 +352,155 @@ def h_dashboard(ctx: Context, m, q: dict, b: dict):
 
 
 # ----------------------------------------------------------------------
-# 10. 待审核题（三数分离，混成一个数会出现「迁移完就 0 待审」的假象）
+# 9b. 看板下钻（v1.0）：班级 → 小组 → 知识点
+#
+# 层级由「传了哪几个参数」推出来，不让前端报 level。让前端报就会收到
+# 「自称在第三层、却没给 kp」这种请求，后端只能猜或者回 400；从参数推导
+# 既少一个必填项，也不可能自相矛盾。
 # ----------------------------------------------------------------------
+def h_dashboard_drill(ctx: Context, m, q: dict, b: dict):
+    from assess import report as rp
+    class_id = (q.get("class_id") or "").strip()
+    grp_id = (q.get("grp_id") or "").strip()
+    kp = (q.get("kp") or "").strip()
+    if kp and not grp_id:
+        raise HttpError(400, "给了 kp 就必须给 grp_id：知识点挂在小组下面，不能跳级")
+    store, bank = ctx.store(), ctx.bank()
+    tid = q.get("topic_id") or "T-TOM-01"
+    rows = rp.mastery(store, class_id or None)
+    if not rows:
+        raise HttpError(404, f"{class_id or '全部班级'} 没有派发记录，看板无数据")
+
+    if not grp_id:
+        return _drill_class(class_id, tid, rows)
+    if grp_id not in {r["grp_id"] for r in rows}:
+        raise HttpError(404, f"{class_id or '全部班级'} 下没有小组 {grp_id}")
+    if not kp:
+        return _drill_group(class_id, tid, grp_id, rows, store)
+    if kp not in {r["kp"] for r in rows if r["grp_id"] == grp_id}:
+        raise HttpError(404, f"小组 {grp_id} 没有知识点 {kp} 的作答记录")
+    return _drill_kp(class_id, tid, grp_id, kp, store, bank)
+
+
+def _drill_class(class_id: str, tid: str, rows: list) -> dict:
+    """第一层：每个小组一行。小组之间可以横向比，个人不出现。"""
+    from assess import report as rp
+    by = defaultdict(list)
+    for r in rows:
+        by[r["grp_id"]].append(r)
+    out = []
+    for gid in sorted(by):
+        rs = by[gid]
+        assigned = sum(x["assigned"] for x in rs)
+        answered = sum(x["answered"] for x in rs)
+        graded = sum(x["graded"] for x in rs)
+        correct = sum(x["correct"] for x in rs)
+        acc = correct / graded if graded else None
+        rate = answered / assigned if assigned else 0.0
+        out.append({
+            "grp_id": gid, "kp_count": len(rs),
+            "assigned": assigned, "answered": answered,
+            "graded": graded, "correct": correct,
+            "acc": round(acc, 3) if acc is not None else None,
+            "answer_rate": round(rate, 3),
+            "mastery": (round(rp.W_ACC * acc + rp.W_RATE * rate, 3)
+                        if acc is not None else None),
+            "level_name": rp.level_of(acc, graded),
+            "enough_sample": graded >= rp.MIN_SAMPLE,
+            # 只报「未掌握」。三题错一题就是「待巩固」，那不是信号是噪音；
+            # 把它算进薄弱点，每个组看起来都有一堆问题，看板就没人看了。
+            "weak_kp": [x["kp"] for x in rs if x["level"] == rp.LEVEL_LOW],
+        })
+    return {"level": "class", "class_id": class_id, "topic_id": tid,
+            "breadcrumb": [{"level": "class", "key": class_id,
+                            "label": class_id or "全部班级"}],
+            "rows": out, "next": "传 grp_id 下钻到小组",
+            "privacy": "班级 → 小组 → 知识点，不含个人标识"}
+
+
+def _drill_group(class_id: str, tid: str, grp_id: str, rows: list, store) -> dict:
+    """第二层：该组每个知识点一行，右侧带答疑次数与「看到第几层提示」的比例。
+
+    题和答疑要摆在一起看：题做对了但一节课问 8 次，那是没懂；题做错了却一次
+    没问，那是没学。分开看两张表，谁也不会把这两件事连起来。
+    """
+    from assess import report as rp
+    rs = [r for r in rows if r["grp_id"] == grp_id]
+    qa = rp.qa_by_grp_kp(store, class_id or None)
+    out = []
+    for r in sorted(rs, key=lambda x: x["kp"]):
+        q = qa.get((grp_id, r["kp"])) or {}
+        out.append({
+            "kp": r["kp"], "assigned": r["assigned"], "answered": r["answered"],
+            "graded": r["graded"], "correct": r["correct"],
+            "acc": round(r["acc"], 3) if r["acc"] is not None else None,
+            "answer_rate": round(r["answer_rate"], 3),
+            "mastery": round(r["mastery"], 3) if r["mastery"] is not None else None,
+            "level_name": r["level"], "enough_sample": r["enough_sample"],
+            "qa_n": q.get("n", 0),
+            "qa_l2plus_rate": round(q.get("l2plus_rate", 0.0), 3),
+        })
+    return {"level": "group", "class_id": class_id, "topic_id": tid,
+            "grp_id": grp_id,
+            "breadcrumb": [
+                {"level": "class", "key": class_id, "label": class_id or "全部班级"},
+                {"level": "group", "key": grp_id, "label": grp_id}],
+            "rows": out, "next": "传 kp 下钻到题目",
+            "privacy": "班级 → 小组 → 知识点，不含个人标识"}
+
+
+def _drill_kp(class_id: str, tid: str, grp_id: str, kp: str,
+              store, bank) -> dict:
+    """第三层：该组该知识点下每道题的明细。到这一层就到底了。"""
+    from assess import report as rp
+    att = {(a["issue_id"], a["question_id"]): a
+           for a in store.attempts(class_id or None)}
+    items = {}
+    for iss in store.issues(class_id or None, grp_id):
+        for it in iss["items"]:
+            if it["kp"] != kp:
+                continue
+            d = items.setdefault(it["qid"], {"assigned": 0, "answered": 0,
+                                             "graded": 0, "correct": 0, "dur": []})
+            d["assigned"] += 1
+            a = att.get((iss["issue_id"], it["qid"]))
+            if a is None:
+                continue
+            d["answered"] += 1
+            if not a.get("graded"):
+                continue
+            d["graded"] += 1
+            if a.get("is_correct"):
+                d["correct"] += 1
+            d["dur"].append(a.get("duration_ms") or 0)
+    out = []
+    for qid in sorted(items):
+        d = items[qid]
+        q = bank.get(qid) or {}
+        acc = d["correct"] / d["graded"] if d["graded"] else None
+        out.append({
+            "question_id": qid,
+            "stem": (q.get("stem") or "")[:60],
+            "type": q.get("type"),
+            "assigned": d["assigned"], "answered": d["answered"],
+            "graded": d["graded"], "correct": d["correct"],
+            "acc": round(acc, 3) if acc is not None else None,
+            "level_name": rp.level_of(acc, d["graded"]),
+            "enough_sample": d["graded"] >= rp.MIN_SAMPLE,
+            "avg_sec": (round(sum(d["dur"]) / len(d["dur"]) / 1000.0, 1)
+                        if d["dur"] else None),
+        })
+    return {"level": "kp", "class_id": class_id, "topic_id": tid,
+            "grp_id": grp_id, "kp": kp,
+            "breadcrumb": [
+                {"level": "class", "key": class_id, "label": class_id or "全部班级"},
+                {"level": "group", "key": grp_id, "label": grp_id},
+                {"level": "kp", "key": kp, "label": kp}],
+            "rows": out, "next": "已到最细一层",
+            "privacy": "班级 → 小组 → 知识点，不含个人标识"}
+
+
+
 def _slim(q: dict) -> dict:
     return {"id": q.get("id"), "band": q.get("band"), "kp": q.get("kp"),
             "stem": (q.get("stem") or "")[:70], "type": q.get("type"),
@@ -473,10 +621,11 @@ def h_health(ctx: Context, m, q: dict, b: dict):
     # endpoints 只报 v0.1 契约数（11），保证原有自检断言不变
     return {"status": "ok", "endpoints": len(ROUTES) - 1,
             "endpoints_v05": len(ROUTES_V05),
-            "version": "v0.5",
+            "endpoints_v10": len(ROUTES_V10),
+            "version": "v1.0",
             "zero_dependency": True,
-            "note": "业务模块来自 prep / answer / assess，API 层只做编排；"
-                    "v0.5 端点独立声明，v0.1 的 11 个契约端点未改动"}
+            "note": "业务模块来自 prep / answer / assess / api；v0.1 的 11 个契约"
+                    "端点未改动，v0.5 / v1.0 端点各自独立声明"}
 
 
 # v0.1 契约端点（技术方案 §4）：顺序即优先级，同一路径用动词区分。
@@ -505,9 +654,17 @@ ROUTES_V05 = [
     (r"^/api/objectives/generate$", "POST", h_objective_generate),
 ]
 
+# v1.0 扩展端点：同样独立声明。看板三级下钻是新能力，不复用 /api/dashboard
+# ——那条要保「一次返回七项聚合」的 v0.1 语义，加参数会把两种用途混在一条里。
+ROUTES_V10 = [
+    (r"^/api/dashboard/drill$", "GET", h_dashboard_drill),
+]
+
 # v0.5 精确路径优先：否则 /api/questions/queue/review 会被
 # v0.1 的 ^/api/questions/([^/]+)/review$ 当成 qid="queue" 截走。
-ALL_ROUTES = ROUTES_V05 + ROUTES
+# v1.0 的 /api/dashboard/drill 与 v0.1 的 /api/dashboard 不冲突（后者有 $ 收尾），
+# 但新端点仍排在最前，将来加子路径时不会被子串匹配截走。
+ALL_ROUTES = ROUTES_V10 + ROUTES_V05 + ROUTES
 
 
 def dispatch(ctx: Context, method: str, path: str,
