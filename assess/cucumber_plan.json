@@ -35,15 +35,6 @@
       "need": 6,
       "enough": true
     },
-    "3-4|SCI-3-4-04": {
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
-      "reuse": [],
-      "new": 6,
-      "total": 6,
-      "need": 6,
-      "enough": true
-    },
     "3-4|LAB-3-4-01": {
       "band": "3-4",
       "kp": "LAB-3-4-01",
@@ -189,8 +180,8 @@
       "band": "7-9",
       "kp": "BIO-7-9-04",
       "reuse": [],
-      "new": 6,
-      "total": 6,
+      "new": 12,
+      "total": 12,
       "need": 6,
       "enough": true
     },

@@ -5104,9 +5104,9 @@
       "review_note": "审核表结论：同意通过"
     },
     {
-      "id": "QCU-34-13",
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
+      "id": "QCU-79-07",
+      "band": "7-9",
+      "kp": "BIO-7-9-04",
       "type": "single",
       "bloom": 1,
       "tier": "base",
@@ -5148,9 +5148,9 @@
       "review_note": "审核表结论：同意通过"
     },
     {
-      "id": "QCU-34-14",
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
+      "id": "QCU-79-08",
+      "band": "7-9",
+      "kp": "BIO-7-9-04",
       "type": "single",
       "bloom": 1,
       "tier": "base",
@@ -5192,9 +5192,9 @@
       "review_note": "审核表结论：同意通过"
     },
     {
-      "id": "QCU-34-15",
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
+      "id": "QCU-79-09",
+      "band": "7-9",
+      "kp": "BIO-7-9-04",
       "type": "judge",
       "bloom": 3,
       "tier": "challenge",
@@ -5226,9 +5226,9 @@
       "review_note": "审核表结论：同意通过"
     },
     {
-      "id": "QCU-34-16",
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
+      "id": "QCU-79-10",
+      "band": "7-9",
+      "kp": "BIO-7-9-04",
       "type": "single",
       "bloom": 2,
       "tier": "base",
@@ -5270,9 +5270,9 @@
       "review_note": "审核表结论：同意通过"
     },
     {
-      "id": "QCU-34-17",
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
+      "id": "QCU-79-11",
+      "band": "7-9",
+      "kp": "BIO-7-9-04",
       "type": "single",
       "bloom": 2,
       "tier": "base",
@@ -5314,9 +5314,9 @@
       "review_note": "审核表结论：同意通过"
     },
     {
-      "id": "QCU-34-18",
-      "band": "3-4",
-      "kp": "SCI-3-4-04",
+      "id": "QCU-79-12",
+      "band": "7-9",
+      "kp": "BIO-7-9-04",
       "type": "judge",
       "bloom": 2,
       "tier": "base",

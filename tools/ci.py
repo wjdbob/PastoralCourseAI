@@ -122,8 +122,8 @@ def builtin_checks() -> list:
                   and len({t.get("id") for t in trows}) == len(trows))
         chk("黄瓜开课总表 116 道待审且归黄瓜", ok_tot, f"{len(trows)} 道")
         tk = collections.Counter((t.get("band"), t.get("kp")) for t in trows)
-        chk("总表 17 个知识点各 ≥6 道",
-            len(tk) == 17 and min(tk.values()) >= 6,
+        chk("总表 16 个知识点各 ≥6 道",
+            len(tk) == 16 and min(tk.values()) >= 6,
             f"{len(tk)} 个 kp，最少 {min(tk.values()) if tk else 0}")
         chk("总表来源三档齐全（新出/round2/round3）",
             {t.get("origin_batch") for t in trows}
@@ -249,8 +249,10 @@ def builtin_checks() -> list:
             c = cards.get(b) or {}
             n_phase = len([k for k in (pd.get(b) or {}) if not str(k).startswith("_")])
             n_card = len(tc.get(b) or [])
-            chk(f"{b} 内容草案：课时数与目标卡一致、任务卡 4 张",
-                n_phase == c.get("periods") and n_card == 4,
+            # 任务卡张数改为「不少于课时数」：3-4 把卷须课并入 7-9 后是 2 课时 3 张，
+            # 硬卡 4 张会逼人留一张没课上的卡。
+            chk(f"{b} 内容草案：课时数与目标卡一致、任务卡不少于课时数",
+                n_phase == c.get("periods") and n_card >= n_phase,
                 f"课时 {n_phase}/目标卡 {c.get('periods')}，任务卡 {n_card}")
             kps = [o.get("kp_code") for o in (c.get("objectives") or [])]
             bad_kp = [k for k in kps

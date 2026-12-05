@@ -134,18 +134,26 @@ def t_paper(bank: Bank):
     chk("补位不超时长预算", not over, over[:2])
 
     # 换掉的必须是同知识点的低阶题，换进来的必须是高阶题——
-    # 只数「够不够 1 道」不够，可能只是抽到了另一道同阶题
+    # 只数「够不够 1 道」不够，可能只是抽到了另一道同阶题。
+    # 3-4 并入 7-9 后只剩 4 个知识点、补量有 2 个名额，有些 seed 本来就抽得到
+    # 高阶题、补位不触发，所以扫全部 seed 找触发的那些，而不是钉死 seed=1。
     idx = {q["id"]: q for q in cur}
-    p = assemble(bank, bp34, seed=1)
-    p0 = assemble(bank, bp34_off, seed=1)
-    gone, came = set(p0.qids) - set(p.qids), set(p.qids) - set(p0.qids)
-    chk("补位换掉低阶、换进高阶",
-        bool(gone) and all(_bl(idx[i]) < 3 for i in gone)
-        and all(_bl(idx[i]) >= 3 for i in came),
-        {i: _bl(idx[i]) for i in list(gone)[:2] + list(came)[:2]})
-    chk("补位只换同一个知识点（否则覆盖出窟窿）",
-        {idx[i]["kp"] for i in gone} == {idx[i]["kp"] for i in came},
-        ({idx[i]["kp"] for i in gone}, {idx[i]["kp"] for i in came}))
+    trig, wrong, kp_bad = [], [], []
+    for s in range(1, 21):
+        p = assemble(bank, bp34, seed=s)
+        p0 = assemble(bank, bp34_off, seed=s)
+        gone, came = set(p0.qids) - set(p.qids), set(p.qids) - set(p0.qids)
+        if not gone and not came:
+            continue
+        trig.append(s)
+        if not (all(_bl(idx[i]) < 3 for i in gone)
+                and all(_bl(idx[i]) >= 3 for i in came)):
+            wrong.append((s, {i: _bl(idx[i]) for i in gone | came}))
+        if {idx[i]["kp"] for i in gone} != {idx[i]["kp"] for i in came}:
+            kp_bad.append(s)
+    chk("补位换掉低阶、换进高阶", bool(trig) and not wrong,
+        f"20 个 seed 里触发 {len(trig)} 个；换错 {wrong[:2]}")
+    chk("补位只换同一个知识点（否则覆盖出窟窿）", not kp_bad, kp_bad[:3])
 
     # 故意弄坏：要求 99 道高阶题时，必须明确报「为什么」，不能挂死也不能装作没事
     bp99 = Blueprint.for_band("3-4", ks34, topic_id="T-CUC-01")
@@ -191,13 +199,14 @@ def t_paper(bank: Bank):
                 bad.append((band, s, "同一道题出现两次"))
     chk("黄瓜三学段 20 个 seed 都不再答案扎堆", not bad, bad[:4])
 
-    # 5 题里 2 道同答案（40%）是鸽笼必然，不该报——否则 3-4 会永久红
+    # 小卷里 2 道同答案（6 题里 33%）是鸽笼必然，不该报——否则 3-4 会永久红。
+    # 并入 7-9 后 3-4 卷面是 6 题（原 5 题），判据仍是「至少 3 道且 >=40%」。
     bp34c = Blueprint.for_band("3-4", ks34, topic_id="T-CUC-01")
-    five = sum(1 for s in range(1, 41)
-               if (lambda p: (lambda c, n: n == 5 and max(c.values()) == 2)(
-                   *keys_of(p)))(assemble(bank, bp34c, seed=s)))
-    chk("3-4 的小卷存在 5 题 2 道同答案的情况（说明判据确实要留口子）",
-        five > 0, f"{five}/40")
+    hole = [s for s in range(1, 41)
+            if (lambda p: (lambda c, n: 5 <= n <= 6 and max(c.values()) == 2
+                           and clustered(p) is None)(*keys_of(p)))(
+                assemble(bank, bp34c, seed=s))]
+    chk("小卷里 2 道同答案被判据放过（鸽笼留口子）", bool(hole), f"{len(hole)}/40")
 
     # 补位不许把锚题换掉，也不许把题量换多换少
     for band in ("3-4", "5-6", "7-9"):

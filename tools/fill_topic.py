@@ -179,7 +179,7 @@ def _fill_guide(t: dict, kp: dict) -> str:
         "- `cards`：三学段各一张，`band` 已预置，不要改。",
         "- `period_design`：键是课时号（`1`、`2`…），`_defaults` 是学段级默认板书/材料/安全。",
         "- `period_objectives`：课时号 → `kp_codes`，决定这一课时教哪几条目标。",
-        "- `task_cards`：每学段至少 4 张，`seq` 连续。",
+        "- `task_cards`：每学段张数不少于课时数，`seq` 连续。",
         "- `kp_additions`：本课题需要的新知识点。**不写就不会进 kp 表**，目标卡也挂不上。",
         "- `kp_map_additions`：新知识点要进某条进阶链，否则 `check_topics` 报孤儿。",
         "",
@@ -470,8 +470,11 @@ def validate_doc(doc: dict, code: str, kp: dict = None,
             if no not in entries:
                 bad(f"{tag} 第 {no} 课时目标没有对应的课时设计")
         cards_b = tc.get(b) or []
-        if len(cards_b) < 4:
-            bad(f"{tag} 任务卡至少 4 张，实际 {len(cards_b)}")
+        # 原先是硬要求 4 张。3-4 在 2026-12-05 把「卷须」整课时并入 7-9 后只剩
+        # 2 课时，卡反而比课时多没必要；改成「不少于课时数」，既守住每节课都有
+        # 动手任务，也不逼人为了凑数留一张没课上的卡。
+        if len(cards_b) < max(len(entries), 1):
+            bad(f"{tag} 任务卡少于课时数（{len(cards_b)} 张 / {len(entries)} 课时）")
         seqs = [x.get("seq") for x in cards_b]
         if len(set(seqs)) != len(seqs):
             bad(f"{tag} 任务卡 seq 重复")
@@ -739,8 +742,8 @@ def selftest() -> int:
 
         d = clone()
         d["task_cards"]["5-6"] = d["task_cards"]["5-6"][:3]
-        chk("任务卡不足 4 张被拦", any("至少 4 张" in x for x in
-                                 validate_doc(d, "T-TOM-01", kp, kmap, bank)))
+        chk("任务卡少于课时数被拦", any("少于课时数" in x for x in
+                                validate_doc(d, "T-TOM-01", kp, kmap, bank)))
 
         d = clone()
         d["topic"]["reviewed_by"] = ["甲老师"]
@@ -775,17 +778,18 @@ def selftest() -> int:
         chk("新增知识点成孤儿被拦", any("孤儿" in x for x in
                                  validate_doc(d, "T-TOM-01", kp, kmap, bank)))
 
-        # 第十轮：3-4 / 7-9 补了课标号留空的候选知识点（SCI-3-4-04、BIO-7-9-04），
-        # 教研组若直接引用，必须被告知「去补 kp 表」，而不是对着含糊报错猜。
+        # 课标号留空的候选知识点：教研组若直接引用，必须被告知「去补 kp 表」，
+        # 而不是对着含糊报错猜。原先借用真实的 SCI-3-4-04，该条 2026-12-05 已
+        # 并入 7-9（BIO-7-9-04），改用虚构样本，免得自测跟着真实数据一起漂。
         kp_blank = dict(kp)
-        kp_blank["SCI-3-4-04"] = {
-            "code": "SCI-3-4-04", "band": "3-4", "subject": "science",
-            "name": "茎与卷须：茎怎么找到支架", "curriculum_ref": "",
-            "descr": "黄瓜的茎又细又软，自己立不住；卷须碰到支架会缠上去。",
+        kp_blank["SCI-3-4-99"] = {
+            "code": "SCI-3-4-99", "band": "3-4", "subject": "science",
+            "name": "自测用：课标号留空的知识点", "curriculum_ref": "",
+            "descr": "仅用于自测，验证「引用空课标号」会被明确提示。",
         }
         d = clone()
         c34 = next(c for c in d["cards"] if c.get("band") == "3-4")
-        c34["objectives"][0]["kp_code"] = "SCI-3-4-04"
+        c34["objectives"][0]["kp_code"] = "SCI-3-4-99"
         chk("引用未标注课标号的候选知识点被明确提示",
             any("尚未标注课标条目号" in x for x in
                 validate_doc(d, "T-TOM-01", kp_blank, kmap, bank)))

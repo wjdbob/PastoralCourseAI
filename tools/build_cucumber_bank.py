@@ -2,15 +2,15 @@
 """黄瓜开课总表题包：把 33 道新出题与 83 道通用复用题合成一个候选包。
 
     python tools/build_cucumber_bank.py --check      # 只校验，不落盘
-    python tools/build_cucumber_bank.py --plan       # 打印 17 个知识点的构成
+    python tools/build_cucumber_bank.py --plan       # 打印 16 个知识点的构成
     python tools/build_cucumber_bank.py --simulate   # 临时库验证 116 道能组出卷
     python tools/build_cucumber_bank.py --write      # 落盘 assess/candidates_cucumber_total.json
     python tools/build_cucumber_bank.py --selftest   # 自测（含故意弄坏看闸响不响）
 
-**为什么要有这一步**：黄瓜课题要开课，17 个知识点各需 6 道已审题，共 102 道。
+**为什么要有这一步**：黄瓜课题要开课，16 个知识点各需 6 道已审题，共 96 道。
 黄瓜自己只出了 33 道，差 69 道；题库里 107 道全归番茄，一道也借不过来。
 `assess/cucumber_plan.json` 从 round2 / round3 里挑出 83 道**不带作物语境**的通用题，
-加上 33 道新题，正好覆盖 17 个知识点——但这些题分散在两个包里，教研组要审两张表。
+加上 33 道新题，正好覆盖 16 个知识点——但这些题分散在两个包里，教研组要审两张表。
 
 本工具把它们压成**一个包**：`assess/candidates_cucumber_total.json`（116 道），
 每道题已定好归属 `T-CUC-01`，编号沿用原题号（新出的 QCU-34-01、复用的 Q79-37 一眼可分）。
@@ -68,7 +68,7 @@ SOURCES = [
 OTHER_CROPS = ["番茄", "西红柿", "菜豆", "豆角", "玉米", "青菜", "小白菜", "白菜",
                "萝卜", "土豆", "辣椒", "茄子", "小麦", "水稻", "南瓜", "向日葵"]
 
-NOTE = ("黄瓜开课总表候选：系统按 17 个知识点配额合成，未经教研组审核、无真人签名。"
+NOTE = ("黄瓜开课总表候选：系统按 16 个知识点配额合成，未经教研组审核、无真人签名。"
         "须在审核表逐条填真名后方可入库。")
 
 
@@ -304,11 +304,12 @@ def selftest() -> int:
         chk("题号唯一", len({q["id"] for q in real}) == 116)
 
         per = collections.Counter((q["band"], q["kp"]) for q in real)
-        chk("17 个知识点每个 ≥6 道",
-            len(per) == 17 and all(v >= NEED for v in per.values()),
+        chk("16 个知识点每个 ≥6 道",
+            len(per) == 16 and all(v >= NEED for v in per.values()),
             f"{len(per)} 个 kp，最少 {min(per.values())}")
         by_band = [sum(1 for q in real if q["band"] == b) for b in _bands()]
-        chk("三学段题量 = 31/36/49", by_band == [31, 36, 49], by_band)
+        # 2026-12-05：3-4 的 6 道卷须题并入 7-9，3-4 31→25、7-9 49→55
+        chk("三学段题量 = 25/36/55", by_band == [25, 36, 55], by_band)
 
         # 清洗：round2 源包里 Q34-25 带 bootstrap:v0.1，合成后必须变 None
         src_boot = [q for q in _rows(SOURCES[1][1]) if q.get("reviewed_by")]
@@ -462,7 +463,7 @@ def report(items: list, plan_path: str = None) -> None:
     by_org = collections.Counter(q["origin_batch"] for q in real)
     print("按学段：" + "｜".join(f"{b} {by_band[b]} 道" for b in _bands()))
     print("按来源：" + "｜".join(f"{k} {v} 道" for k, v in by_org.items()))
-    print(f"合计 {len(real)} 道，17 个知识点各 ≥{NEED} 道。")
+    print(f"合计 {len(real)} 道，16 个知识点各 ≥{NEED} 道。")
 
 
 def main() -> int:

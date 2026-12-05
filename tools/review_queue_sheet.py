@@ -793,8 +793,8 @@ def selftest() -> int:
                        and q.get("status") == "approved"
                        and q.get("reviewed_by") and q.get("reviewed_at")]
             cnt = _c.Counter((q["band"], q["kp"]) for q in counted)
-            chk("写回后过题量闸口径：黄瓜 17 个知识点各 ≥6",
-                len(cnt) == 17 and min(cnt.values()) >= 6,
+            chk("写回后过题量闸口径：黄瓜 16 个知识点各 ≥6",
+                len(cnt) == 16 and min(cnt.values()) >= 6,
                 f"{len(cnt)} 个 kp，最少 {min(cnt.values()) if cnt else 0}")
             chk("写回后番茄题一道没少",
                 sum(1 for q in after if q["topic_id"] == "T-TOM-01") == 107,
